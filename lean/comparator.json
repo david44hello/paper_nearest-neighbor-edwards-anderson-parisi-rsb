@@ -1,0 +1,41 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpinGlass.uniform_root",
+    "SpinGlass.walk_joint",
+    "SpinGlass.torus_joint",
+    "SpinGlass.volume_first",
+    "SpinGlass.absolute_support",
+    "SpinGlass.ultrametric",
+    "SpinGlass.conditional_identity",
+    "SpinGlass.variance_root",
+    "SpinGlass.variance_torus",
+    "SpinGlass.Vector.path_extension",
+    "SpinGlass.Vector.path_slope",
+    "SpinGlass.Vector.step_moment",
+    "SpinGlass.Vector.path_remainders",
+    "SpinGlass.Vector.path_compression",
+    "SpinGlass.Vector.covariance_span",
+    "SpinGlass.Vector.outer_minimum",
+    "SpinGlass.Vector.fixed_law",
+    "SpinGlass.Vector.single_maximum",
+    "SpinGlass.Vector.stationary_maximizer",
+    "SpinGlass.Vector.restricted_maxima",
+    "SpinGlass.affine_pressure",
+    "SpinGlass.pair_pressure",
+    "SpinGlass.scalar_extension",
+    "SpinGlass.scalar_inverse",
+    "SpinGlass.pair_support",
+    "SpinGlass.pair_intercept",
+    "SpinGlass.pair_contraction",
+    "SpinGlass.pair_norm"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

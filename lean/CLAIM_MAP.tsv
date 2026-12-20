@@ -1,0 +1,29 @@
+paper_ref	lean_declaration	status	inputs
+Theorem 1.1(a)	SpinGlass.uniform_root	PROVED GIVEN	Extraction and reconstruction
+Theorem 1.1(b)	SpinGlass.walk_joint	PROVED GIVEN	Root inputs and synchronization. The walk estimate is proved.
+Theorem 1.1(c)	SpinGlass.torus_joint	PROVED GIVEN	Network inputs and reconstruction. The torus test estimate is proved.
+Theorem 1.1(d)	SpinGlass.volume_first	PROVED GIVEN	Same analytic inputs as the deterministic torus statement
+Theorem 1.1(e)	SpinGlass.absolute_support	PROVED GIVEN	Extraction, reconstruction and scalar support
+Theorem 1.1(f)	SpinGlass.ultrametric	PROVED GIVEN	Extraction with sphere implication and reconstruction
+Theorem 1.1(g)	SpinGlass.conditional_identity	PROVED GIVEN	Extraction with sphere implication and reconstruction
+Theorem 1.1(h)	SpinGlass.variance_root	PROVED GIVEN	Root inputs. Moment transfer follows from the extracted law.
+Theorem 1.1(i)	SpinGlass.variance_torus	PROVED GIVEN	Network inputs and reconstruction. Translation and moment transfer are proved.
+Theorem 2.1(a)	SpinGlass.Vector.path_extension	PROVED GIVEN	One-site grid and approximation inputs
+Theorem 2.1(b)	SpinGlass.Vector.path_slope	PROVED GIVEN	One-site Hessian and path inputs
+Theorem 2.1(c)	SpinGlass.Vector.step_moment	PROVED GIVEN	Heat and Hessian identities on the grid
+Theorem 2.1(d)	SpinGlass.Vector.path_remainders	PROVED GIVEN	One-site variation and grid limits
+Theorem 2.1(d)	SpinGlass.Vector.path_compression	PROVED GIVEN	Bounded-path variation and grid limits
+Theorem 2.1(e)	SpinGlass.Vector.covariance_span	PROVED	Finite positive spin law
+Theorem 3.1(a)	SpinGlass.Vector.outer_minimum	PROVED GIVEN	Evolution and finite-law approximation
+Theorem 3.1(b)	SpinGlass.Vector.fixed_law	PROVED GIVEN	Evolution and finite-law approximation
+Proposition 3.2(a)	SpinGlass.Vector.single_maximum	PROVED GIVEN	Evolution and selection data
+Proposition 3.2(b)	SpinGlass.Vector.stationary_maximizer	PROVED GIVEN	Evolution and selection data
+Proposition 3.2(c)	SpinGlass.Vector.restricted_maxima	PROVED GIVEN	Evolution and selection data
+Proposition 4.1	SpinGlass.affine_pressure	PROVED GIVEN	Fixed profiles, cover, first variation and endpoint estimates
+Proposition 5.1	SpinGlass.pair_pressure	PROVED GIVEN	Coarse cover and change-of-slope estimate, reduced to the trial model and comparison.
+Lemma 5.2(a)	SpinGlass.scalar_extension	PROVED GIVEN	Heat estimates and scalar support identities
+Lemma 5.2(b)	SpinGlass.scalar_inverse	PROVED GIVEN	Heat estimates and scalar support identities
+Lemma 5.3(a)	SpinGlass.pair_support	PROVED GIVEN	Split recursion, moment identification and one-site analysis
+Lemma 5.3(b)	SpinGlass.pair_intercept	PROVED GIVEN	Scalar pressure and split recursion with pairing. A separate result computes the pairing.
+Lemma 5.3(c)	SpinGlass.pair_contraction	PROVED	Monotone quantile with stated bounds and extension
+Lemma 5.3(d)	SpinGlass.pair_norm	PROVED	Monotone quantile with stated bounds and extension

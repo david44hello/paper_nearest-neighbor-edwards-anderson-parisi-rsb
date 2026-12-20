@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this manuscript, please use the metadata below."
+title: "Parisi's Replica Symmetry Breaking Holds for Nearest-Neighbor Edwards–Anderson (1975) Spin Glasses in High Dimension"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v1"
+date-released: "2026-12-20"
+doi: "10.5281/zenodo.25433543"
+repository-code: "https://github.com/david44hello/paper_nearest-neighbor-edwards-anderson-parisi-rsb"
