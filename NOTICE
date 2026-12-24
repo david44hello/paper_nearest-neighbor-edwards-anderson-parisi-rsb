@@ -1,1 +1,18 @@
-Copyright (C) Dave Goel 2026–now.
+Copyright (C) Dave Goel 2026--now.
+
+This product includes files of two public Lean libraries. Both are licensed
+under the Apache License, Version 2.0 (LICENSE). The notices in the files are
+kept. lean/THIRD_PARTY.md describes the changes.
+
+1. openai/math (https://github.com/openai/math), commit
+   25d68c071b4859f800ddbe07a3d51f37830104d2.
+   - lean/OAI/: 23 files of that library. Only the headers with the imports are
+     changed.
+
+2. cslib-frontier (https://github.com/cslib-community/cslib-frontier), commit
+   07d139383dedbc22eaa72205db04942234fd0adc.
+   - lean/CslibFrontier/: 5 files of that library, 3 of them changed.
+     Copyright (c) 2026 Samuel Schlesinger.
+     Author: Samuel Schlesinger (two files).
+     Copyright (c) 2026 Vincent Liew.
+     Author: Vincent Liew (two files).

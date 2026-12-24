@@ -1,0 +1,2439 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,eso-pic,enumitem}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Parisi's Replica Symmetry Breaking Holds for Nearest-Neighbor Edwards-Anderson (1975) Spin Glasses in High Dimension},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+
+\title[Nearest-neighbor spin glasses in high dimension]{Parisi's Replica Symmetry Breaking Holds for Nearest-Neighbor Edwards--Anderson (1975) Spin Glasses in High Dimension}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B44; Secondary 60K35, 82D30, 49L25}
+\keywords{Edwards--Anderson model, spin glasses, replica symmetry breaking, Ruelle probability cascade, Parisi formula, nonconvex vector spin glasses, Hamilton--Jacobi equations}
+
+\begin{document}
+\raggedbottom
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25433544}{December 20, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/JSNEZ.IQYWH}{mathpreprints.org/JSNEZ.IQYWH}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We determine the local equilibrium state structure of the nearest-neighbor Edwards--Anderson Ising spin glass in high dimension. For independent Gaussian bonds of variance $1/(2d)$ on the $d$-dimensional torus of side length $L\ge3$, at zero field and every fixed inverse temperature $\beta>1$, the joint overlap arrays averaged over the neighbors of finitely many sites at bounded separations converge to one signed Sherrington--Kirkpatrick Ruelle probability cascade. The convergence holds for the unperturbed Gibbs measures uniformly in the side length, allowing the thermodynamic limit first. The limiting local law exhibits full replica symmetry breaking, ultrametricity of absolute overlaps, non-self-averaging and the Ghirlanda--Guerra identities for the absolute value of a new overlap given the signed array of earlier overlaps. The same local law holds at a uniform root for every symmetric stochastic variance matrix with vanishing maximum entry, including all regular graphs of diverging degree. The main estimate bounds the pressure cost of spatial variation of the overlap even for indefinite interaction matrices. We prove quantitative convexity of the one-site Parisi recursion at fixed terminal spin distribution. This also converts the Hamilton--Jacobi characterization of the limiting self-overlap-corrected free energy of mean-field vector spin glasses with nonconvex interactions into a minimum over spin distributions of an entropy cost plus an attained maximum over a single matrix path.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/JSNEZ.IQYWH}{mathpreprints.org/JSNEZ.IQYWH} and \href{https://github.com/david44hello/paper_nearest-neighbor-edwards-anderson-parisi-rsb/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-20, 00:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25433544}{doi:10.5281/zenodo.25433544} (latest \href{https://doi.org/10.5281/zenodo.25433543}{25433543}) \textperiodcentered{} \href{https://github.com/david44hello/paper_nearest-neighbor-edwards-anderson-parisi-rsb/tree/v1}{GitHub v1}
+\item \textbf{2026-12-24, 05:18 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25587361}{doi:10.5281/zenodo.25587361} \textperiodcentered{} \href{https://github.com/david44hello/paper_nearest-neighbor-edwards-anderson-parisi-rsb/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean~4 source: \url{https://github.com/david44hello/paper_nearest-neighbor-edwards-anderson-parisi-rsb/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{The nearest-neighbor problem}
+
+How much do two equilibrium configurations of the same spin glass
+resemble each other? For a short-range system the answer may depend
+on where one looks. We study the immediate neighborhood of a site
+in the zero-field Edwards--Anderson model. We prove that as the
+dimension grows the entire array of such similarities, measured
+on independent samples in the same disorder, has the mean-field law.
+The observation window has radius one.
+
+\subsection{Setting and result}
+Let $S$ be a symmetric matrix with nonnegative entries and row sums
+one on a set $V$ of $n$ sites. Use independent standard Gaussian
+variables $g_{\{x,y\}}$ on unordered pairs of distinct sites. With
+$\beta>1$ fixed, let $G_S$ be the probability measure on
+$\{-1,1\}^V$ proportional to
+\[
+ \exp\left(\beta\sum_{x<y}\sqrt{S_{xy}}\,
+                 g_{\{x,y\}}\sigma_x\sigma_y\right).
+\]
+Diagonal entries are allowed and would contribute only a common
+random constant. Let $\sigma^1,\sigma^2,\ldots$ be independent
+samples from $G_S$ conditional on the disorder. At $x$ set
+\[
+ R_x^{ab}=\sum_y S_{xy}\sigma_y^a\sigma_y^b,\qquad
+ R_x=(R_x^{ab})_{a<b}.
+\]
+For a simple $D$-regular graph take $S$ to be the adjacency matrix
+divided by $D$. On $(\mathbb Z/L\mathbb Z)^d$ with $L\ge3$,
+nearest-neighbor edges then have $S_{xy}=1/(2d)$.
+
+Let $\mu$ be the Parisi measure of the zero-field
+Sherrington--Kirkpatrick (SK) model with covariance function
+$\xi(s)=\beta^2s^2/2$. Let $U$ be the nonnegative Ruelle probability
+cascade overlap array associated with $\mu$, as defined in
+\cite[Sections~1.1 and 7]{ALoverlap}. For independent uniform signs
+$\epsilon_a$, independent of $U$, put
+$R_*^{ab}=\epsilon_a\epsilon_b U_{ab}$. Write $\mathcal Q_*$ for
+its random sampling law given the cascade, including fresh signs in
+each sample, and $\mathcal Q_x$ for the conditional sampling law of
+$R_x$ given the disorder and sites. Use weak convergence on the
+compact product of the off-diagonal intervals $[-1,1]$, and on the
+space of probability laws thereon.
+
+\begin{theorem}\label{thm:main}
+Let $S=S^{(n)}$ be any sequence as above with
+$\max_{x,y} S_{xy}\to0$. At a uniform root $o$ independent
+of all other randomness, $R_o$ converges in law to $R_*$ and
+$\mathcal Q_o$ converges in distribution to $\mathcal Q_*$. For
+any fixed number of sites reached from $o$ by bounded numbers of
+steps of the $S$-walk, with walks independent of the disorder and
+spins, the arrays converge jointly to copies of the \emph{same}
+array, and the conditional laws jointly to copies of the same
+random law.
+
+In particular on the nearest-neighbor torus as $d\to\infty$, the
+statements hold at deterministic sites at bounded mutual graph
+distances, uniformly over $L\ge3$. This includes taking the volume
+to infinity first along any subsequential limits of periodic boxes.
+
+The limiting absolute overlap law has support $[0,Q]$ with
+$0<Q<1$, and the absolute overlaps are ultrametric. Given the
+signed array on the first $l\ge2$ samples, the conditional law of
+$|R_*^{1,l+1}|$ is
+\[
+ \frac{1}{l}\mu+\frac{1}{l}\sum_{a=2}^l\delta_{|R_*^{1a}|}.
+\]
+For every bounded Borel $f$ continuous $\mu$-almost everywhere,
+writing $\langle\cdot\rangle$ for conditional sampling,
+\[
+ \lim\operatorname{Var}_{o,g}
+ \left(\left\langle f(|R_o^{12}|)\right\rangle\right)
+ =\tfrac13\left(\int f^2\,d\mu-\left(\int f\,d\mu\right)^2\right).
+\]
+On tori one may fix the root and take variance over the disorder alone.
+\end{theorem}
+
+The order of limits is important. This theorem describes local
+observations as the degree grows. It makes no assertion about a
+transition in any fixed spatial dimension, or about averages over
+the entire volume on networks with arbitrarily weak connections
+between large regions.
+
+\subsection{What is new}
+Aronow and Lopatto \cite{ALgraph} proved convergence of the
+nearest-neighbor pressure on high-dimensional tori and hypercubes.
+Goel \cite{Goel} proved pressure convergence for arbitrary stochastic
+profiles as above, and identified the local cascade for particular
+longer-range walk mixtures (contrast also the diverging-range Kac
+limit in every dimension \cite{GoelKac}; here the interaction range
+stays fixed at nearest neighbors). Two obstacles remain for the original
+model. Varying the strengths of existing edges does not access the
+two- and three-step overlap moments needed in that approach. Also
+the normalized adjacency matrix can have eigenvalue $-1$, so a
+comparison relying on a nonnegative spectrum can fail for overlaps
+between two independently sampled tuples.
+
+Our proof uses the following steps.
+\begin{enumerate}
+\item At fixed terminal spin distribution, the corrected one-site
+functional is convex in the covariance path. We give a quantitative
+bound using the Gaussian increments and their conditional laws
+(Theorem~\ref{thm:pathconvexity}). It also yields an explicit formula
+for general nonconvex vector spin glasses
+(Theorem~\ref{thm:hopf} and Proposition~\ref{prop:singlemax}).
+\item A restricted comparison on networks uses affine functions of
+site-dependent matrix paths (Proposition~\ref{prop:affine}).
+For a pair of replicas, scalar SK paths that split at the prescribed
+overlap give supporting slopes whose distance never exceeds that of
+the prescribed matrices. A change of slope toward the neighboring
+average yields a pressure loss proportional to
+$\|(I-S)r\|_{2,n}^2$, where $r$ is a coarse profile of the products
+of spins (Proposition~\ref{prop:pairgap}).
+\item This loss controls the cross terms in an interpolation to
+independent SK systems on sets of sites with similar local overlaps.
+A differential inequality transfers exponential probability estimates
+for arbitrary fixed tuples. We then apply the local cavity argument
+of \cite[Section~5]{Goel}, verifying its inputs for the new kernels.
+\end{enumerate}
+No auxiliary perturbation remains in the sample law. The proof
+only needs a strictly positive lower modulus on bounded paths
+in the covariance norm and a finite upper modulus in the ordinary
+path norm from Theorem~\ref{thm:pathconvexity}.
+
+\section{Convexity of the constrained one-site functional}\label{sec:pathconvexity}
+
+We prescribe the entire one-site spin law. This constraint allows us to
+differentiate at fixed spin marginal. A weighted divergence estimate then
+bounds the variance term in the second variation, even for variations
+that change the covariance in an indefinite direction.
+
+Let $\nu$ be a probability on a finite subset of $\mathbb R^k$ and put
+\[
+ \mathcal S=\operatorname{supp}\nu,\qquad
+ R=\max_{s\in\mathcal S}|s|,\qquad
+ D_\nu=\int ss^\top\,d\nu(s),\qquad V=\operatorname{Cov}_\nu(s).
+\]
+Use counting measure on $\mathcal S$. Allowing additional spins of zero
+prescribed mass gives the same supremum below, by sending their fields
+to $-\infty$. For matrices write $C:D=\operatorname{tr}(C^\top D)$ and
+$|C|^2=C:C$. For paths, $\langle\cdot,\cdot\rangle$ integrates this
+pairing over $[0,1)$, and $\|\cdot\|_p$ is the corresponding $L^p$ norm.
+We consider nondecreasing right-continuous paths in the cone of symmetric
+positive semidefinite $k$-by-$k$ matrices, ordered by the Loewner order.
+
+First take a step path with values $q_i$ on $[a_i,a_{i+1})$, where
+$0=a_1<a_2<\cdots<a_{L+1}=1$. Set $q_0=0$ and let $z_i$ be independent
+centered Gaussians of covariance $Q_i=2(q_i-q_{i-1})$. For fields
+$h=(h_s)_{s\in\mathcal S}$ define
+\begin{align*}
+ F_L(x)&=\log\sum_{s\in\mathcal S}\exp(h_s+s\cdot x),\\
+ F_{i-1}(x)&=a_i^{-1}\log\mathbb E_{z_i}\exp\{a_i F_i(x+z_i)\},
+ \qquad i=L,\ldots,1 .
+\end{align*}
+At $a_i=0$ the second line means $\mathbb E_{z_i} F_i(x+z_i)$.
+Equivalently we allow $a_1>0$ when the path is zero on $[0,a_1)$,
+omitting the trivial initial zero increment.
+Write
+\begin{equation}\label{eq:pcdef}
+ \mathcal L(q)=\inf_h\{F_0(0)-\nu h\},\qquad
+ \psi_\nu(q)=q_L:D_\nu-\mathcal L(q),\qquad
+ \nu h=\sum_{s\in\mathcal S}\nu_s h_s .
+\end{equation}
+Shifting $h_s$ by $-s^\top q_Ls$ in the terminal condition gives the
+equivalent self-overlap corrected recursion with the correction inside
+the supremum. Thus $\psi_\nu(0)=\sum_s\nu_s\log\nu_s$. Replacing counting measure by positive weights $\pi_s$ adds the path-independent constant $-\sum_s\nu_s\log\pi_s$ to $\psi_\nu$.
+
+\begin{theorem}\label{thm:pathconvexity}
+The functional $\psi_\nu$ extends uniquely by $L^1$ continuity to
+integrable paths, with Lipschitz constant $R^2$. On square-integrable
+paths there is a nondecreasing positive semidefinite path $p_\nu(q)$
+bounded above by $D_\nu$ such that
+\[
+ \|p_\nu(q')-p_\nu(q)\|_2\le 2R^4\|q'-q\|_2 .
+\]
+Put $d=q'-q$. For any such pair,
+\begin{equation}\label{eq:pathsupport}
+ 0\le \psi_\nu(q')-\psi_\nu(q)-\langle p_\nu(q),d\rangle
+ \le R^4\|d\|_2^2 .
+\end{equation}
+If $\sup_{0\le s<1}\max(\operatorname{tr}q(s),\operatorname{tr}q'(s))\le b$,
+the middle expression is at least
+\begin{equation}\label{eq:pcstrong}
+ \frac{\exp(-32R^2 b-4R\sqrt{2b})}{1+4R^2 b}
+ \int_0^1 |V^{1/2}d(r)V^{1/2}|^2\,dr .
+\end{equation}
+Thus on trace-bounded sets the estimate gives strong convexity
+in the compression of matrix directions to the span of spin differences.
+Indeed this span is the range of $V$, and the restriction of $V$ to
+this space is positive definite when the space is nonzero. On each interval of a step path, $p_\nu(q)$ is the second
+moment of the conditional spin mean defined below.
+\end{theorem}
+
+\begin{proof}
+\textbf{The tilted law.}
+We start with $Q_i$ positive definite and $0<a_1$, allowing an initial
+zero segment $[0,a_1)$. We vary the values $q_1,\ldots,q_L$ with the
+partition fixed. Denote $S_i=\sum_{l\le i}z_l$ and $S=S_L$. At any field,
+tilt the law of each $z_i$ given the preceding increments by
+\[
+ \exp\{a_i(F_i(S_i)-F_{i-1}(S_{i-1}))\}.
+\]
+Then sample $\sigma$ with probabilities
+$\pi_s(S)=\exp(h_s+s\cdot S-F_L(S))$. Each tilt is normalized. Write $E$
+for expectation under this joint law, $E_i$ for conditioning on the
+first $i$ increments, and $E_{L+1}$ for conditioning on all increments
+and the spin.
+
+In the gauge $\max_s h_s=0$, Jensen's inequality gives $F_0(0)\ge0$,
+so the objective in \eqref{eq:pcdef} is coercive on that gauge.
+Differentiation in a field direction $u$ gives $E u_\sigma$. A second
+derivative of each logarithmic integral gives the tilted expectation
+of the inner second derivative plus $a_i$ times the tilted variance
+of the inner first derivative. The full second derivative is therefore
+at least $E\operatorname{Var}_{\pi(S)}(u_\sigma)$, positive for every
+nonconstant $u$. Thus there is a unique minimizer modulo constants and
+its spin marginal is $\nu$. In a linear gauge it depends smoothly on
+the positive definite covariances by the implicit function theorem.
+These differentiations are justified directly in the finite recursion.
+On compact subsets of fields and interior covariance parameters, the
+functions grow at most linearly in $x$ and their spatial derivatives
+of positive order are bounded, by differentiating the log sum and then
+the tilted integrals successively. In the latter, subtracting $F_i(x)$
+from $F_i(x+z_i)$ bounds the change by $R|z_i|$. Derivatives of Gaussian
+densities add polynomial factors, which preserve Gaussian integrability.
+
+From now on take the minimizing fields. Write $m_i=\nabla F_i(S_i)$ and
+$M_i=\nabla^2 F_i(S_i)$, with derivatives in $\mathbb R^k$. The same
+differentiation gives
+\[
+ m_i=E_i\sigma,\quad M_L=\operatorname{Cov}_{\pi(S)}(\sigma),\quad
+ M_{i-1}=E_{i-1}M_i+a_i\operatorname{Cov}_{i-1}(m_i).
+\]
+Consequently $E_iM_L\preceq M_i\preceq\operatorname{Cov}_i(\sigma)
+\preceq R^2 I$ by total covariance. Set
+\[
+ c_i=a_i^{-1}-a_{i+1}^{-1},\qquad \delta_i=a_{i+1}-a_i.
+\]
+Let $g_i$ be the log density of the $i$th prefix relative to its original
+Gaussian law for $1\le i\le L$. Reserve $g_0$ for the log density of the
+joint law relative to all original Gaussians and counting measure.
+Telescoping gives
+\[
+ g_i=\sum_{l\le i}a_l(F_l(S_l)-F_{l-1}(S_{l-1})),\qquad
+ g_0=h_\sigma+\sigma\cdot S-F_0(0)-\sum_i c_i g_i .
+\]
+
+\smallskip\noindent\textbf{Derivatives in increment coordinates.}
+Let $D$ denote differentiation in $z=(z_1,\ldots,z_L)$, with zero
+padding beyond a prefix. Jacobians have vector components in rows.
+Put $p=Dg_0$, $p_i=Dg_i$, $B_i=D^2g_i$ for $i\ge1$ and let $J_i$
+have $M_i$ in every block of the first $i$ rows and columns of blocks
+and zero elsewhere. Then
+\begin{align}
+ B_i&=a_i J_i-\sum_{l<i}\delta_l J_l,\qquad
+ H_{j-1}:=\sum_{i<j}c_i B_i
+       =a_j^{-1}\sum_{i<j}\delta_i J_i,\qquad H:=H_L=-D^2 g_0 .
+ \label{eq:pcpartial}
+\end{align}
+In particular every $H_{j-1}$ is positive semidefinite, although this
+need not hold for each $B_i$. On block $l$,
+$p^{(l)}=\sigma-\sum_{i\ge l}\delta_i m_i$, so $|p^{(l)}|\le 2R$.
+For a vector or matrix field let $P_i$ take conditional expectation $E_i$
+and retain only indices belonging to the prefix, padding the rest by zero.
+Differentiating marginal densities gives
+\begin{equation}\label{eq:pccond}
+ P_i p=p_i,\qquad \operatorname{Cov}_i(p)=B_i+P_i H
+\end{equation}
+on the retained indices. Indeed, the log derivative of the conditional
+density of the remaining variables given that prefix is $p-p_i$ on
+those indices.
+
+\smallskip\noindent\textbf{Second variation.}
+Write $Q=\operatorname{diag}(Q_i)$, and vary it along a line of
+block diagonal symmetric direction $A=\operatorname{diag}(A_i)$.
+A dot denotes differentiation on this line. With $p_0=p$ define
+\[
+ u_j=\dot g_j+\tfrac12 A:D^2g_j+\tfrac12 p_j^\top A p_j,\qquad
+ U=\tfrac12\Big(p^\top A p+\sum_i c_i p_i^\top A p_i\Big).
+\]
+For a smooth test $b$ of the variables of law $j$ (joint for $j=0$),
+the Gaussian heat identity and the product rule give
+\begin{equation}\label{eq:pcheat}
+ \frac{d}{dt} E b
+ = E\big[b u_j+\dot b+\tfrac12 A:D^2 b+p_j^\top A Db\big].
+\end{equation}
+Each $u_j$ is centered. Testing at fixed spin marginal gives
+$E[u_0\mid\sigma]=0$. Applying \eqref{eq:pcheat} to a prefix test under
+both laws gives $E_i u_0=u_i$ by \eqref{eq:pccond}. The identity for
+$g_0$ yields $u_0+\sum_i c_i u_i=\dot h_\sigma-\frac{d}{dt}F_0(0)+U$.
+Taking expectations and then testing against $u_0$ gives
+\[
+ \dot{\mathcal L}=EU,\qquad E u_0 U=E\big[u_0^2+\sum_i c_i u_i^2\big].
+\]
+In \eqref{eq:pcheat} with $b=p_j^\top A p_j/2$ the three terms
+after the score sum to
+$p_j^\top A D u_j+\tfrac12\operatorname{tr}((A D^2 g_j)^2)$.
+After summing, the first of these contributes $E p^\top A DU$ by
+conditioning. Now $DU=-\sum_i c_i B_i A(p-p_i)$, so \eqref{eq:pccond}
+gives $E p^\top A DU=-\sum_i c_i E\operatorname{tr}(A B_i A(B_i+P_i H))=-T$,
+where
+\[
+ T=E\operatorname{tr}\Big((A H)^2+\sum_i c_i(A B_i)^2\Big).
+\]
+The second term contributes $T/2$. We have proved
+\begin{equation}\label{eq:pcsecond}
+ \ddot{\mathcal L}=E u_0 U-T/2 .
+\end{equation}
+
+Two useful identities follow by expanding the squares. Write
+$A_i^+=\sum_{l\le i} A_l$. Then
+\begin{align}
+ T&=\sum_i\delta_i E\operatorname{tr}(A_i^+ M_i A_i^+ M_i),
+ \label{eq:pctelescope}\\
+ EU&=\tfrac12\sum_l A_l:D_\nu
+       -\tfrac12\sum_i\delta_i A_i^+:E[m_i m_i^\top].
+ \label{eq:pcgradient}
+\end{align}
+Indeed in \eqref{eq:pctelescope} the half-coefficient of the cross term
+for $J_l,J_j$, $l<j$, is $\delta_l(\delta_j/a_{j+1}-c_j a_j)=0$,
+and the diagonal coefficient is $\delta_j^2/a_{j+1}+c_j a_j^2=\delta_j$.
+For \eqref{eq:pcgradient} use the same cancellation on each block $l$,
+with $p_i^{(l)}=a_i m_i-\sum_{l\le j<i}\delta_j m_j$ for $i\ge l$.
+The terms involving $\sigma$ reduce using
+$E[\sigma m_i^\top]=E[m_i m_i^\top]$. More explicitly,
+writing $m^{\otimes2}=mm^\top$, cancellation on block $l$ gives
+\[
+ E\left[(p^{(l)})^{\otimes2}+\sum_{i\ge l}c_i(p_i^{(l)})^{\otimes2}\right]
+ =D_\nu-2\sum_{i\ge l}\delta_i E m_i^{\otimes2}
+       +\sum_{i\ge l}\delta_i E m_i^{\otimes2}.
+\]
+Contracting with $A_l/2$ and summing gives \eqref{eq:pcgradient}.
+
+\smallskip\noindent\textbf{Solving the divergence equation.}
+For any $w\in L^2(P)$ of conditional mean zero given $\sigma$, where
+$P$ is the joint law, write $w_i=E_i w$ and
+$\mathfrak d(w)=E w^2+\sum_i c_i E w_i^2$.
+Let $D^*$ be the adjoint of the gradient under $P$, acting separately at
+each spin, and $D_i^*$ its prefix analogue. Thus for a density proportional
+to $e^{-\Phi}$ the adjoint on vector fields is
+$D^*v=-\operatorname{div}v+D\Phi\cdot v$.
+To be explicit, use the Hilbert spaces of square-integrable
+vectors or matrices under $P$, with the ordinary Euclidean or
+Frobenius inner product averaged over $P$. In either space
+$P_i=\mathsf T_i E_i=E_i\mathsf T_i$, where $\mathsf T_i$ is the
+deterministic orthogonal projection retaining the first $i$ blocks
+(in both indices for matrices). The factors commute even at different
+indices. The tower property and nested coordinate sets therefore give
+$P_i^*=P_i$ and $P_iP_j=P_{\min(i,j)}$. On either space set
+\[
+ G=I+\sum_i c_i P_i,\qquad
+ G^{-1}=I-\sum_i\delta_i P_i .
+\]
+Indeed on $\operatorname{ran}(P_i-P_{i-1})$, with $P_0=0$,
+the two displayed operators act by
+$1+\sum_{j\ge i}c_j=1/a_i$ and $1-\sum_{j\ge i}\delta_j=a_i$.
+Both act by one on $\ker P_L$. These orthogonal summands exhaust
+the space, so both products are the identity and $G^{-1}\succeq a_1 I$.
+The self-adjoint operators here act on $L^2$. We need only
+boundedness on $H^1$ for the regularity step, proved below.
+$D^*$ is an adjoint from vector fields to scalar functions.
+No self-adjointness of that map is assumed. All precision matrices
+in this argument refer to strictly positive definite increments.
+
+We claim there exist $f\in H^2(P)$ and $v\in H^1(P)$ satisfying
+\begin{equation}\label{eq:pcdiv}
+ D^*v=w,\qquad v_i:=P_i v,\qquad D_i^*v_i=w_i,\qquad Gv=Df .
+\end{equation}
+All Sobolev derivatives here are in the Gaussian coordinates.
+We give the domain details since $G^{-1}$ involves conditional
+expectations. The conditional potential at each spin has gradient
+$Q^{-1}z-p$ and Hessian $Q^{-1}+H$. Work here with the fixed grid
+and positive definite covariances. Write $\mathbb E^{(s)}$ for
+integration conditional on $\sigma=s$, let $m>0$ be the smallest
+eigenvalue of $Q^{-1}$ and $M=\sup|p|<\infty$. For smooth compactly
+supported $f$, integration of the divergence of $zf^2$ against the
+conditional density gives
+\begin{align*}
+ m\mathbb E^{(s)} |z|^2 f^2
+ &\le kL \mathbb E^{(s)} f^2+2\mathbb E^{(s)} |z|\,|f|\,|Df|+ M \mathbb E^{(s)} |z| f^2\\
+ &\le \tfrac m2 \mathbb E^{(s)}|z|^2 f^2+C \mathbb E^{(s)}(f^2+|Df|^2).
+\end{align*}
+Here $kL$ is the dimension of the increment coordinates. This yields
+$\mathbb E^{(s)} |z|^2 f^2\le C' \mathbb E^{(s)}(f^2+|Df|^2)$ on $H^1$
+by approximation and Fatou. Indeed multiplying by cutoffs on balls
+of radius $N$ with gradient bounded by $C/N$ approximates the identity
+in $H^1$ by dominated convergence and the product rule. On each
+larger fixed ball the density is bounded above and below, so ordinary
+mollifiers approximate the cut-off function in the weighted norm.
+Constants here may depend on the positive definite grid.
+We now obtain a Poincar\'e inequality. The estimate controls the tails of an $H^1$
+bounded sequence, and on compact balls the density is bounded above
+and below by positive constants. Local Rellich compactness thus gives
+compactness in $L^2$. A normalized sequence of centered functions with
+gradients tending to zero would have a centered constant limit of norm
+one, a contradiction.
+
+On the closed subspace of $H^1(P)$ centered separately at each
+spin, the gradient norm is therefore equivalent to the full norm
+(take the maximum of finitely many constants). The bilinear form
+below is bounded and bounded below on the diagonal by
+$a_1 E|Df|^2$, and its right-hand side is continuous by
+Cauchy--Schwarz. By Lax--Milgram there exists
+$f$ such that $E Db\cdot G^{-1}Df=E bw$. Subtracting conditional
+constants extends the identity to every $H^1$ test $b$. Setting
+$v=G^{-1}Df$ gives the joint and, by prefix tests, the marginal
+divergence equations in \eqref{eq:pcdiv} weakly. As a field on the
+full space, $v_i$ also satisfies
+\[
+ D^*v_i=w_i+(p_i-p)\cdot v_i .
+\]
+Indeed one can test the prefix equation with a compactly supported
+smooth full test multiplied by the conditional density of the remaining
+variables at fixed values of those variables, then integrate them out.
+Only prefix derivatives enter, so the conditional log derivative in
+\eqref{eq:pccond} gives precisely this correction. Consequently
+\[
+ D^*Df=w+\sum_i c_i\big(w_i+(p_i-p)\cdot v_i\big)\in L^2(P).
+\]
+
+For a smooth compactly supported vector field $u$, two integrations
+by parts give
+\begin{equation}\label{eq:pcbochner}
+ \|D^*u\|_{L^2(P)}^2
+ =E\operatorname{tr}((Du)^2)+E u^\top(D^2\Phi)u .
+\end{equation}
+Indeed one differentiates $D^*u$ in each coordinate, commutes that
+derivative past $D^*$ and uses adjointness. The same identity holds
+for each prefix. All the potential Hessians are bounded, hence
+\eqref{eq:pcbochner} extends to $H^1$ by density. The locally bounded
+drift and $D^*Df\in L^2$ imply $f\in H^2_{\rm loc}$ by interior
+regularity of the Laplacian. For a smooth cutoff $\chi_N(z)=\chi(z/N)$
+equal to one on $|z|\le N$ and zero on $|z|\ge 2N$, $D^*D\chi_N$
+is bounded uniformly for $N\ge1$ by linear growth of the drift.
+In fact $|D\chi_N|\le C/N$ and $|\Delta\chi_N|\le C/N^2$
+on the annulus where $|Q^{-1}z-p|\le C(1+N)$.
+The identity
+\[
+ D^*D(\chi_N f)=\chi_N D^*Df-2D\chi_N\cdot Df+fD^*D\chi_N
+\]
+gives a uniform $L^2$ bound. Applying \eqref{eq:pcbochner} to $u=D(\chi_N f)$ gives a
+uniform bound on the $L^2$ norm of the Hessian on $|z|\le N$, by
+symmetry of the Hessian and $Q^{-1}+H\succeq0$. Thus $f\in H^2$.
+Finally $P_i$ preserves $H^1$ because
+\begin{equation}\label{eq:pcti}
+ D(P_i v)=P_i Dv+\operatorname{Cov}_i(v,p)
+\end{equation}
+on prefix indices, first for smooth compactly supported fields and
+then by density and boundedness of $p$. Here the covariance has rows
+indexed by $v$ and columns by $p$. The bound follows
+in the prefix $H^1$ norm as well, since the lifted field has zero
+tail derivatives and the same norms. For the prefix laws the same
+cutoff and mollification proof of density applies, with smooth strictly
+positive densities and linear drift plus a bounded term. Thus $G$ and
+its displayed inverse act boundedly and inversely also on $H^1$.
+In particular $v=G^{-1}Df\in H^1$, proving the claim.
+
+\smallskip\noindent\textbf{A quadratic form on vector fields.}
+Use the pairing $[X,Y]=E\operatorname{tr}(XY)$ on square matrix fields
+and its sum with weights $c_i$ on lists of prefix fields. This pairing
+agrees with the Hilbert inner product on symmetric fields but can have
+either sign in general. Let $\mathcal P$ stack the projections $P_i$
+on matrix fields and let $\mathcal P^*$ sum a list with weights $c_i$.
+These maps are adjoint for either pairing, since projection commutes
+with transposition. Put $\mathcal R=I+\mathcal P\mathcal P^*$, so that
+$G=I+\mathcal P^*\mathcal P$ on matrices. For any square-integrable
+vector field $v$ set $v_i=P_i v$ and define
+\[
+ T_i=\operatorname{Cov}_i(v,p),\quad \mathcal T=(T_i)_i,\qquad
+ e(v)=\sum_i c_i E (v-v_i)^\top B_i(v-v_i),\qquad
+ r(v)=[\mathcal T,\mathcal R^{-1}\mathcal T] .
+\]
+Covariances are restricted to prefix indices and zero padded.
+For the solution of \eqref{eq:pcdiv}, adjointness and the formula for
+$DU$ give
+\begin{equation}\label{eq:pccross}
+ E wU=-\sum_i c_i E\operatorname{tr}(T_i A B_i).
+\end{equation}
+Apply \eqref{eq:pcbochner} to $v$ and all $v_i$. The joint potential
+has Hessian $Q^{-1}+H$ and the prefix potential has Hessian
+$Q^{-1}-B_i$ on its coordinates. The non-Gaussian terms sum to $e(v)$
+by conditioning. The trace terms can be evaluated by completing
+the square. Indeed, for $X=Dv$, \eqref{eq:pcti} gives
+\begin{align*}
+ [X,X]+[\mathcal P X+\mathcal T,\mathcal P X+\mathcal T]
+ &=[GX+\mathcal P^*\mathcal T,G^{-1}(GX+\mathcal P^*\mathcal T)]+r(v),
+\end{align*}
+since $\mathcal R^{-1}=I-\mathcal P G^{-1}\mathcal P^*$.
+Here $GX+\mathcal P^*\mathcal T=Dv+\sum_i c_i Dv_i=D^2 f$.
+The first term is therefore nonnegative, as $G^{-1}$ preserves symmetry
+and is positive in the Hilbert inner product. Keeping the joint Gaussian
+precision term and dropping the prefix precision terms gives
+\begin{equation}\label{eq:pccomplete}
+ \mathfrak d(w)\ \ge\ E v^\top Q^{-1}v+e(v)+r(v).
+\end{equation}
+
+\smallskip\noindent\textbf{Positivity by conditional increments.}
+We prove $|r(v)|\le e(v)$ for \emph{every} square-integrable $v$.
+For $2\le j\le L+1$ let $\Delta_j v$ retain only the first $j-1$
+blocks of $E_j v-E_{j-1} v$, and use the same convention for $p$.
+Define lists of matrices on these old coordinates by
+\[
+ D_j=E_{j-1}[(\Delta_j v)(\Delta_j p)^\top],\qquad
+ C_j=E_{j-1}[(\Delta_j p)(\Delta_j p)^\top].
+\]
+Denote the lists by $\mathcal D,\mathcal C$ and set
+$(W\mathcal D)_i=\sum_{j>i}P_i D_j$.
+Orthogonality of the conditional increments after any prefix, together
+with \eqref{eq:pccond}, gives, for $\mathcal B=(B_i)_i$,
+\begin{equation}\label{eq:pcmart}
+ \mathcal T=W\mathcal D,\qquad
+ \mathcal R\mathcal B=W\mathcal C,\qquad
+ e(v)=\sum_j E(\Delta_j v)^\top H_{j-1}\Delta_j v .
+\end{equation}
+In particular $(W\mathcal C)_i$ is the sum of conditional
+second moments of the subsequent martingale differences of $p$,
+restricted to the first $i$ blocks. By \eqref{eq:pccond} this
+is $B_i+P_iH=(\mathcal R\mathcal B)_i$.
+For the last equality, condition on each prefix $i$ before expanding
+the quadratic with $B_i$, which uses only that prefix.
+
+Use the unweighted sum pairing on lists indexed by $j$. The blocks of
+$\mathcal K=W^*\mathcal R^{-1}W$ are
+\begin{equation}\label{eq:pckernel}
+ \mathcal K_{jk}=\frac{1}{a_j a_k}
+                 \sum_{i<\min(j,k)}\delta_i P_i ,
+\end{equation}
+where $k$ in the subscript denotes a second increment index.
+Indeed all projection factors commute. On the layer $P_l-P_{l-1}$
+for $l<j\le k$, setting $b_i=1/a_i$, the two terms from the formula
+for $\mathcal R^{-1}$ give the coefficient
+\[
+ (b_l-b_j)-(b_l-b_j)(b_l-b_k)/b_l=b_j b_k(a_j-a_l).
+\]
+It vanishes on layers $l\ge j$ and on the kernel of $P_L$, giving
+\eqref{eq:pckernel} by symmetry.
+In particular $(\mathcal K\mathcal C)_j=(W^*\mathcal B)_j=H_{j-1}$.
+
+Now $r(v)=[\mathcal D,\mathcal K\mathcal D]$. Each summand involving
+$P_i$ in \eqref{eq:pckernel} has, before its positive scalar coefficient,
+the form
+\[
+ E\big[(\Delta_j p\cdot\Delta_k v')
+       (\Delta_k p'\cdot\Delta_j v)\big],
+\]
+where both inner products use only the first $i$ blocks
+and the two copies are independent conditionally on this prefix.
+This follows by first integrating the two outer products separately.
+Bound the absolute value by half the sum of the two expected squares.
+Their contributions agree after summing by symmetry in $j,k$. The
+square of the second factor summed with these coefficients gives
+$\sum_j E(\Delta_j v)^\top(\mathcal K\mathcal C)_j\Delta_j v=e(v)$.
+This proves the desired bound.
+
+Polarize the nonnegative quadratic form $e+r$ against $v^*=Ap$.
+Block diagonality gives $v_i^*=A p_i$ and
+$\mathcal T^*=A\mathcal R\mathcal B$, with left multiplication on
+each block matrix. This multiplication commutes with all projections.
+Using \eqref{eq:pccond} and cyclicity of the trace gives
+\[
+ e(v^*)=r(v^*)=\sum_i c_i E\operatorname{tr}
+       \big(A B_i A(B_i+P_i H)\big)=T .
+\]
+The two polarized terms $e(v,v^*)$ and $r(v,v^*)$ both equal
+$\sum_i c_i E\operatorname{tr}(T_i A B_i)$. Thus for the solution of
+\eqref{eq:pcdiv} the bilinear pairing and squared length are
+\[
+ (e+r)(v,Ap)=-2E wU,\qquad (e+r)(Ap,Ap)=2T .
+\]
+By Cauchy--Schwarz we obtain
+\begin{equation}\label{eq:pcvariance}
+ (E wU)^2\le \tfrac12 T\big(e(v)+r(v)\big).
+\end{equation}
+
+\smallskip\noindent\textbf{Quantitative bounds.}
+Write $B=\operatorname{tr}(\sum_i Q_i)$. For any block vector $y$,
+\[
+ y^\top J_i y\le R^2\Big|\sum_{l\le i}y_l\Big|^2
+ \le R^2 B\sum_{l\le i} y_l^\top Q_l^{-1}y_l .
+\]
+Use $\sum_{i<j}\delta_i\le a_j$ in \eqref{eq:pcpartial} and
+\eqref{eq:pcmart}. For each block $l$, orthogonality bounds the sum of
+the expected squared $Q_l^{-1}$ norms of its increments $j>l$ by
+$E(v^{(l)})^\top Q_l^{-1}v^{(l)}$. Hence
+$e(v)\le R^2 B E v^\top Q^{-1}v$. Together with $|r(v)|\le e(v)$
+and \eqref{eq:pccomplete} this gives
+\[
+ e(v)+r(v)\le \frac{2R^2B}{1+2R^2B}\,\mathfrak d(w).
+\]
+For $w=u_0$ we have $E wU=\mathfrak d(w)$. Apply \eqref{eq:pcvariance}
+and cancel $\mathfrak d(w)$ when positive. By \eqref{eq:pcsecond},
+\begin{equation}\label{eq:pctwo}
+ \frac{T}{2(1+2R^2 B)}\le -\ddot{\mathcal L}\le\frac T2 .
+\end{equation}
+
+To lower bound $T$, for each spin $s$ and every $x\in\mathbb R^k$,
+convexity of $y\log y$ and concavity of $\log\pi_s$ give
+\begin{align*}
+ \log\frac{\nu_s}{\pi_s(x)}
+ &\le E[\log \pi_s(S)\mid\sigma=s]-\log\pi_s(x)\\
+ &\le (s-\nabla F_L(x))\cdot\big(E[S\mid\sigma=s]-x\big).
+\end{align*}
+The first inequality uses $E\pi_s(S)=\nu_s$ and the conditional density
+$\pi_s(S)/\nu_s$ of the increments given that spin relative to their
+joint marginal. Gaussian integration by parts yields
+\[
+ E[z_l\mid\sigma=s]=Q_l E[p^{(l)}\mid\sigma=s],\qquad
+ E|S|^2=B+\sum_l E S^\top Q_l p^{(l)} .
+\]
+Thus $|E[S\mid\sigma=s]|\le 2RB$ and $E|S|\le\sqrt B+2RB$.
+We obtain $\pi_s(x)\ge \alpha(x)\nu_s$ with
+$\alpha(x)=\exp(-4R^2B-2R|x|)$. Minimizing the second moment of each
+scalar projection over centering constants yields
+$M_i\succeq E_i M_L\succeq (E_i\alpha(S))V$. For symmetric $C$,
+$\operatorname{tr}(C M C M)$ is nondecreasing in $M\succeq0$ since
+its derivative along $N\succeq0$ is $2\operatorname{tr}(C M C N)\ge0$.
+By Jensen,
+$E[(E_i\alpha(S))^2]\ge (E\alpha(S))^2\ge\exp(-16R^2B-4R\sqrt B)$.
+Inserting these estimates and $M_i\preceq R^2 I$ into
+\eqref{eq:pctelescope} gives
+\[
+ e^{-16R^2B-4R\sqrt B}\sum_i\delta_i|V^{1/2} A_i^+ V^{1/2}|^2
+ \le T\le R^4\sum_i\delta_i |A_i^+|^2 .
+\]
+
+\smallskip\noindent\textbf{Passage to paths.}
+In a direction $d$ of the cumulative path values,
+$A_i^+=2d_i$ and $B=2\operatorname{tr}q_L$.
+By \eqref{eq:pcdef} and \eqref{eq:pcgradient} the gradient for the
+inner product with weights $\delta_i$ has values
+\begin{equation}\label{eq:pcslope}
+ p_\nu(q)_i=E[m_i m_i^\top] .
+\end{equation}
+They are increasing and bounded by $D_\nu$ by the martingale property.
+The Hessian of $\psi_\nu$ is positive semidefinite with operator norm
+at most $2R^4$ by \eqref{eq:pctwo}. Integrating this Hessian along the
+segment gives the gradient bound and \eqref{eq:pathsupport}.
+Using the lower estimate in \eqref{eq:pctwo} along the same segment,
+with $B\le 2b$ throughout, gives \eqref{eq:pcstrong}. The factor
+$1/2$ from the integral of the Taylor remainder cancels the remaining
+factor two in the conversion from covariance to path directions.
+Integrating the gradient itself gives the $L^1$ Lipschitz bound.
+
+For fixed finite grids we justify the boundary limit explicitly.
+Add $\epsilon I$ to each covariance and replace a zero first
+exponent by $\epsilon$, choosing $\epsilon$ below the next exponent.
+The initial zero interval then has length tending to zero. Use
+the same independent standard normal vectors $Z_i$ to realize all
+increments as $(Q_i+\epsilon I)^{1/2}Z_i$. The square roots converge
+and are bounded in norm by a common $A<\infty$. For fields in a
+compact set all the log recursions are $R$-Lipschitz in $x$, and
+$|F_i(0)|$ is bounded uniformly in $\epsilon$. Indeed for
+$D_i=F_i(x+z_i)-F_i(x)$, $|D_i|\le RA|Z_i|$, and
+$a^{-1}\log\mathbb E\exp(a D_i)$ is between $\mathbb E D_i$ and
+$\log\mathbb E\exp(|D_i|)$ for $0<a\le1$, using the original
+increment law. Induct from the terminal log sum. At a vanishing
+exponent the same expression equals $\mathbb E D_i+O(a)$ uniformly,
+by the integrable Taylor majorant $(RA|Z_i|)^2\exp(RA|Z_i|)$
+for the exponential remainder divided by $a^2$. Backward induction
+and Gaussian domination therefore give convergence of all the
+recursions for converging fields and inputs.
+
+The coercivity estimate in the gauge $\max h_s=0$ and the
+uniform bound at the trial field zero put all optimizers in a
+common compact set, since the positive weights $\nu_s$ are fixed.
+Every limit point minimizes the limiting objective. Positive
+terminal probabilities still imply strict convexity modulo constants,
+so the optimizers converge. For the tilted moments, each density
+factor is $\exp(a_iD_i)/\mathbb E_{z_i}\exp(a_iD_i)$ at the current input.
+Its denominator is bounded below by $\exp(-RA\mathbb E|Z_i|)$, so the
+product is bounded by $C\exp(RA\sum_i|Z_i|)$ independently of
+$\epsilon$. This envelope has moments of every finite order.
+The terminal conditional mean is bounded and continuous, and the
+preceding means are its iterated tilted expectations. Dominated
+convergence first for these means and then for their second moments
+gives convergence in \eqref{eq:pcslope}. The shrinking initial
+interval contributes a vanishing error by boundedness.
+The trace bound on the approximants tends to the original bound.
+Only the final finite-dimensional value, gradient and inequalities
+pass to this limit. No estimate of an inverse singular covariance
+or a Sobolev norm uniform in the smallest eigenvalue is involved.
+
+Refining the partition by inserting zero increments leaves the value
+and \eqref{eq:pcslope} unchanged as paths. Thus the estimates hold for
+any two step paths by common refinement. For a general monotone path
+take its interval averages on dyadic partitions. They preserve the
+order and any trace bound, and converge in $L^p$ for $p=1,2$ whenever
+the path belongs to that space. The value extends in $L^1$ and the
+gradient in $L^2$, independently of the approximants. The latter limit
+has an increasing right-continuous representative between zero and
+$D_\nu$, by passing to an almost everywhere convergent subsequence and
+taking right limits. All the asserted bounds pass to these limits.
+\end{proof}
+
+\section{A variational formula for nonconvex mean-field interactions}\label{sec:hopf}
+
+We first give a consequence of Theorem~\ref{thm:pathconvexity}
+independent of the geometry of the lattice. The sign of free energy
+in this section is that of \cite{CHI}, namely minus the pressure.
+Let $\lambda$ be a probability supported in the unit ball of
+$\mathbb R^k$. Write $\mathcal Q_p$ for the cone of right-continuous
+nondecreasing positive semidefinite paths on $[0,1)$ in $L^p$.
+Suppose that $\xi$ satisfies the covariance assumptions in
+\cite[Section~1]{CHI}. Thus $\xi$ is smooth on real $k$-by-$k$
+matrices, with an absolutely convergent power series everywhere,
+$\xi(0)=0$, and for each $N$ there is a centered Gaussian Hamiltonian
+with covariance
+\[
+ \mathbb E X_N(\sigma) X_N(\tau)=N\xi(R_N(\sigma,\tau)),
+ \qquad R_N(\sigma,\tau)=N^{-1}\sum_{i=1}^N \sigma_i\tau_i^\top .
+\]
+Here the Gaussian covariance is defined on all real configurations as
+in \cite[(1.1)]{CHI}. For $t\ge0$ define
+\[
+ F_N(t,0)=-\frac1N\mathbb E\log\int
+  \exp\{\sqrt{2t}X_N(\sigma)-tN\xi(R_N(\sigma,\sigma))\}
+             \,d\lambda^{\otimes N}(\sigma).
+\]
+More generally $F_N(t,q)$ denotes the enriched free energy of
+\cite[Section~2]{CHI}, with external path $q\in\mathcal Q_2$.
+At a step path this adds the independent one-site Gaussian increments
+of covariance twice the path increments, with the terminal self-energy
+subtracted and the successive log recursions as in
+Section~\ref{sec:pathconvexity}, conditional on $X_N$.
+
+For $\nu$ a probability on $\operatorname{supp}\lambda$, let
+$\varphi_\nu$ be the single-site constrained functional with
+\emph{reference measure $\nu$}. Explicitly it is the supremum over
+bounded Borel $h$ of $\nu h$ minus the one-site log recursion with
+terminal log integral
+\[
+ \log\int\exp\{h(s)+s\cdot x-s^\top q(1-)s\}\,d\nu(s)
+\]
+for bounded step paths $q$, extended by continuity \cite[(1.3), Lemma~2.2]{CHI}.
+For $p\in\mathcal Q_\infty$ put $H(p)=\int_0^1\xi(p(s))\,ds$.
+
+\begin{theorem}\label{thm:hopf}
+For every $t\ge0$, $q\in\mathcal Q_2$,
+\[
+ \lim_{N\to\infty}F_N(t,q)=
+ \min_{\nu\in\mathcal P(\operatorname{supp}\lambda)}
+  \{\operatorname{Ent}(\nu\mid\lambda)+f^\nu(t,q)\},
+\]
+where $\operatorname{Ent}$ is relative entropy, infinite without
+absolute continuity, and
+\begin{equation}\label{eq:hopf}
+ f^\nu(t,q)=
+ \sup_{p\in\mathcal Q_\infty}\inf_{y\in\mathcal Q_\infty}
+ \{\varphi_\nu(y)+\langle q-y,p\rangle+tH(p)\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Chen, Ho and Issa \cite[Theorem~1.1 and Definition~5.2]{CHI}
+give exactly this minimum with $f^\nu$ the Hamilton--Jacobi
+solution of initial value $\varphi_\nu$. For finite support,
+$\varphi_\nu=\psi_\nu-\sum_s\nu_s\log\nu_s$ by shifting the
+terminal fields. This is convex by Theorem~\ref{thm:pathconvexity}.
+For general $\nu$, approximate weakly on the compact support
+by finite laws. At time zero $f^\nu(0,q)=\varphi_\nu(q)$
+by \cite[Definition~5.2]{CHI} and $L^1$ continuity. The
+$W_1$ continuity assertion of \cite[Proposition~6.1]{CHI} therefore
+gives pointwise convergence of the initial values on $\mathcal Q_2$,
+preserving convexity. The initial value is increasing in the dual
+cone order and $1$-Lipschitz in $L^1$ by \cite[Lemma~2.2]{CHI}.
+Both properties also follow directly for finite laws by the supporting
+slopes in Section~\ref{sec:pathconvexity} and pass to the limit.
+For Gaussian interpolation between paths $q,q'$ one can always
+use $\sqrt{1-s}\,w^q+\sqrt s\,\widetilde w^{q'}$ with independent
+endpoint fields on the same tree. Its covariance interpolates
+linearly. This avoids requiring the difference $q'-q$ itself to be
+an admissible covariance path.
+For properness, realize any positive semidefinite $A,B,C$ by
+matrices $U,V,W$ on disjoint column blocks of size $k$ with
+$UU^\top/N=A$, $VV^\top/N=B$, $WW^\top/N=C$, $N=3k$.
+The variances of $X_N(U+V)-X_N(U)$ and
+$X_N(U+V+W)-X_N(U+V)-X_N(U+W)+X_N(U)$, divided by $N$, are
+$\xi(A+B)-\xi(A)$ and
+$\xi(A+B+C)-\xi(A+B)-\xi(A+C)+\xi(A)$, respectively, by the
+covariance formula. Their nonnegativity gives both required
+monotonicities. This puts the equation in the setting of
+\cite[Theorem~4.7(3), (4.17)]{CX}.
+
+Here are details of the passage to paths, so that continuity of the
+integrated Hamiltonian need only be used on uniformly bounded sets
+of paths. Let $P_j$ average on the $j$ equal intervals of the
+uniform grid, identifying grid vectors with step paths. For every
+$z\in\mathcal Q_2$, $z-P_jz$ belongs to the dual cone. Indeed,
+pairing against an increasing path is a sum of within-interval
+covariances, each nonnegative by integrating the Frobenius product
+of two positive semidefinite differences over ordered points.
+Thus $\varphi_\nu(P_jz)\le\varphi_\nu(z)$. For
+$C(p)=\sup_{z\in\mathcal Q_2}(\langle z,p\rangle-\varphi_\nu(z))$,
+the grid conjugate of a grid path $p$ therefore equals $C(p)$,
+and $C(P_jp)\le C(p)$ for any $p\in\mathcal Q_\infty$.
+
+The finite-dimensional Hopf formula
+\cite[Proposition~6.3]{CXcones}, in the form
+\cite[Theorem~2.2(2d), Appendix~B]{CX}, applies on the grid cones.
+They have the required biconjugation property, and the grid
+Hamiltonian is locally Lipschitz and increasing in the dual cone
+order since its gradient preserves increasing positive semidefinite
+paths by properness. Thus for initial data restricted to the grid,
+the solution at $(t,P_jq)$ is the supremum over grid paths $p$ of
+$\langle q,p\rangle+tH(p)-C(p)$. This is at most the right side
+of \eqref{eq:hopf}, since bounded paths are dense in $\mathcal Q_2$
+and $\varphi_\nu$ is continuous. Conversely, for any fixed bounded
+trial $p$, $P_jp\to p$ in $L^2$ with a common uniform bound, so
+$H(P_jp)\to H(p)$. Using $C(P_jp)\le C(p)$ proves the reverse
+inequality in the limit. This grid limit is the definition of
+$f^\nu$ in \cite[Definition~5.2]{CHI}.
+\end{proof}
+
+The order of optimization matters. The law is fixed throughout the
+inner problem. Minimizing over laws before the evolution can give
+a different value, as in \cite{Erichsen}. The use of constrained
+convexity in \cite{BM} concerns Ising spins at fixed magnetizations,
+and \cite{Sph} uses spherical spins at fixed self-overlap.
+Here the entire one-site distribution enters the initial condition.
+
+\subsection{An attained maximum over one path}\label{sec:singlemax}
+
+The two path variables in \eqref{eq:hopf} can be reduced to one.
+The maximizing path can also be chosen to satisfy a fixed-point
+equation. Both assertions concern the problem at fixed $\nu$.
+
+Write $D_\nu=\int ss^\top\,d\nu(s)$. Denote by $\nabla\xi$ the gradient
+of the restriction to symmetric matrices, applied pointwise to paths.
+For $y\in\mathcal Q_2$ let $g_\nu(y)$ denote the $L^2$ gradient of
+$\varphi_\nu$ along the cone, in the following precise sense:
+\begin{equation}\label{eq:singlegrad}
+ 0\le\varphi_\nu(z)-\varphi_\nu(y)-\langle z-y,g_\nu(y)\rangle
+ \le\|z-y\|_2^2\qquad(z\in\mathcal Q_2).
+\end{equation}
+There is a unique such gradient. It lies in $\mathcal Q_\infty$ and
+$0\preceq g_\nu(y)\preceq D_\nu$ pointwise.
+
+\begin{proposition}\label{prop:singlemax}
+Under the hypotheses of Theorem~\ref{thm:hopf},
+\begin{equation}\label{eq:singlemax}
+ f^\nu(t,q)=\max_{y\in\mathcal Q_2}
+ \big\{\varphi_\nu(y)+\langle q-y,g_\nu(y)\rangle+t H(g_\nu(y))\big\}.
+\end{equation}
+A maximizer can be chosen with
+\begin{equation}\label{eq:singlefixed}
+ y=q+t\nabla\xi(p),\qquad p=g_\nu(y).
+\end{equation}
+Thus the maximum can equally be restricted to the solutions of
+\eqref{eq:singlefixed}. In particular one may restrict to $y-q$ in
+$\mathcal Q_\infty$ with $\|y-q\|_\infty\le
+t\max_{0\preceq A\preceq D_\nu}|\nabla\xi(A)|$.
+\end{proposition}
+
+\begin{proof}
+First, paths in $\mathcal Q_\infty$ with a common bound are relatively
+compact in $L^2$. For a sequence of such paths apply Helly selection
+to the scalar quadratic forms in the coordinate vectors and their
+pairwise sums. Polarization gives almost everywhere matrix convergence,
+hence $L^2$ convergence by boundedness. The order passes to the limit
+on a set of full measure and then to its right-continuous representative.
+In particular the box $0\preceq p\preceq D_\nu$ in $\mathcal Q_\infty$
+is compact in $L^2$.
+
+For finite $\nu$, \eqref{eq:singlegrad} and the bounds on $g_\nu$ follow
+from Theorem~\ref{thm:pathconvexity} and the constant shift of reference
+measure. For general $\nu$ use the same finite approximations as in the
+proof of Theorem~\ref{thm:hopf}. At fixed $y$ pass to a convergent
+subsequence of the gradients using $D_{\nu_j}\preceq I$. The bounds and
+\eqref{eq:singlegrad} pass to the limit since $D_{\nu_j}\to D_\nu$ and
+the functionals converge pointwise. If two gradients work, test with
+$z=y+\epsilon u$ for $u\in\mathcal Q_\infty$ and let $\epsilon\downarrow0$.
+The difference is orthogonal to every such $u$. These paths span a
+dense subspace of symmetric matrix fields in $L^2$, since they include
+rank-one matrices times indicators of terminal intervals. This proves
+uniqueness.
+
+Fix $\nu$ and put $\varphi=\varphi_\nu$. Define the restricted conjugate
+\[
+ C(p)=\sup_{z\in\mathcal Q_2}\{\langle z,p\rangle-\varphi(z)\},
+ \qquad p\in\mathcal Q_\infty .
+\]
+Bounded step paths suffice in this supremum by approximation.
+By \eqref{eq:singlegrad}, $C(g_\nu(y))=\langle y,g_\nu(y)\rangle-\varphi(y)$.
+In particular every trial value in \eqref{eq:singlemax} is bounded above
+by \eqref{eq:hopf}. Moreover $\varphi(z)\le\varphi(0)+\langle z,D_\nu\rangle$
+by using the supporting plane at $z$ and testing at zero, with $D_\nu$
+viewed as a constant path. If $p$ exceeds $D_\nu$ in some quadratic form
+at any time, it does so on the entire remaining interval by monotonicity.
+Using arbitrarily large multiples of the corresponding rank-one matrix
+on this interval gives $C(p)=+\infty$.
+
+Hence the supremum of $J(p)=\langle q,p\rangle+tH(p)-C(p)$ in
+\eqref{eq:hopf} is attained on the compact box above. Indeed $C$ is lower
+semicontinuous as a supremum of continuous affine functions, $H$ is
+continuous on the box, and $C(g_\nu(0))$ is finite. Among maximizers
+choose $p$ maximizing the additional continuous linear functional
+\[
+ \mathcal A(p)=\int_0^1 s\,\operatorname{tr}p(s)\,ds .
+\]
+This choice handles possible normal directions at the boundary of the
+path cone. If $d\in L^2$ is symmetric and $\langle d,u\rangle\ge0$ for
+all $u\in\mathcal Q_2$, then
+$\int_s^1 d(r)\,dr\succeq0$ for all $s$ by the rank-one tests.
+Consequently $\mathcal A(d)\ge0$ by Fubini. Equality forces every
+tail integral to vanish by continuity and positivity, whence $d=0$
+almost everywhere.
+
+Set $y=q+t\nabla\xi(p)$. Properness of $\xi$ means that $\xi$ and
+each positive semidefinite increment $A\mapsto\xi(A+B)-\xi(A)$,
+$B\succeq0$, are increasing in the matrix order. Differentiating
+in positive semidefinite directions shows that $\nabla\xi$ is
+positive semidefinite and order preserving. Thus $y\in\mathcal Q_2$
+and its difference from $q$ satisfies the stated bound.
+For any $r\in\mathcal Q_\infty$ with $C(r)<\infty$, compare $J(p)$
+with $J((1-\epsilon)p+\epsilon r)$, use convexity of $C$ and let
+$\epsilon\downarrow0$. This gives
+\[
+ C(r)\ge C(p)+\langle y,r-p\rangle .
+\]
+Taking $r=g_\nu(y)$ proves $C(p)=\langle y,p\rangle-\varphi(y)$
+by the defining inequality for $C$. Hence $p$ supports $\varphi$
+at $y$. For $g=g_\nu(y)$, testing this support along feasible segments
+and using \eqref{eq:singlegrad} gives
+$\langle g-p,z-y\rangle\ge0$ for all $z\in\mathcal Q_2$.
+Taking $z=0,2y$ shows $\langle g-p,y\rangle=0$. Thus $g-p$ pairs
+nonnegatively with the entire cone. In particular $H(g)\ge H(p)$,
+by integrating the pairing with $\nabla\xi((1-s)p+s g)$ over
+$0\le s\le1$. We conclude that
+\[
+ J(g)-J(p)=\langle q-y,g-p\rangle+t(H(g)-H(p))\ge0 .
+\]
+Both paths maximize $J$, and the choice of $p$ gives
+$\mathcal A(g-p)\le0$. The strictness just proved forces $g=p$.
+This yields \eqref{eq:singlefixed} and equality in \eqref{eq:singlemax}.
+\end{proof}
+
+\section{An affine pressure bound on regular networks}\label{sec:affine}
+
+We extend the comparison of Aronow and Lopatto~\cite[Section~4]{ALgraph}
+to restricted sets of vector configurations. We use their independent
+first-level disorder and a sampled set of rows. The new features are a
+comparison with site-dependent affine functions, a joint synchronization
+test for the entire matrix of row overlaps, and a partition argument
+that permits different terminal spin laws at different sites.
+
+Let $S$ be a symmetric stochastic matrix on $n$ sites, with nonnegative
+entries and $b=\max S_{xy}$. Its eigenvalues may be negative. Let
+$E\subset\mathbb R^k$ be a fixed finite alphabet, $\pi$ a strictly positive
+weight on it, and $R_2=\max_{a\in E}|a|^2$. For matrices use the Frobenius
+product $A:B=\mathrm{tr}(A^\top B)$, including on nonsymmetric matrices.
+For arrays indexed by sites put
+\[
+ (d,e)_n=\frac1n\sum_x d_x:e_x,\qquad
+ H(d)=c(d,Sd)_n,\qquad c=\beta^2/4 .
+\]
+Use $\|\cdot\|_{2,n}$ for the associated norm, also for scalar or vector
+arrays. Set $U_x(\sigma,\tau)=\sigma_x\tau_x^\top$ and
+$D_x(\sigma)=U_x(\sigma,\sigma)$. The centered Gaussian interaction
+$X$ has covariance $2nH(U(\sigma,\tau))$. It can be realized as
+$\sqrt{2c}\sum_{x,y}\sqrt{S_{xy}}\,g_{xy}\,\sigma_x\cdot\sigma_y$
+with independent standard Gaussians on ordered pairs. In particular for
+$E=\{-1,1\}^k$ this is the sum of $k$ scalar Hamiltonians with the same
+disorder and inverse temperature $\beta$, up to a common centered Gaussian
+constant from the diagonal. For any deterministic nonempty set
+$C\subset E^n$ write
+\[
+ F_C=-\frac1n\mathbb E\log
+ \sum_{\sigma\in C}\pi^{\otimes n}(\sigma)
+ \exp\{X(\sigma)-n H(D(\sigma))\}.
+\]
+
+Take depth $K\ge1$, masses $a_j=j/(K+1)$ for $1\le j\le K$,
+$a_0=0$, $a_{K+1}=1$, and weights $w_j=a_{j+1}-a_j$ for $0\le j\le K$.
+Let $\mathcal C_B$ consist of paths of symmetric matrices
+$0=q_0\preceq q_1\preceq\cdots\preceq q_K\preceq B I$.
+Write $[p,q]=\sum_j w_j p_j:q_j$ for one-site paths,
+$\langle p,q\rangle_n=n^{-1}\sum_x[p_x,q_x]$ for arrays of paths and
+$\mathcal H(p)=c\langle p,Sp\rangle_n$. In this section the one-site
+normalization is as follows. With independent normal increments of
+covariance $2(q_j-q_{j-1})$ and sum $Y$, start at
+\[
+ L_K=\log\sum_{a\in E}\pi(a)
+       \exp\{h(a)+Y\cdot a-q_K:aa^\top\},\qquad
+ L_{j-1}=a_j^{-1}\log\mathbb E_j\exp(a_j L_j),
+\]
+where $\mathbb E_j$ integrates the $j$th increment. Put
+$\psi(q,h)=-L_0$ and
+$\psi_\nu(q)=\sup_{h\in\mathbb R^E}\{\psi(q,h)+\nu\cdot h\}$.
+
+\begin{proposition}\label{prop:affine}
+Fix $P>0$, $B\ge c(R_2+P)$, $K$ and $\eta>0$. As $b\to0$, there is a
+deterministic cover of $E^n$ by $\exp(o(n))$ classes $C$. Each class
+specifies a partition into a bounded number of bins and the empirical
+spin law of each bin. Denote by $\nu_x$ the law of the bin containing $x$
+and put $d_x=\sum_{a\in E}\nu_x(a)aa^\top$. For every $\sigma\in C$,
+\begin{equation}\label{eq:affine-match}
+ \max_{a\in E}\big\|S(\mathbf 1_{\{\sigma=a\}}-\nu(a))\big\|_{2,n}
+ \le\eta ,
+\end{equation}
+where both vectors inside $S$ are indexed by sites.
+Uniformly in the class, in every deterministic nonempty subset $C'\subset C$,
+and in all choices $p_x\in\mathcal C_P$,
+\begin{equation}\label{eq:affine-main}
+ F_{C'}\ \ge\ \mathcal H(p)+\frac1n\sum_x
+ \inf_{q\in\mathcal C_B}\{\psi_{\nu_x}(q)-[p_x,q]\}
+ -\frac{C_{\beta,R_2}}{\sqrt{K+1}}-\eta-o(1).
+\end{equation}
+One may start from any given bounded-size partition and require all
+partitions to refine it. The same conclusion holds simultaneously for a
+list of $\exp(o(n))$ starting partitions, using a separate cover for each.
+One may require~\eqref{eq:affine-match} for any fixed finite number of
+additional symmetric stochastic matrices with vanishing maximal entries.
+\end{proposition}
+
+Thus the ordinary positive pressure on $C'$ is bounded above by $H(d)$
+minus the right hand side of~\eqref{eq:affine-main}, up to $O_{\beta,E}(\eta)$.
+Indeed \eqref{eq:affine-match} controls $S(D-d)$ and
+$H(D)-H(d)=c(D+d,S(D-d))_n$. Taking the maximum of such upper bounds
+controls pressure on a union of $\exp(o(n))$ sets up to $o(1)$.
+The normalized log sums are Lipschitz functions of the Gaussians with
+constant at most $\sqrt{2c/n}\,R_2$, by the covariance on the diagonal.
+Gaussian concentration bounds the expected maximum fluctuation by
+$O_{\beta,R_2}(\sqrt{(\log M)/n})$ for $M$ sets, and summing costs
+$(\log M)/n$.
+
+\subsection{The enriched system}
+Fix $C'$. Use the normalized Ruelle cascade on leaves $\alpha\in\mathbb N^K$
+with parameter $a_j$ at the branching from depth $j-1$ to $j$, and weights
+$v_\alpha$. Use independent Gaussian marks at every nonroot vertex,
+independent also of the cascade. For $t\in[0,1]$ and site paths $q_x$
+define
+\begin{align*}
+ \mathcal X(\alpha,\sigma)
+  &=\sqrt t\,X^{(\alpha_1)}(\sigma)-tnH(D(\sigma))
+   +\sum_x\{Y_x(\alpha)\cdot\sigma_x-q_{x,K}:D_x(\sigma)\}\\
+  &\quad +s\sum_{x\in T,\,i\in I} y_{xi}G_{xi}(\alpha,\sigma).
+\end{align*}
+The first term uses independent copies of $X$ at depth one. The $Y_x$
+are independent sums along the path with the one-site covariances above.
+The independent centered perturbation fields $G_{xi}$, specified below,
+are sums of vertex marks with variance at most one at every leaf and
+configuration. Define
+\[
+ \widehat F=-\frac1n\log\sum_\alpha v_\alpha
+       \sum_{\sigma\in C'}\pi^{\otimes n}(\sigma)e^{\mathcal X(\alpha,\sigma)},
+ \qquad F(t,q,y)=\mathbb E\widehat F ,
+\]
+and $F_0(t,q)$ by setting $s=0$. Brackets without a subscript denote
+replicas from this joint Gibbs measure. Write $J_{ab}=\alpha^a\wedge\alpha^b$
+for their common depth, $\vartheta_{ab}=J_{ab}/K$, and
+$U^{ab,*}=\mathbf 1_{\{J_{ab}\ge1\}}U(\sigma^a,\sigma^b)$.
+The cascade recursion and overlap identity
+\cite[Theorem~4.7]{ALgraph} (see also
+\cite[Theorems~5.25 and 5.28 and Section~6.4]{DM}) apply since the leaf log sum has all exponential
+moments. Hence $\mathbb E\langle\mathbf 1_{\{J_{12}=j\}}\rangle=w_j$.
+Indeed adding an independent normal mark of variance $v$ at
+each vertex of depth $i$ increases the expected log partition
+function by $a_i v/2$ by the recursion. Its right derivative
+at zero by Gaussian integration by parts is
+$(1-\mathbb E\langle\mathbf 1_{\{J_{12}\ge i\}}\rangle)/2$.
+Taking differences gives the stated weights.
+At $(1,0)$ without perturbations only the first mark enters. The recursion
+therefore gives $F_0(1,0)\le F_{C'}$ by Jensen's inequality.
+
+The two needed derivatives, in the pairing $\langle\cdot,\cdot\rangle_n$
+for paths, are
+\begin{equation}\label{eq:affine-deriv}
+ \partial_t F=\mathbb E\langle H(U^{12,*})\rangle,\qquad
+ D_q F=r,\qquad
+ r_{x,j}=\frac{\mathbb E\langle U_x^{12,*}\mathbf 1_{\{J_{12}=j\}}\rangle}{w_j}
+ \ \in\mathbb R^{k\times k}.
+\end{equation}
+Here $r_x\in\mathcal C_{R_2}$. To verify the derivatives, apply Gaussian
+integration by parts as in \cite[Lemma~4.9]{ALgraph}. The self terms
+cancel the derivatives of the explicit compensators, pointwise even
+when the spin self matrices vary. The cross terms differentiate
+$2nt H(U^{12,*})+2\sum_x q_{x,J_{12}}:U_x^{12,*}$ with factor $1/(2n)$.
+Exchangeability makes $r_{x,j}$ symmetric. The identities extend to
+feasible one-sided variations at the boundary by continuity along
+segments. Indeed realize all marks by matrix square roots acting on
+fixed Gaussians. On compact parameter sets the supremum of a leaf
+partition function has finite expectation, uniformly over leaves.
+Conditioning on the weights gives an almost surely summable dominator
+for the weighted sums. Hence bounded replica averages are continuous
+after expectation. The finite recursion gives continuity of the log
+expectation, and integration of the interior derivative along segments
+gives the boundary assertion.
+
+For the order of $r$, fix a site and a scalar projection $v\cdot\sigma_x$.
+Let $L_j$ now denote the partial recursion of the full leaf log sum.
+Tilt the law of the $j$th mark given the earlier marks by
+$\exp(a_j(L_j-L_{j-1}))$. With a scalar field added to that projection,
+the field derivatives $m_j=L_j'$ form a martingale in this law, bounded
+by $\sqrt{R_2}\,|v|$. The Hessian recursion is
+$L_{j-1}''=\mathbb E_{j-1}^{*} L_j''+
+a_j\mathrm{Var}_{j-1}^{*}(m_j)$ under this tilt.
+Varying $q_{x,j}$ in direction $vv^\top$ raises the scalar increment
+variance at $j$ by twice the variation and lowers it at $j+1$ by the
+same amount if $j<K$. The first change contributes
+$\mathbb E^*(L_j''+a_j m_j^2)$ to the derivative of $L_0$ by the
+Gaussian heat identity. Subtracting the next contribution gives
+$-w_j\mathbb E^*m_j^2$ by the Hessian recursion. At $j=K$ subtract
+the terminal compensator derivative
+$\mathbb E^*(L_K''+m_K^2)$ instead. Thus
+$v^\top r_{x,j}v=\mathbb E^* m_j^2$ for $j\ge1$.
+Together with $r_{x,0}=0$ this proves the assertion, also by continuity
+at singular increments.
+
+\subsection{Controlling the full row overlap}
+We only need to test vectors of bounded entries. There is a probability
+vector $\omega$ supported on a set $T$ of at most $m=\lceil n\sqrt b\rceil$
+sites such that
+\begin{equation}\label{eq:affine-sparse}
+ \|Sv\|_{2,n}^2\le\sum_x\omega_x |(Sv)_x|^2
+       +4 b^{1/4}\|v\|_\infty^2
+ \qquad(v\in\mathbb R^n).
+\end{equation}
+Indeed take the empirical distribution of independent uniform sites
+$X_1,\ldots,X_m$. On the unit cube put $t_i(v)=(Sv)_{X_i}$.
+Replacing the population mean by an independent sample inside the supremum,
+then independently exchanging paired samples with probability $1/2$,
+bounds the expected supremum of the deficit by
+\[
+ \frac2m\mathbb E\sup_v\sum_i\varepsilon_i t_i(v)^2
+ \ \le\ \frac4m\mathbb E\sup_v\sum_i\varepsilon_i t_i(v)
+ \ \le\ 4\sqrt{nb/m}.
+\]
+Here $\varepsilon_i$ are independent fair signs. For the first inequality
+condition on all but one sign. Twice the conditional expected supremum
+is $\sup_{v,w}\{A(v)+A(w)+t_i(v)^2-t_i(w)^2\}$, where $A$ contains
+the other terms. Bound the difference by $2|t_i(v)-t_i(w)|$ and exchange
+$v,w$ to remove the absolute value inside the supremum. Iterate over
+the signs. For the last inequality the supremum is the $\ell^1$ norm
+of the signed sum of the sampled rows, whose expected squared Euclidean
+norm is at most $mb$. This proves~\eqref{eq:affine-sparse} by homogeneity.
+
+Require that $(SD(\sigma))_x$ vary by at most $\gamma$ in Frobenius norm
+on $C'$ at each $x\in T$. A separate refinement into fixed mesh cells
+costs $\exp(O_{E,\gamma}(|T|))$ classes.
+
+For $x\in T$ use the augmented overlap matrices
+\[
+ M_x^{ab}=\mathrm{diag}\big((S U^{ab,*})_x,\vartheta_{ab}\big).
+\]
+These form a block Gram array even if $S$ has negative eigenvalues.
+Only nonnegativity of the entries of one row is used here.
+In replica $a$ the first $k$ vectors
+have coordinates $\sqrt{S_{xz}}\,(\sigma_z^a)_l$ at $(\alpha_1^a,z)$,
+zero elsewhere. The last vector belongs to an orthogonal space, with
+coefficient $K^{-1/2}$ at each nonroot vertex on the leaf path.
+Use finite lists $I$ of products of the tests in
+\cite[Eq.~(85)]{PanVector}, allowing different entrywise powers
+within a product. With fixed positive normalizations they are
+\[
+ K_i(M)=c_i\prod_{\ell=1}^{m_i}
+ \big(v_\ell^\top M^{\circ h_{i\ell}}v_\ell\big)^{n_\ell}.
+\]
+Here $\circ h_{i\ell}$ is entrywise power, all exponents are positive integers,
+and the vectors have rational entries in $[-1,1]$. Choose $c_i$ for
+absolute bound one. Every such kernel is a covariance by tensor products.
+More specifically, expanding the product gives sums of spin Gram kernels
+times nonnegative nondecreasing functions of common depth vanishing at
+zero. Indeed each factor is the sum of a spin Gram kernel times the
+same-first-branch indicator and a nonnegative multiple of
+$\vartheta^{h_{i\ell}}$. Taking independent Gaussian marks with the successive
+depth differences as variances realizes
+$K_i(M_x^{ab})$ as the covariance of $G_{xi}$, as required for the
+cascade recursion.
+
+For fixed $t,q$ minimize
+\begin{equation}\label{eq:affine-penalty}
+ F(t,q,y)+L(y),\qquad
+ L(y)=\frac{s^2}{n\epsilon}\sum_{x\in T,\,i\in I}(y_{xi}-1)^2,
+ \qquad \tfrac12\le y_{xi}\le\tfrac32 ,
+\end{equation}
+where $\epsilon=1/16$ and $s\ge2$. We give details of the small
+modification of \cite[Lemmas~4.10 and 4.12]{ALgraph} needed here.
+Integration by parts bounds each amplitude derivative
+$|\partial_{y_{xi}}F|$ by $3s^2/n$, whence
+\begin{equation}\label{eq:affine-pert}
+ |F-F_0|\le C s^2 |I||T|/n,\qquad
+ |y_{xi}-1|\le 3\epsilon/2
+\end{equation}
+for the latter bound at any minimum. For the first bound integrate
+the same estimate starting at zero. Uniformly in all parameters
+$\mathbb E|\widehat F-F|\le C_K/n$ as in
+\cite[Lemma~4.10]{ALgraph}. In fact both the unnormalized cascade
+sum with the spin partition functions inserted and the unnormalized
+sum without them have the law of a deterministic multiple of a positive
+$a_1$-stable variable. The independent first-level marks permit the
+Poisson marking argument verbatim, and the logarithm of this variable
+has finite variance.
+
+Vary one coordinate $y_{xi}$ by $z$ at a minimum. Then
+$F(y+z)\ge F(y)+zF'(y)-s^2 z^2/(n\epsilon)$ for $|z|\le1/4$.
+The random function $\widehat F$ is concave in this coordinate, with
+second derivative $-(s^2/n)\langle(G_{xi}-\langle G_{xi}\rangle)^2\rangle$.
+Differentiation of the finite recursion and Fatou's lemma for negative
+second differences give
+$\mathbb E\langle(G_{xi}-\langle G_{xi}\rangle)^2\rangle\le2/\epsilon$.
+The first derivative commutes with expectation by the two concave chord
+bounds. Comparing those random chords at $\pm z$ with the deterministic
+quadratic bound gives
+\[
+ \mathbb E|\widehat F'-F'|\le C_K/(nz)+2s^2z/(n\epsilon)
+ \quad(0<z\le1/4).
+\]
+With $z=1/(4s)$ this yields
+$\mathbb E\langle|G_{xi}-\mathbb E\langle G_{xi}\rangle|\rangle\le C_K$.
+
+Write $\mathcal E$ for the joint disorder and replica expectation. For
+$l\ge2$, $|f|\le1$ a function of the first $l$ overlaps, and
+$K^{ab}=K_i(M_x^{ab})$, integration by parts in $G_{xi}$ now yields
+\begin{equation}\label{eq:affine-gg}
+ \left|\mathcal E f K^{1,l+1}
+ -\frac1l\mathcal E f\,\mathcal E K^{12}
+ -\frac1l\sum_{a=2}^l\mathcal E f K^{1a}\right|
+ \le C_K/s+C_i'\gamma .
+\end{equation}
+For this estimate apply integration by parts to the covariance of $f$
+with $G_{xi}$ evaluated in the first replica, then divide by $lsy_{xi}$.
+The resulting diagonal term is $\mathrm{Cov}_{\mathcal E}(f,K^{11})/l$.
+Its absolute value is at most $C_i'\gamma$ by the mesh constraint
+and the polynomial form of $K_i$.
+
+For fixed $K$ and any $\delta>0$ we may choose $I$ finite, $s$ large
+and $\gamma>0$ small so that, at every minimum and for every $x\in T$,
+\begin{equation}\label{eq:affine-sync}
+ \mathcal E\big\|(S U^{12,*})_x-(S r_{J_{12}})_x\big\|_F^2
+ \le R_2^2/(K+1)+\delta .
+\end{equation}
+Here $K$ is fixed. We justify uniformity over system sizes, selected
+rows, admissible classes and minimizing parameters. If the assertion
+failed for some fixed $\delta>0$, take the first $j$ kernels of an
+exhaustive list and choose $s_j\to\infty$, $\gamma_j\downarrow0$
+with $\gamma_j\max_{i\le j} C'_i\to0$. Select one violating system
+and one violating row $x_j$ for each $j$. Although the perturbed
+weights change with $j$, each entry of every augmented block
+is bounded by $\max(1,R_2)$ for every realization. The entire infinite
+replica array lies in a fixed countable product of compact intervals.
+The probability laws are therefore tight, and along a subsequence
+they converge weakly. All finite block Gram constraints and
+exchangeability pass to this limit. In the deterministic class of
+the $j$th system fix any one configuration $\sigma_*$ and put
+$D_j^*=\mathrm{diag}((SD(\sigma_*))_{x_j},1)$. The row refinement
+above implies that \emph{every} diagonal block of the sampled array
+is within $\gamma_j$ of $D_j^*$, for every realization, irrespective
+of perturbations. By further extraction these bounded deterministic
+matrices converge. Thus all limiting diagonal blocks equal one
+deterministic matrix. Only the overlaps and the depth marks enter
+this compactness argument. In particular no tightness of the
+perturbing Gaussian fields is needed. Equation~\eqref{eq:affine-gg} passes to the
+limit for continuous tests. The polynomial tests form an algebra in the projected entries
+$v^\top M^{\circ h}v$. Thus by polynomial approximation and a
+monotone class argument the limiting identities hold for every bounded
+measurable test of these observables for the new pair and every bounded
+measurable multiplier of the old array.
+
+We include the synchronization argument for this setting, following
+\cite[Theorem~4]{PanVector}, \cite[Section~6]{PanPotts}
+and \cite[Lemma~2 and Theorem~4]{PanMS}. The first reference
+invokes the second, whose Lemma~10 refers to the third for the
+ordering argument. We give that step below for our projected tests.
+Write $M$ for the
+limiting block on one pair. For any test event on the projected
+entries of one pair of probability $u>0$, there is positive probability
+that all pairs among any fixed number of samples satisfy it. Indeed
+given that all pairs among $l$ samples satisfy it, each of the $l$
+new pairs fails with conditional probability $(1-u)/l$, by the
+identities and exchangeability. A union bound proves the induction.
+
+First $M$ is symmetric almost surely. For a point in its support,
+the tests at powers one and two determine each unordered pair
+$\{M_{ij},M_{ji}\}$ through its sum and sum of squares, as well as
+the diagonal entries. Apply the preceding induction in shrinking
+neighborhoods of these finitely many test values. For each desired
+size we can pass to a limit of finite positive semidefinite block
+arrays with these values exact on every pair, using compactness.
+The blocks above the diagonal then take finitely many values.
+By the finite Ramsey theorem one can find arbitrarily large
+subarrays with constant upper block $A$ and lower block $A^\top$.
+After a subsequence the same $A$ works for unbounded sizes.
+For any vectors $u_1,u_2,u_3,u_4$ with sum zero, test positivity
+on four successive groups of $m$ indices, using coefficient vector
+$u_i$ in group $i$. Divide by $m^2$ and send $m$ to infinity.
+The symmetric part cancels and the diagonal blocks cost $O(1/m)$.
+The common diagonal block need only be bounded and constant.
+It need not itself be a diagonal matrix.
+Thus $\sum_{i<j}u_i^\top(A-A^\top)u_j\ge0$.
+Taking $(x,y,-x,-y)$ and reversing the order gives
+$x^\top(A-A^\top)y=0$ for all $x,y$. This forces both members
+of each prescribed unordered pair to agree. Testing a common
+vector on the whole subarray also gives $A\succeq0$.
+
+Second, all possible off-diagonal blocks are ordered. For two
+rational test vectors let $X,Y$ be their quadratic forms at power
+one. The scalar arrays $X,Y,X+Y$ are exchangeable positive
+semidefinite Gram arrays with constant diagonals, each satisfying
+the scalar Ghirlanda--Guerra identities. They are ultrametric
+by \cite[Theorem~1]{PanUltra}, using the representation in
+\cite[Proposition~1]{PanDS} after scaling the diagonal to one
+(a zero diagonal gives a zero array). For precision, in the representation by i.i.d.\ vectors given
+a random directing measure, let $s$ be the essential supremum of
+the off-diagonal scalar overlaps. Almost surely the measure is
+supported on the ball of squared radius $s$. Otherwise two vectors
+in a sufficiently small common ball would have inner product above
+$s$, by separability. For each $\delta>0$ the first vector has
+another sample with inner product above $s-\delta$ almost surely.
+Indeed, given the off-diagonal data on the first $l$ replicas, the chance that the
+next sample succeeds is at least $\mathbb P(R_{12}>s-\delta)/l$,
+where $R_{12}$ here denotes the scalar overlap. The product of the
+failure bounds tends to zero. Cauchy--Schwarz then gives squared norm
+$s$ almost surely, so the diagonal of the vector inner products is
+also constant and the scalar identities apply to the represented
+array.
+If the support contained points strictly ordered in opposite
+directions by $X$ and $Y$, then with positive probability pairs
+$12,13$ would realize these two orders, by the identities at $l=2$
+applied to small neighborhoods. Each of $X_{23},Y_{23}$ must then
+equal the smaller of its two comparison values. Their sum is
+strictly below both sums on $12,13$, a contradiction.
+Density of rational vectors proves the asserted order in the
+positive semidefinite cone. Blocks of equal trace therefore coincide.
+
+The last entry orders the conditional supports of the
+first block. If the last entries are distinct, the block with smaller
+last entry must have smaller full trace, hence smaller first block in
+semidefinite order. The $K+1$ first-block trace ranges therefore have
+lengths summing to at most $R_2$, since they lie in $[0,R_2]$ and have
+disjoint interiors. At each fixed level the first blocks are totally
+ordered, so the squared Frobenius distance of two is at most their
+squared trace difference. The conditional variance is at most the
+squared length of that trace range. Each level has probability
+$1/(K+1)$, giving the upper bound $R_2^2/(K+1)$ in the limit. The last
+coordinate takes values in a fixed finite set of positive masses, so
+the conditional moments converge. This contradicts the violations.
+
+Set $V=U^{12,*}-r_{J_{12}}$. Then $\mathcal E\|V\|_{2,n}^2\le R_2^2$ by
+conditional centering. Applying~\eqref{eq:affine-sparse} entry by entry
+and then~\eqref{eq:affine-sync} gives
+\[
+ \mathcal E\|SV\|_{2,n}^2
+ \le 16 k^2 R_2^2 b^{1/4}+R_2^2/(K+1)+\delta ,
+\]
+since the entries of $V$ are bounded by $2R_2$.
+Choose $\delta=1/(K+1)$ and take $b$ sufficiently small at fixed
+$k,K$. Cauchy--Schwarz and
+\eqref{eq:affine-deriv} give, for every minimizing $y$,
+\begin{equation}\label{eq:affine-drift}
+ |\partial_t F-\mathcal H(r)|
+ = c\,|\mathcal E(V,SV)_n|
+ \le C_{\beta,R_2}/\sqrt{K+1}.
+\end{equation}
+All auxiliary parameters are fixed before $b\to0$, so the first error
+in~\eqref{eq:affine-pert} tends to zero uniformly.
+
+\subsection{Prescribing terminal laws}
+We construct the cover so that~\eqref{eq:affine-match} holds and,
+uniformly for $u_x\in\mathcal C_B$ and $q=Su$,
+\begin{equation}\label{eq:affine-initial}
+ F_0(0,q)\ \ge\ \frac1n\sum_x\psi_{\nu_x}(q_x)-\eta .
+\end{equation}
+The terminal fields in the supremum defining $\psi_\nu$ may be restricted
+to $[-M,0]^E$, for a fixed $M\ge1$, at a loss at most $\eta/4$ uniformly
+on $\mathcal C_B$ and over all $\nu$. Normalize $\max h=0$. The recursion
+is uniformly continuous as a function of $(q,e^h)$ on the compact set
+allowing zero weights with maximum one. Indeed the terminal log is
+bounded in absolute value by a constant times one plus the sum of the
+standard Gaussian norms, using the coordinate of largest weight for the
+lower bound. This bound propagates through each finite Gaussian recursion,
+with a change of constants, giving continuity by domination. Clipping $h$
+from below at $-M$ moves the weights by at most $e^{-M}$ in sup norm and
+can only increase $\nu\cdot h$.
+
+For any fixed $\rho>0$, the image under $S$ of a bounded ball in
+$\|\cdot\|_{2,n}$ has a $\rho$-net of size $\exp(O_\rho(nb))$ for fixed
+ball radius. Indeed truncate the singular values at a sufficiently small
+constant times $\rho$, leaving rank $O_\rho(nb)$ by
+$\mathrm{tr}(S^2)\le nb$, and use the volume bound in that subspace.
+The argument applies componentwise to any fixed number of coordinates.
+For a subset of the ball take representatives in its image at the cost
+of doubling the mesh. Then round each representative sitewise to a
+fixed finite alphabet. Starting with sufficiently fine meshes gives
+the following lists with final mesh $\rho$:
+\begin{enumerate}
+\item a list of vectors $q'$ with a fixed finite set of values in
+$\mathcal C_B$, approximating all $Su$, $u_x\in\mathcal C_B$, in the
+norm from $\langle\cdot,\cdot\rangle_n$,
+\item a list of scalar vectors $v$ with a fixed finite set of values in
+$[-1,1]$, approximating $S[-1,1]^n$ and the corresponding images for
+the additional matrices in~\eqref{eq:affine-match}.
+\end{enumerate}
+Both lists have log cardinality $o(n)$.
+
+Fix $\sigma$ and write $e_x$ for the unit probability vector at
+$\sigma_x$. Starting with the prescribed partition, let $\Pi$ average
+on the current bins, and put $\nu=\Pi e$. Refine while either test fails:
+\begin{align}
+ |(e^a-\nu^a,v)_n|&\le\eta^2/2
+       &&\text{for every symbol $a$ and listed $v$},\label{eq:affine-test1}\\
+ |(e-\nu,h)_n|&\le\eta/4
+       &&\text{for every listed $q'$ and associated $h$}.\label{eq:affine-test2}
+\end{align}
+Here $e^a,\nu^a$ are the components at symbol $a$. Associated fields
+$h_x\in[-M,0]^E$ are arbitrary functions of the current bin and $q'_x$.
+The second test is linear before taking the absolute value, so
+checking the extreme points of this finite product of boxes suffices.
+On failure split each bin by the values of the witnessing $v$ or $q'$.
+For the new averaging projection $\Pi'$,
+\[
+ \|\Pi'e\|_{2,n}^2-\|\Pi e\|_{2,n}^2
+ =\|(\Pi'-\Pi)e\|_{2,n}^2
+ \ge\frac{\min(\eta^2/2,\eta/4)^2}{|E|M^2}.
+\]
+This is Cauchy--Schwarz against the witness, which is constant on the
+new bins. The energy is at most one. Thus the number of refinements and
+the final number of bins are bounded. At each split only a list element
+has to be recorded. The partitions form a deterministic list of size
+$\exp(o(n))$. On each record the empirical laws, with only polynomially
+many possibilities, and retain only the configurations satisfying both
+tests. Finally refine those classes by the selected-row mesh above,
+leaving their bin laws unchanged.
+
+Choosing $\rho\le\eta^2/2$ in~\eqref{eq:affine-test1} and using symmetry
+and duality gives $n^{-1}\sum_x |(S(e^a-\nu^a))_x|\le\eta^2$.
+All entries are bounded by one in absolute value, proving
+\eqref{eq:affine-match} also for the additional matrices.
+Given $q=Su$, select its approximant $q'$ and choose bounded maximizing
+fields for $(q'_x,\nu_x)$, constant on each joint bin. Insert the fields
+in the restricted sum and use~\eqref{eq:affine-test2} to subtract their
+cost. Dropping the restriction then gives, by the factorization of the
+zero-interaction recursion,
+\[
+ F_0(0,q)\ge \frac1n\sum_x\{\psi(q_x,h_x)+\nu_x\cdot h_x\}-\eta/4.
+\]
+The derivative bound in the enriched system, applied at one site,
+makes $\psi(\cdot,h)$ Lipschitz with constant $R_2$ in the norm from
+$[\cdot,\cdot]$, uniformly in $h$. The same holds after the supremum.
+Using $2R_2\rho\le\eta/2$ and the field truncation gives
+\eqref{eq:affine-initial}.
+
+\subsection{One-sided comparison}
+\begin{proof}[Proof of Proposition~\ref{prop:affine}]
+Fix any allowed $p$. Let $\tau$ be strictly larger than the right hand
+side of~\eqref{eq:affine-drift}. Minimize
+\[
+ F(t,Su,y)+L(y)-\langle p,Su\rangle_n-t\{\mathcal H(p)-\tau\}
+\]
+on the compact set $0\le t\le1$, $u_x\in\mathcal C_{B(1-t)}$ and the
+box in~\eqref{eq:affine-penalty}. Every minimizing $y$ obeys
+\eqref{eq:affine-drift}. At a minimum with $t>0$, vary
+\[
+ t\longmapsto t-h,\qquad u\longmapsto u+h c(r+p),\qquad h\downarrow0 ,
+\]
+holding $y$ fixed and evaluating $r$ at the minimum. This variation
+is feasible since $r_x+p_x\in\mathcal C_{R_2+P}$ and $c(R_2+P)\le B$.
+The entries of $S$ are nonnegative, so the field paths remain admissible.
+By symmetry of $S$ the right derivative is
+\[
+ -\partial_t F+\mathcal H(p)-\tau+c\langle r-p,S(r+p)\rangle_n
+ =\mathcal H(r)-\partial_t F-\tau<0 ,
+\]
+a contradiction. The minimum occurs at $t=0$. Compare with
+$t=1,u=0,y=\mathbf 1$. By~\eqref{eq:affine-pert} the perturbations at
+both endpoints cost $o(1)$, and the penalty is nonnegative and vanishes
+at $\mathbf 1$. Using $F_{C'}\ge F_0(1,0)$ and~\eqref{eq:affine-initial}
+now gives~\eqref{eq:affine-main} by taking the sitewise infima and letting
+$\tau$ decrease to the drift bound.
+\end{proof}
+
+\paragraph{Passage to paths on the unit interval.}
+Identify a grid path with its constant extension on the intervals
+$[a_j,a_{j+1})$, including the initial zero interval. Insertions of
+zero increments do not change the recursion. The Lipschitz estimates
+therefore extend to arbitrary finite meshes by using a common refinement
+(the derivative proof uses the successive mass differences as weights).
+This defines $\psi_\nu$ on bounded increasing paths by continuity in
+$L^2$. For a trial path $p_x$ on $[0,1]$, average it over the grid
+intervals, setting the first value to zero. The result remains increasing
+and the error is $O_{k,P}((K+1)^{-1/2})$ in $L^2$, uniformly in the
+path: on each interval the oscillation in Frobenius norm is at most
+the trace variation, and these variations sum to at most $kP$.
+Thus~\eqref{eq:affine-main} also holds with continuum trial paths, the
+pairings integrated on $[0,1]$, and infima over all bounded increasing
+paths $0\preceq q\preceq B I$, with an additional
+$O_{\beta,k,P,B}((K+1)^{-1/2})$ error. Indeed enlarge the infimum domain
+after controlling the change of pairing and $\mathcal H$ by
+Cauchy--Schwarz. All bounds are uniform over the choices of trial paths
+after the classes have been specified.
+
+\section{The pair estimate}\label{sec:pair}
+
+We now specialize to counting measure on two Ising spins, with zero
+external field and $\beta>1$. Thus the spin radius $R$ in
+Section~\ref{sec:pathconvexity} is $\sqrt{2}$ and its square
+$R_2$ in Section~\ref{sec:affine} is two.
+We use $c=\beta^2/4$ and $P$ for the
+one-spin SK pressure. A profile is an array of numbers in $[-1,1]$.
+For two configurations write $z_x=\sigma_x^1\sigma_x^2$. We will need
+a bound on the cost of a profile even when it is atypical in the
+unrestricted system.
+
+\begin{proposition}\label{prop:pairgap}
+Let $S$ be symmetric stochastic, with $\max_{x,y}S_{xy}\to0$.
+There is a constant $a_\beta>0$ and a deterministic cover of the pairs
+by $\exp(o(n))$ classes, each with a profile $r$ of bin averages of $z$,
+such that on each class
+\[
+ \|S(z-r)\|_{2,n}=o(1),\qquad
+ p_S(A)\le 2P-a_\beta\|(I-S)r\|_{2,n}^2+o(1)
+\]
+for every nonempty deterministic subset $A$ of the class. Here $p_S(A)$
+is the ordinary expected log partition sum of the two replicas restricted
+to $A$, divided by $n$. The errors are uniform. Matching may also be
+required for an auxiliary symmetric stochastic matrix of vanishing
+maximum entry. The bins can refine any prescribed partition with a
+bounded number of parts, so its averaging projection $\Pi$ satisfies
+$\Pi(z-r)=0$ exactly.
+\end{proposition}
+
+\subsection{A family of two-spin paths}
+
+Let $\mu$ be the zero-field SK Parisi measure at $\beta$,
+$\alpha$ its distribution function and $a$ its increasing quantile
+on $[0,1)$. We use full support $[0,Q]$, $0<Q<1$,
+from \cite[Theorem~1.1]{Lop}. Write $\Phi$ for the scalar Parisi
+solution with terminal value $\log(2\cosh x)$ at time one,
+$u=\partial_x\Phi$, and use the scalar process and moment
+\[
+ dX_t=\beta\,dW_t+\beta^2\alpha(t)u(t,X_t)\,dt,\qquad
+ X_0=0,\qquad \Gamma(t)=\mathbb E u(t,X_t)^2 .
+\]
+The identities we use are \cite[Section~2, in particular (2.4)--(2.7)]{ALoverlap}
+and \cite[Section~2]{Lop}. In particular $u(t,X_t)$ is a martingale,
+$\Gamma(t)=t$ on $[0,Q]$, and
+\begin{equation}\label{eq:scalarP}
+ P=\Phi(0,0)-c\left(1-\int_0^1 a(s)^2\,ds\right).
+\end{equation}
+Above $Q$ one has $\alpha=1$, $u(t,x)=\tanh x$ and
+$\Phi(t,x)=\log(2\cosh x)+\beta^2(1-t)/2$.
+We continue these formulas and the process to arbitrary $t>1$.
+
+\begin{lemma}\label{lem:extension}
+On $[Q,\infty)$, $\Gamma$ increases strictly from $Q$ to the limit one,
+with derivative at most one. Consequently $t(v)=\Gamma^{-1}(v)$
+for $0\le v<1$ is well defined and $t(v)-v$ is nonnegative and
+nondecreasing, vanishing for $v\le Q$.
+\end{lemma}
+\begin{proof}
+The law $\rho_Q$ of $X_Q$, divided by $\cosh x$, has an even density
+decreasing on the positive half-line by \cite[Proposition~4.1(a), (4.1)]{Lop}. This also follows directly by
+approximating the distribution function on $[0,Q]$ by step functions.
+Indeed on an interval $[l,h]$ of constant exponent $m$ the tilted
+heat evolution takes $e^{-m\Phi(l,\cdot)}\rho_l$ to
+$e^{-m\Phi(h,\cdot)}\rho_h$ by Gaussian convolution.
+At an increase of the exponent multiply by $e^{-\Delta m\,\Phi}$,
+an even decreasing function of $|x|$ by convexity and symmetry.
+Start with the mass at zero and finish with exponent one. Convolution
+preserves symmetric unimodality by decomposing into centered intervals.
+Pass to the limit by stability of the scalar recursion and diffusion
+\cite[Section~2]{Lop}; equivalently one may pass the integral
+inequalities below from the step approximations.
+
+For $t\ge Q$, $d\rho_t/\cosh$ is obtained from $d\rho_Q/\cosh$
+by convolution with a centered Gaussian of variance $\beta^2(t-Q)$
+and multiplication by $\exp(-\beta^2(t-Q)/2)$. Here and below
+division denotes multiplying the measure by $1/\cosh x$.
+It\^o's formula gives $\Gamma'(t)=\beta^2\int\mathrm{sech}^4 x\,d\rho_t$.
+This is strictly positive and at most
+$e^{-\beta^2(t-Q)/2}\Gamma'(Q)$, since a translate of the even
+decreasing test $\mathrm{sech}^3$ has maximal integral at zero
+against $d\rho_Q/\cosh$. Also $\Gamma'(Q)\le1$ by the support
+condition \cite[(2.7)]{ALoverlap}. The test $\mathrm{sech}$ gives
+$1-\Gamma(t)\le e^{-\beta^2(t-Q)/2}(1-Q)$. This proves the assertions.
+\end{proof}
+
+For $-1\le v\le1$ let $\nu_v$ be the unique simultaneously
+spin-flip symmetric law on $\{-1,1\}^2$ with product mean $v$.
+Write $d_v$ for its second moment, with diagonal one and off-diagonal
+$v$. In this paragraph set $a(u)=1$ for $u\ge1$. For $s\in[0,1)$ define
+\begin{align}
+ b_v(s)&=\min\{a(2s),\max\{|v|,a(s)\}\},&
+ e_v(s)&=\operatorname{sgn}(v)\min\{|v|,a(2s)\},\nonumber\\
+ p_v(s)&=\begin{pmatrix}b_v(s)&e_v(s)\\e_v(s)&b_v(s)\end{pmatrix},
+ & M_\pm&=\begin{pmatrix}1&\pm1\\ \pm1&1\end{pmatrix}.\label{eq:pairpath}
+\end{align}
+Use $M_+$ for a nonnegative sign, $M_-$ otherwise, writing
+$M(v)$ for this choice. For $|v|<1$ put
+\[
+ y_v(s)=2c\left(p_v(s)+
+   \mathbf1_{\{s\ge1/2\}}\big(t(|v|)-|v|\big)M(v)\right).
+\]
+All these paths have positive semidefinite increments. For $v\ge0$
+the diagonal and off-diagonal grow together until the splitting
+level, then only the diagonal grows. Reflection of the second spin
+gives the negative case. Brackets and norms of paths in this section
+are the integrated Frobenius pairing and its norm.
+
+\begin{lemma}\label{lem:tangent}
+For $|v|<1$ the path $p_v$ is a supporting slope of $\psi_{\nu_v}$
+at $y_v$ with the quadratic remainder of
+Theorem~\ref{thm:pathconvexity}. Its intercept is
+\begin{equation}\label{eq:intercept}
+ \ell_v=\psi_{\nu_v}(y_v)-[p_v,y_v]
+       =-2P+c|d_v|^2-c\|p_v\|^2 .
+\end{equation}
+Moreover for $v,w\in[-1,1]$,
+\begin{equation}\label{eq:contract}
+ \|p_v-p_w\|^2\le |d_v-d_w|^2=2(v-w)^2,\qquad
+ \|p_v\|^2=2\int_0^1a(s)^2\,ds+2v^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to construct the support for $v\ge0$. Use the
+two-spin recursion with the terminal field $h(\sigma)=
+y_v(1-):\sigma\sigma^\top$ cancelling the self correction.
+For $v\le Q$ this is precisely the two-copy construction of
+\cite[Section~3.1 and Lemma~3.3]{ALoverlap} with shared increments up to $v$ and
+independent continuations to $Q$. In the scalar variance time $l$
+the shared increments have mass $\alpha(l)/2$, the separate increments
+mass $\alpha(l)$. Thus in the mass coordinate $s$ their cumulative
+covariances are $2y_v$. On each independent step the two log recursions
+add. On a shared step the two continuations coincide and the half
+exponent acts on twice the scalar recursion. The tilted transition
+is the scalar transition for a shared step and a product for separate
+steps. The final signs are independent given their final fields and
+have the corresponding hyperbolic tangents as means.
+
+The induced terminal law is symmetric with product mean
+$\Gamma(v)=v$, by the martingale property. Hence the field attains
+the constrained supremum by first-order optimality. In the second
+moment of the conditional means the diagonal is $\Gamma(b_v(s))$.
+The off-diagonal is $\Gamma(e_v(s))$, using conditional independence
+after the split. These equal the entries of $p_v$. The recursion
+without the correction has value $2\Phi(0,0)-\beta^2(1-Q)$, since
+the last exponent-one part above $Q$ has been omitted.
+Adding the field pairing to its negative gives
+$\psi_{\nu_v}(y_v)=-2\Phi(0,0)+4c(1+v^2)$.
+
+If $Q<v<1$ use shared increments all the way to $t=t(v)$.
+The final increment, from $Q$ to $t$, has exponent $1/2$, even
+if $t>1$. Its scalar tilt therefore has exponent one. On the
+lower half of the mass interval the second moment matrix of the
+conditional means is $a(2s)M_+$, and on the upper half it is
+$\Gamma(t)M_+=vM_+$. The terminal law is again $\nu_v$.
+The recursion has value $2\Phi(0,0)-\beta^2(1-t)$ and the field
+pairing is $4ct(1+v)$. Thus
+$\psi_{\nu_v}(y_v)=-2\Phi(0,0)+4c(1+tv)$.
+In subtracting $[p_v,y_v]$ the extra $4cv(t-v)$ cancels.
+
+For clarity, these support computations can all be performed with
+finite scalar step approximations to $\alpha$ on $[0,Q]$, retaining
+the split point and continuing with exponent one above $Q$. Keep
+the scalar split or terminal time fixed. Use the \emph{induced}
+symmetric law at each step approximation, with product moment
+$\Gamma_m(v)$ or $\Gamma_m(t)$, respectively, where $\Gamma_m$
+is the moment for that approximation. The finite gradient formula
+of Theorem~\ref{thm:pathconvexity} then applies exactly. On a
+plateau of a quantile one uses the conditional means after its
+corresponding increment. Repeated exponents combine by the
+Gaussian semigroup. The scalar moments converge uniformly on
+each bounded time interval by \cite[Section~2]{Lop} and the explicit
+continuation. Quantiles converge almost everywhere, so slopes and
+paths converge in $L^2$. The bounded-path supporting inequality
+passes to the limit by the path Lipschitz bound and continuity in
+the terminal law. To justify the latter continuity, on a fixed
+step path first normalize the terminal tilt to have maximum zero.
+Clipping below at $-M$ approximates the supremum uniformly over
+laws, as in Section~\ref{sec:affine}. For fixed $M$ the clipped
+supremum is $M$-Lipschitz in the $\ell^1$ distance between laws.
+Thus the unrestricted value is continuous. For a general bounded
+path the $L^1$ path estimate in Theorem~\ref{thm:pathconvexity} is
+uniform over the laws, so step approximation proves the claim.
+The covariance in the remainder also converges.
+
+Finally for $v\ge0$ the derivatives of $b_v,e_v$ with respect to
+$v$ are indicators of $a(s)<v<a(2s)$ and $v<a(2s)$ respectively,
+almost everywhere in the two variables. Their integrals in $s$
+are $\alpha(v)/2$ and $1-\alpha(v)/2$ for almost every $0<v<1$.
+On each active indicator the corresponding entry equals $v$.
+Consequently $\|\partial_v p_v\|^2=2$ and
+$\partial_v\|p_v\|^2=4v$ almost everywhere. Integrate using
+entrywise absolute continuity, reflection, and $p_0=a I$.
+This proves \eqref{eq:contract}; substitution in the intercept
+computations and \eqref{eq:scalarP} gives \eqref{eq:intercept}.
+\end{proof}
+
+\subsection{Strictness from a change of slope}
+Extend $\ell_v$ to $v=\pm1$ by the right side of
+\eqref{eq:intercept}. Fix a finite $B\ge 4c+1$ and write
+\[
+ L_v(p)=\inf_{0\preceq q\preceq BI}\{\psi_{\nu_v}(q)-[p,q]\},
+\]
+where $q$ ranges over increasing paths. There are constants
+$Q<v_*<1$, $\eta_*>0$ and $C_*<\infty$ such that
+\begin{align}
+ L_v(p_v)&\ge\ell_v+\eta_* && (v_*\le|v|\le1),\label{eq:badgain}\\
+ L_v(p_v+h)&\ge\ell_v-[h,y_v]-C_*\|h\|^2 && (|v|\le v_*).\label{eq:goodgain}
+\end{align}
+For the second, $d_v=\operatorname{Cov}(\nu_v)\succeq(1-v_*)I$
+and $y_v$ is bounded, so complete the square in \eqref{eq:pcstrong}.
+For the first take $v$ near either endpoint and $t=t(|v|)>1$.
+On the segment from $q$ to $y_v$ put $z=q+(y_v-q)/t$.
+The difference between the value of $\psi_{\nu_v}$ at $q$ and
+its supporting plane from $y_v$ is at least the corresponding
+difference with the plane from $z$, by one-dimensional convexity
+along the segment. Choose $t_*\ge\max(2,B/(2c))$ with $v_*=\Gamma(t_*)>Q$.
+For $v_*\le|v|<1$ we have $t\ge t_*$ and the traces of $q,z$
+are bounded by $b_*=2B+4c$ on the entire interval since
+$\operatorname{tr} y_v\le4ct$. On its upper half let
+$u=(1,\operatorname{sgn}(v))^\top/\sqrt{2}$. Then, even on the
+boundary of the path box,
+\[
+ u^\top(z-q)u=4c-t^{-1}u^\top q u\ge 2c,\qquad
+ d_v u=(1+|v|)u.
+\]
+Since $V=d_v$ for the spin law $\nu_v$, the integral in
+\eqref{eq:pcstrong} is at least $\tfrac12(2c)^2$ by testing in
+this one direction. The spin radius in that estimate is $\sqrt2$.
+Thus a valid constant in \eqref{eq:badgain} is
+\[
+ \eta_* = 2c^2\exp(-64b_*-8\sqrt{b_*})/(1+8b_*)>0.
+\]
+There is no use of a positive lower bound on $1-|v|$. For $v=\pm1$
+pass to the limit in the inequality for each fixed $q$. Indeed
+$\nu_v$ interpolates linearly between the endpoint laws. Convexity
+of $\nu\mapsto\psi_\nu(q)$ bounds its upper limit by the value at
+the endpoint. The slopes and intercepts converge by
+\eqref{eq:contract} and \eqref{eq:intercept}. This yields the same
+bound for every $q$ before taking the infimum.
+
+\begin{proof}[Proof of Proposition~\ref{prop:pairgap}]
+Apply Proposition~\ref{prop:affine} in its continuum form with
+slope bound two and the indicated $B$. The spin law on a bin
+of product mean $r_x$ can be replaced in the lower bound by
+$\nu_{r_x}$. Indeed $\psi_\nu$ is convex in $\nu$ as a supremum
+of affine functions and invariant under simultaneous spin reversal
+by Gaussian symmetry. The second moment $d_{r_x}$ is unchanged.
+For brevity write $d_x=d_{r_x}$, $p_x=p_{r_x}$, and
+$\mathcal D(f)=\langle f,(I-S)f\rangle_n$ for path arrays,
+using the corresponding site inner product for ordinary matrices.
+For this profile, before the vanishing comparison errors, the
+lower bound on the negative ordinary pressure with the original
+slopes is at least
+\begin{align*}
+ \frac1n\sum_x\ell_{r_x}
+       + c\langle p,Sp\rangle_n-c(d,Sd)_n
+ &= -2P+c\{\mathcal D(d)-\mathcal D(p)\}\ \ge\ -2P .
+\end{align*}
+The last inequality follows by writing both Dirichlet forms as
+weighted sums of squared differences over edges and using
+\eqref{eq:contract}.
+
+Let $G=\{x:|r_x|\le v_*\}$, $\rho=1-|G|/n$,
+$w=Sp-p$, and $h_x=\varepsilon\mathbf1_G(x)w_x$. For
+$0<\varepsilon<1$, $p+h$ remains an admissible slope by convexity
+of the path cone and stochasticity. By \eqref{eq:badgain}
+and \eqref{eq:goodgain}, the new lower bound exceeds or equals
+the last display plus
+\[
+ \eta_*\rho+
+ \frac{\varepsilon}{n}\sum_{x\in G}[w_x,2c(Sp)_x-y_{r_x}]
+ -(C_*+c)\varepsilon^2\|\mathbf1_G w\|_{2,n}^2 .
+\]
+Here $\|w\|_{2,n}^2=n^{-1}\sum_x\|w_x\|^2$, and we used
+$\|S\|_{\mathrm{op}}\le1$. To control the tail define
+\[
+ T_v(s)=\mathbf1_{\{s\ge1/2\}}\,
+        (t(u_v)-u_v)M(v),
+\]
+where $u_v=\min(|v|,v_*)$.
+For $x\in G$, $y_{r_x}=2c(p_x+T_{r_x})$.
+On the upper half the diagonal of $p_v$ is $\max(|v|,a(s))$
+and its off-diagonal is $v$. The corresponding entries of $T_v$
+are nondecreasing functions of $|v|$ and $v$, respectively,
+by Lemma~\ref{lem:extension}. Therefore
+$[p_v-p_u,T_v-T_u]\ge0$ for all $u,v$, and summing over edges
+gives $\langle w,T_r\rangle_n\le0$. Removing the sites outside
+$G$ costs at most $C\rho$ since the truncated tail and $w$ are
+bounded. Taking $\varepsilon$ sufficiently small, the gain is
+at least
+\[
+ \tfrac12\eta_*\rho+c\varepsilon\|\mathbf1_G w\|_{2,n}^2
+ \ \ge\ a_\beta \|(I-S)r\|_{2,n}^2 .
+\]
+For the last step use the two off-diagonal entries on the upper
+half, and $|((I-S)r)_x|\le2$ on omitted sites. Thus one can take
+$a_\beta=\min(c\varepsilon,\eta_*/8)$. All constants are
+independent of the number of sites. Let the grid depth tend to
+infinity and the tolerance to zero sufficiently slowly as the
+maximum entries vanish. A diagonal choice preserves subexponential
+cardinality and uniformity of the errors for fixed initial bin
+count, and for the optional additional matrix. This proves the
+claim.
+\end{proof}
+
+\section{From pairs to the local overlap law}\label{sec:transfer}
+
+We work at zero field and fixed $\beta>1$. Let $S$ be symmetric
+stochastic with nonnegative entries and $b=\max_{x,y}S_{xy}\to0$.
+Write $P$ for the limiting SK pressure, $\mu$ for its Parisi measure
+in the normalization $\xi(s)=\beta^2s^2/2$, and
+$m_2=\int s^2\,\mu(ds)$. For any such kernel $T$ let $G_T$ be its Gibbs
+law. Write $p_T(A)$ for the expected log partition function divided
+by $n$, with $k$ replicas in the same disorder restricted to a
+deterministic nonempty event $A$. There is no self-overlap correction
+in this pressure. Write $p_T$ without an argument for the one-replica
+pressure. In particular
+\begin{equation}\label{eq:tr-pressure}
+ p_T(A)-k p_T=n^{-1}\mathbb E\log G_T^{\otimes k}(A),
+ \qquad p_T=P+o(1)
+\end{equation}
+uniformly as the maximum entry tends to zero, by
+\cite[Theorem~2.1]{Goel}. We use the convention that the scalar
+Hamiltonian in the exponent has covariance $2cn(z,Tz)_n$, where
+$c=\beta^2/4$ and $z=\sigma\tau$ is the sitewise product. The
+diagonal of $T$ supplies only an independent common Gaussian constant.
+
+\subsection{Synchronization under the original measure}
+For two replicas write $z=\sigma^1\sigma^2$ and $R=Sz$.
+Then
+\begin{equation}\label{eq:tr-sync}
+ \mathbb E\langle\|R\|_{2,n}^2\rangle\longrightarrow m_2,\qquad
+ \mathbb E\langle(R,(I-S)R)_n\rangle\longrightarrow0,
+\end{equation}
+where brackets in this subsection refer to $G_S$.
+Indeed, apply Proposition~\ref{prop:pairgap}. For fixed $u>0$ the
+classes with $\|(I-S)r\|_{2,n}>u$ have pressure at most
+$2P-a_\beta u^2+o(1)$. Their union has vanishing annealed probability:
+the log probability divided by $n$ concentrates about its expectation
+on scale $O_\beta(n^{-1/2})$ by the Gaussian Lipschitz bound, so the
+subexponential union costs $o(1)$. For every remaining class,
+\[
+ \|R-r\|_{2,n}\le u+o(1),\qquad
+ |(z,Sz)_n-(r,Sr)_n|
+ \le 2\|S(z-r)\|_{2,n}=o(1).
+\]
+Thus $\|R\|_{2,n}^2-(z,Sz)_n$ and $(R,(I-S)R)_n$ tend to zero in
+annealed $L^1$ by boundedness and then $u\downarrow0$. Finally the
+temperature derivative in~\eqref{eq:tr-pressure}, by convexity of
+the pressures, differentiability of $P$ (\cite[Lemma~B.1]{ALoverlap}) and Gaussian integration by
+parts, gives $\mathbb E\langle(z,Sz)_n\rangle\to m_2$:
+both derivative formulas have the form $\beta(1-\text{moment})/2$,
+as in \cite[Lemma~3.1]{Goel}. This proves~\eqref{eq:tr-sync}.
+For a uniform root $o$ and a conditionally independent $S$-neighbor
+$U$ the mean square of $R_o-R_U$ is twice the second expression
+in~\eqref{eq:tr-sync}. Stationarity and the triangle inequality give
+the same convergence along any bounded number of steps.
+
+\subsection{A direct interpolation to independent SK systems}
+Let $\Pi$ average over the bins of a deterministic partition with a
+bounded number of bins, minimum bin size tending to infinity, and cut
+\[
+ e=\frac1n\sum_{x,y}S_{xy}\mathbf 1_{\{x,y\ {\rm in\ different\ bins}\}}
+ \longrightarrow 0 .
+\]
+We prove the following implication, uniformly over partitions with
+these bounds. Given $k$ and $\gamma>0$, there exist
+$\delta,\gamma'>0$ depending only on $\beta,k,\gamma$ such that if
+\begin{equation}\label{eq:tr-event}
+ \mathbb E G_\Pi^{\otimes k}(A)\le \exp(-\gamma n),\qquad
+ \|(\Pi-S)(\sigma^a\sigma^b)\|_{1,n}\le\delta
+ \quad(\sigma\in A,\ 1\le a,b\le k),
+\end{equation}
+then $\mathbb E G_S^{\otimes k}(A)\le \exp(-\gamma'n)$ for all
+sufficiently large $n$. Here $\|v\|_{1,n}=n^{-1}\sum_x|v_x|$.
+The first condition is an estimate in the independent systems on the
+bins. The second is imposed only within one tuple. The issue is to
+control overlaps between two different tuples in the interpolation.
+
+Set $\Delta=\Pi-S$, $T_t=(1-t)S+t\Pi$ and $h(z)=(z,\Delta z)_n$.
+For $|v_x|\le1$ one has
+\begin{equation}\label{eq:tr-cut}
+ \|(I-S)\Pi v\|_{1,n}\le2e,\qquad
+ \|\Pi(I-S)v\|_{1,n}\le2e .
+\end{equation}
+The first bound follows by summing only over crossing edges,
+the second by duality. For $|r_x|\le1$ put $w=r-\Pi r$.
+Expanding and using~\eqref{eq:tr-cut} gives, uniformly in $t$,
+\begin{align}
+ h(r)&=-(w,Sw)_n+O(e)\notag\\
+ &\le\|(I-(1-t)S)w\|_{2,n}^2+O(e)
+   =\|(I-T_t)r\|_{2,n}^2+O(e).\label{eq:tr-mode}
+\end{align}
+Indeed $-\lambda\le(1-(1-t)\lambda)^2$ for $-1\le\lambda\le1$.
+For $\lambda<0$ the right hand side is at least one, and for
+$\lambda\ge0$ the left hand side is nonpositive.
+In the last equality the two vectors differ by $(1-t)(I-S)\Pi r$,
+which is small in normalized $\ell^1$ and both vectors are bounded
+pointwise. This comparison absorbs negative eigenvalues even at the
+endpoint $t=0$.
+
+Apply Proposition~\ref{prop:pairgap} to $T_t$, with auxiliary kernel
+$S$ and starting partition $\Pi$. Throughout each pair class its
+profile satisfies $\Pi(z-r)=0$ and $\|S(z-r)\|_{2,n}=o(1)$, so
+$h(z)=h(r)+o(1)$. Denote by $p_T(A;V)$ the restricted pressure with
+the additional exponent $nV$. For $0<a\le a_\beta$ we obtain
+\begin{equation}\label{eq:tr-tilt}
+ p_{T_t}(\text{all pairs};a h)\le 2P+o(1).
+\end{equation}
+In fact the extra pressure in each class is at most
+$a\|(I-T_t)r\|_{2,n}^2+O(e)+o(1)$ by~\eqref{eq:tr-mode}. Sum over
+classes using Gaussian concentration as after
+Proposition~\ref{prop:affine}. The error is uniform over $t$: any
+violating sequence of parameters would still have vanishing maximum
+entries for both kernels and the same starting partition bounds.
+The class covers need not be the same at different times.
+
+Assume $A$ nonempty, set $g(t)=kP-p_{T_t}(A)$, and take $\sigma,\tau$
+independently from the restricted $k$-tuple Gibbs measure in the same
+disorder. For each $i,j$, convexity in the coefficient of $h$ and
+removal of the restriction after the tilt give
+\begin{align*}
+ a\mathbb E\langle h(\sigma^i\tau^j)\rangle_{t,A}
+ &\le p_{T_t}(A\times A;a h(\sigma^i\tau^j))-2p_{T_t}(A)\\
+ &\le p_{T_t}(\text{all pairs};a h)+(2k-2)p_{T_t}-2p_{T_t}(A)\\
+ &\le 2g(t)+o(1).
+\end{align*}
+The middle line uses exact factorization at fixed disorder.
+Gaussian interpolation of the uncorrected pressure therefore gives
+\begin{align*}
+ g'(t)
+ &=c\sum_{i,j=1}^k\mathbb E
+   \langle h(\sigma^i\tau^j)-h(\sigma^i\sigma^j)\rangle_{t,A}\\
+ &\le (2ck^2/a)\,g(t)+ck^2\delta+o(1)
+\end{align*}
+by~\eqref{eq:tr-event}. The derivative formula follows on $(0,1)$
+using independent disorders with coefficients $\sqrt{1-t}$ and
+$\sqrt t$, with bounded derivative and continuity at both endpoints.
+Jensen's inequality and~\eqref{eq:tr-pressure} give
+$g(1)\ge\gamma-o(1)$. Multiply the differential inequality by
+$\exp(-2ck^2t/a)$ and integrate. For sufficiently small fixed $\delta$
+this gives $g(0)\ge\frac12\gamma\exp(-2ck^2/a)$ for large $n$.
+By~\eqref{eq:tr-pressure}, the normalized log probability at $S$
+has expectation bounded above by a negative constant. Gaussian
+concentration with Lipschitz constant $O_{\beta,k}(n^{-1/2})$ and
+the bound on probabilities by one prove the implication.
+
+\subsection{Local spin moments}
+We give the details that allow~\eqref{eq:tr-event} to be used with
+partitions chosen from the replicas. Take $k$ replicas, put
+$z^{ab}=\sigma^a\sigma^b$, $R^{ab}=Sz^{ab}$, and use either
+construction of \cite[Section~3.1]{ALoverlap}. Thus the prescribed
+matrix $D$ has diagonal one, with off-diagonal values $u\in[0,1]$
+within one group or within each of two equal groups, and
+$v\in[-u,u]$ between groups. For any nonempty spin monomial $P_0$
+on distinct labels (reduce repeated factors using $\sigma^2=1$)
+let $f_x=P_0(\sigma_x^1,\ldots,\sigma_x^k)$, and let
+$d_0$ be its scalar coefficient in \cite[Lemma~3.2]{ALoverlap},
+using reflection of the second group for $v<0$. Labels within a group
+can be permuted. For every $\varepsilon>0$ there is $\eta_0>0$
+independent of the levels and monomial such that, for $0<\eta\le\eta_0$,
+\begin{equation}\label{eq:tr-moments}
+ \mathbb E_o\mathbb E G_S^{\otimes k}
+ \left(\max_{a<b}|R_o^{ab}-D_{ab}|<\eta,\
+                |(Sf)_o-d_0|>\varepsilon\right)\longrightarrow0 .
+\end{equation}
+The overlap condition is void for $k=1$.
+
+\paragraph{Partitions with small cut.}
+For each fixed $\kappa>0$ there is a deterministic list of
+$\exp(o(n))$ partitions with uniformly bounded bin count, minimum bin
+size tending to infinity and cut $o(1)$, such that with annealed
+probability tending to one some listed partition satisfies
+\begin{equation}\label{eq:tr-within}
+ \max_{a<b}\|R^{ab}-\Pi z^{ab}\|_{1,n}\le 3\kappa .
+\end{equation}
+Indeed use a vanishing-mesh net of size $\exp(o(n))$ for $S[-1,1]^n$
+in $\|\cdot\|_{2,n}$, as in Section~\ref{sec:affine}, by a diagonal
+choice of mesh. Take representatives in the image. By~\eqref{eq:tr-sync}
+the sum over the pairs of their mean absolute increments across a
+uniform directed $S$-edge tends to zero in probability, also for
+approximants to the actual $R^{ab}$. Here the endpoints of the edge
+both have uniform distribution. Keep net tuples for which this sum is
+at most a deterministic threshold tending to zero sufficiently slowly.
+Round each profile in such a tuple into intervals of width $\kappa$
+with a common random shift for all its sites, uniform modulo $\kappa$.
+The expected cut of the resulting joint bins is at most the threshold
+divided by $\kappa$. Fix one shift choice attaining this bound for
+each net tuple. Merge bins smaller than $\sqrt n$ into a largest bin.
+This changes a vanishing fraction of labels and adds at most twice
+that fraction to the cut. Before merging, every approximant differs
+from its bin average by at most $\kappa$. Merging changes the averaged
+absolute error by $o(1)$, since the approximants are bounded and the
+change in the largest bin's mean is at most twice the incoming mass
+divided by the enlarged mass. Thus
+$\|R^{ab}-\Pi R^{ab}\|_{1,n}\le\kappa+o(1)$.
+Use~\eqref{eq:tr-cut} to get~\eqref{eq:tr-within}.
+For $k=1$ take one bin.
+
+\paragraph{Deviation costs on the bins.}
+For a fixed listed partition and any fixed $\delta_1>0$ the event
+\begin{equation}\label{eq:tr-mask}
+ \|S(f-\Pi f)\|_{1,n}>\delta_1
+\end{equation}
+has annealed probability at most $\exp(-\gamma_1 n)$ under $G_\Pi$,
+with $\gamma_1>0$ independent of $\kappa$.
+By symmetry and duality this norm is
+$\sup_{y\in S[-1,1]^n}(y,f-\Pi f)_n$. By the net just used it
+suffices to bound the statistic at a fixed $y$ with threshold
+$\delta_1/2$. The disorder-averaged tuple law under $\Pi$ is invariant
+under permutations within each bin. Apply independent uniform such
+permutations to a fixed tuple. The resulting statistic has mean zero.
+Reveal one image at a time. Two choices can be coupled by a transposition
+in that bin, changing the statistic by at most $4/n$. The martingale
+bounded differences inequality and the subexponential net give the claim.
+
+Take $\eta_*$ from \cite[Lemma~3.4]{ALoverlap} at tolerance
+$\varepsilon/2$. Call a bin exceptional if
+\[
+ \max_{a<b}|(\Pi z^{ab})_x-D_{ab}|<\eta_*,
+ \qquad |(\Pi f)_x-d_0|>\varepsilon/2
+\]
+on it. The annealed probability under $\Pi$ that exceptional bins
+contain at least $\rho n$ sites, for fixed $\rho>0$, is at most
+$\exp(-\gamma_2 n)$ with $\gamma_2>0$ independent of $\kappa$.
+Indeed each bin is an independent SK system. A bin of size $l$ costs
+at most $C\exp(-c_0l)$ by that lemma, uniformly in the levels. Summing
+over subcollections gives at most $(1+C)^M\exp(-c_0\rho n)$ for $M$
+bins, where $M$ is bounded for each fixed $\kappa$.
+
+Intersect each deviation event with~\eqref{eq:tr-within}. Choose
+$3\kappa$ below the $\delta$ of~\eqref{eq:tr-event} for both exponents.
+The comparison and a union bound over the deterministic list show that,
+with probability tending to one under $G_S$ and the disorder, there is
+a partition satisfying~\eqref{eq:tr-within}, with exceptional fraction
+at most $\rho$ and $\|Sf-\Pi f\|_{1,n}\le\delta_1+2e$
+by~\eqref{eq:tr-cut}. For $\eta\le\eta_*/2$ the fraction of sites
+in~\eqref{eq:tr-moments} is then at most
+\[
+ \rho+\frac{6\binom{k}{2}\kappa}{\eta_*}
+       +\frac{2(\delta_1+2e)}{\varepsilon}.
+\]
+Take the large-system limit, then send $\kappa$ to zero and finally
+$\rho,\delta_1$ to zero. This proves~\eqref{eq:tr-moments}.
+
+\subsection{Identification of the limit}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We derive the required conditional field laws directly from
+\eqref{eq:tr-sync} and \eqref{eq:tr-moments}, then use the
+sphere theorem \cite[Proposition~6.1]{ALoverlap}. This follows
+the strategy of \cite[Section~5]{Goel}. The walk-mixture conclusion
+of that paper is not an input. Its pressure theorem entered
+\eqref{eq:tr-pressure} for general $S$; the estimates replacing its
+(5.1)--(5.3) were proved above for the actual network.
+
+Draw $U$ with law $S(o,\cdot)$ independently of the spins and disorder
+given $o$. Delete its incident couplings and spin to obtain a reduced
+measure $G^-$. Drop the configuration-independent diagonal Gaussian.
+The omitted exponent is $\sigma_U Y_U(\sigma)$, where
+\[
+ Y_U(\sigma)=\beta\sum_{y\ne U}\sqrt{S_{Uy}}\,g_{\{U,y\}}\sigma_y .
+\]
+Conditionally on the reduced disorder this field is Gaussian, independent
+of the reduced replicas. Its covariance at two given configurations
+is $\beta^2\widetilde R_U^{ab}$, where
+$\widetilde R_x^{ab}=\sum_{y\ne U}S_{xy}\sigma_y^a\sigma_y^b$.
+With $Z_U=G^-(\cosh Y_U)\ge1$, the full law of a reduced configuration
+and sign $\epsilon$ is
+\[
+ G^-(\sigma)\frac{\exp(\epsilon Y_U(\sigma))}{2Z_U}.
+\]
+For any fixed $l$, $\mathbb E Z_U^{2l}\le\exp(2l^2\beta^2)$ by Jensen,
+$\cosh^{2l}(x)\le\cosh(2lx)$ and the Gaussian variance bound,
+as in \cite[Lemma~5.2]{Goel}. For a nonnegative test $A\le4$ of two reduced replicas,
+$(G^-)^{\otimes2}A\le Z_U^2 G_S^{\otimes2} A$ since both hyperbolic
+cosines are at least one. Write
+$\delta_S=\mathbb E_{o,U}\mathbb E\langle|R_U^{12}-R_o^{12}|^2\rangle$.
+Since $|\widetilde R_x^{ab}-R_x^{ab}|\le b$, Cauchy--Schwarz gives
+\[
+ \mathbb E_{o,U}\mathbb E (G^-)^{\otimes 2}
+       |\widetilde R_U^{12}-\widetilde R_o^{12}|^2
+ \le 2e^{4\beta^2}(2\delta_S+8b^2)^{1/2}\longrightarrow0
+\]
+by \eqref{eq:tr-sync}. This estimate uses no relation between the
+network size and $b$ beyond the stated hypothesis.
+
+Take subsequential limits of the reduced array $\widetilde R_o$
+and of the full array with the signs at $U$. They are a predecessor
+and its cavity successor in the sense of
+\cite[Eqs.~(4.1)--(4.2)]{ALoverlap}. To see this, complete the
+diagonal of the reduced Gram array to one, changing it by at most $b$.
+In a test on $l$ full replicas replace $Z_U^{-l}$ by the inverse
+$l$th power of the average of $\cosh Y_U$ over $M$ additional reduced
+replicas. This costs $O_{\beta,l}(M^{-1/2})$ for tests bounded by one:
+the inverse power is $l$-Lipschitz on $[1,\infty)$, the empirical
+average has mean square error $O_\beta(1/M)$, and the product of the
+$l$ numerator weights has bounded second moment by the Gaussian bound.
+For fixed $M$ and continuous cylinder tests, integration over the
+Gaussian fields gives a continuous function of the covariance on the
+compact set of positive semidefinite matrices with bounded diagonal,
+by Gaussian domination. We can therefore replace the covariance by
+$\beta^2$ times the completed reduced array at $o$. The full array
+in the test can also be replaced by that reduced array. Pass to its
+weak limit and then let $M$ tend to infinity. This is exactly the
+construction in \cite[Section~5.4 and proof of Theorem~5.1, Step~1]{Goel},
+using the directing measure of the limiting exchangeable Gram array.
+More explicitly, write $G$ for its directing measure, and let $Y(v)$
+be a centered Gaussian field of conditional covariance $\beta^2 v\cdot w$
+at $v,w$ given $G$. The completed diagonal adds an independent
+normal variable of variance $\beta^2(1-\|v\|^2)$ per replica.
+Integration over this variable multiplies both sign weights
+by $a(v)=\exp(\beta^2(1-\|v\|^2)/2)$. The successor measure is
+proportional to $a(v)\cosh(Y(v))\,G(dv)$, and the conditional
+sign mean is $\tanh Y(v)$. No concentration on a sphere has been
+used for this calculation.
+
+Write $R$ and $(\epsilon_a)$ for the limiting successor array and signs.
+The energy identity $\mathbb E\beta^2 R_{12}^2=\beta^2m_2$ follows
+from~\eqref{eq:tr-sync}. The site identity
+$\mathbb E[\epsilon_1\epsilon_2\mid R]=R_{12}$ follows by averaging
+the spin product over $U$ at finite volume and testing against continuous
+cylinder functions of $R_o$. Likewise for a monomial on any fixed
+distinct replica labels the average over $U$ equals $(Sf)_o$.
+Here is the order of limits in the conditional moment argument.
+Fix a tuple of distinct labels, deterministic levels, a tolerance
+$\varepsilon>0$ and a width $0<\eta\le\eta_0(\varepsilon)$ from
+\eqref{eq:tr-moments}. Use the continuous cutoff
+\[
+ \chi(A)=\big(\eta-\max_{a<b}|A^{ab}-D_{ab}|\big)_+
+\]
+on those labels, with empty maximum zero. Both $\chi$ and $\eta$
+are fixed as $n$ varies. For any nonnegative continuous cylinder
+function $T$ of the \emph{entire} array, write $\mathbb E_n$
+for expectation over all random choices in the full system,
+$Z=P_0((\sigma_U^a)_a)$ for the chosen monomial,
+and $b_n$ for the probability on the left of \eqref{eq:tr-moments}.
+Averaging over $U$ first gives
+\begin{align*}
+ |\mathbb E_n T(R_o)\chi(R_o)(Z-d_0)|
+ &=|\mathbb E_n T(R_o)\chi(R_o)((Sf)_o-d_0)|\\
+ &\le\varepsilon\mathbb E_n T(R_o)\chi(R_o)
+       +2\eta\|T\|_\infty b_n .
+\end{align*}
+Extra labels in $T$ are harmless since the exceptional event depends
+only on the prescribed labels. By the partition argument $b_n\to0$.
+The joint laws of arrays and sign sequences are tight on a countable
+product of compact metrizable spaces. On the chosen convergent
+subsequence the tests here are bounded and continuous, so the same
+inequality holds in the limit without the last term. No coupling of
+different system sizes or convergence of indicators is needed.
+
+Let $\mathcal L$ be the limit array law and $m(R)=
+\mathbb E[P_0((\epsilon_a)_a)\mid R]$. The two signed measures
+$\chi(\varepsilon\pm(m-d_0))\,d\mathcal L$ are nonnegative on all
+nonnegative continuous cylinder tests. Such tests uniformly
+approximate every nonnegative continuous function by truncating
+the array coordinates and fixing the rest. Thus both measures are
+positive. Division only on $\{\chi>0\}$ gives
+$|m-d_0|\le\varepsilon$ almost surely there. Take a common event
+of probability one for all rational admissible levels, all tuples,
+monomials and dyadic tolerances, choosing one common width for each
+group size and tolerance. This is possible by uniformity in
+\eqref{eq:tr-moments} and continuity in \cite[Lemma~3.2]{ALoverlap}.
+Finally the full law has independent replica flip symmetry
+at zero field.
+
+\smallskip\noindent\textit{Conditional field laws.}
+We detail the passage from spin moments to laws of conditional
+means, adapting \cite[Lemmas~4.3--4.5 and Proposition~4.6]{ALoverlap}.
+Given the random
+measure $G$ and the field $Y$, let $v_i$ be independent with
+common law $\widehat G(dv)\propto a(v)\cosh(Y(v))G(dv)$, and
+put $M_i=\tanh Y(v_i)$, $q_i=\|v_i\|^2$. The signs are conditionally
+independent given these data with means $M_i$.
+The off-diagonal entries $R_{ij}=v_i\cdot v_j$ determine each $q_i$.
+Indeed, setting $R_{jj}=1$, take the supremum of
+\[
+ 2\sum_{j\ne i}c_j R_{ij}-\sum_{j,k\ne i} c_jc_k R_{jk}
+\]
+over finitely supported rational coefficients. This equals $q_i$:
+the deficit is $\|v_i-\sum c_j v_j\|^2+
+\sum c_j^2(1-\|v_j\|^2)$, and averages of arbitrarily many samples
+in an arbitrarily small ball about $v_i$ make it tend to zero.
+Such samples exist almost surely by separability and conditional
+independence. In particular the distances are measurable from $R$.
+
+Select any fixed number of labels from a fresh subsequence by
+taking the first samples within distance $\lambda>0$ of $v_i$.
+Do this for one or two centers using disjoint subsequences.
+The label selections are measurable from $R$, so the conditional
+moment and site identities apply by partitioning according to the
+selected labels. For each accepted sample $w$ the product of the
+two sampling densities relative to $G(dv)G(dw)$, for center and
+accepted point, is bounded by
+\[
+ e^{\beta^2}\cosh(Y(v))\cosh(Y(w))
+ \frac{\mathbf1_{\{w\in B_\lambda(v)\}}}{G(B_\lambda(v))}.
+\]
+Indeed both normalizing integrals have integrand at least one.
+Given $G$ and fixed $v,w$, the Gaussian difference has variance
+$\beta^2\|v-w\|^2$, and the hyperbolic cosine product has bounded
+second moment uniformly on the unit ball. By Cauchy--Schwarz and
+integration of the displayed bound,
+$\mathbb E|\tanh Y(w)-M_i|\le C_\beta\lambda$.
+This is uniform even for balls of very small mass.
+
+Within a selected group all distinct overlaps differ from $q_i$
+by at most $2\lambda$, and between two groups they differ from
+$R_{ij}$ by at most $2\lambda$. Conditional spin monomials on
+distinct selected labels give products of the corresponding
+conditional means after conditioning also on $G,Y,(v_i)_i$.
+These products approach the appropriate powers of $M_i,M_j$
+in $L^1$ by the previous bound. For one group approximate $q_i$
+by a finite mesh of levels, chosen with error less than a quarter
+of the admissible width and with coefficient error below
+$\varepsilon$. For two groups do the same for $(q_i,R_{ij})$
+on the event $q_i=q_j$, using $|R_{ij}|\le q_i$ there. The choice
+is $R$-measurable, and the two groups can be made equally large by
+including unused labels. Take $\lambda$ below a quarter of the
+width and send it to zero, then send $\varepsilon$ to zero.
+Testing against any bounded $R$-measurable multiplier therefore
+gives every conditional moment. Compact moment determinacy on
+$[-1,1]$ and its square gives the following laws:
+\begin{itemize}
+\item Given $R$, $M_i$ has the scalar law of $u(s,X_s)$ at $s=q_i$.
+\item On $q_i=q_j=s$, the joint conditional law is that of the
+two scalar magnetizations at time $s$, with common path up to
+$|R_{ij}|$, independent continuations, and reflection of the
+second magnetization if $R_{ij}<0$.
+\end{itemize}
+Here the scalar laws are exactly the moment coefficients in
+\cite[Lemma~3.2]{ALoverlap}. Applying the site identity to two
+labels near $v_i$ and passing to the limit similarly gives
+$\mathbb E[M_i^2\mid R]=q_i$, whence $\Gamma(q_i)=q_i$.
+Lemma~\ref{lem:extension} and its strict derivative estimate beyond
+$Q$ imply $q_i\le Q$.
+
+\smallskip\noindent\textit{The sphere and the signed array.}
+To get the reverse inequality set
+\[
+ J(s)=\beta^2s-\mathbb E[u(s,X_s)\operatorname{arctanh}u(s,X_s)] .
+\]
+By the scalar identity \cite[Lemma~5.3]{ALoverlap},
+$J(s)\le\beta^2m_2$ with strict inequality below $Q$.
+Gaussian integration by parts in the tilted law gives
+\[
+ \mathbb E[Y(v_1)M_1]
+ =\beta^2\mathbb E[q_1-R_{12}M_1M_2]
+ =\beta^2(\mathbb E q_1-m_2).
+\]
+Indeed the numerator containing $M_1$ has $\sinh$ in place of
+$\cosh$, so differentiating it gives the first term. Differentiating
+the reciprocal normalizer gives the second, by sampling $v_2$.
+This is \cite[Lemma~4.3]{ALoverlap} at one label, or follows by
+first replacing $G$ by an independent empirical measure given $G$
+and then using the conditional law of large numbers and bounded
+Gaussian exponential moments with normalizer at least one.
+The last equality uses the site and energy identities. The conditional
+one-point law, applied to $m\operatorname{arctanh}m$ by monotone
+truncation, now yields $\mathbb E J(q_1)=\beta^2m_2$.
+Thus $q_1=Q$ almost surely. The density defining $\widehat G$ is
+finite and strictly positive $G$-almost everywhere by Gaussian
+integrability, so both measures are supported on this same sphere.
+
+We verify explicitly the hypotheses of
+\cite[Proposition~6.1]{ALoverlap}. In its notation the only nonzero
+mixture coefficient is $b_2=\beta/\sqrt{2}$, so (1.1) holds,
+$h=0$, $\kappa(s)=\beta^2s$, and its radius parameter $S$ is
+$Q>0$ (unrelated to our matrix $S$). The event $E_Q$ that $G$ gives
+positive mass to this sphere has probability one. Both normalized
+restrictions are the original measures. The weight $a(v)$ is constant
+there, so the cavity formula (5.8) is exactly reweighting by
+$\cosh Y(v)$ with the original Gaussian field conditional on $G$.
+The signed covariance array in that proposition is
+$T_{ij}=\beta^2R_{ij}$ and $U_{ij}=|T_{ij}|$.
+Its first $l$ signed entries, meaning all pairs on those $l$ labels,
+generate the same completed sigma-field as our corresponding signed
+overlaps. Taking inverse hyperbolic tangents in the two conditional
+laws above, valid since $u(Q,x)=\tanh x$, gives precisely (6.5)
+there. Indeed the scalar time change $s\mapsto\beta^2s$ ends at
+$K=\beta^2 Q$, with distribution parameter
+$\rho=(\beta^2\cdot)_\#\mu$. The common scalar path splits at
+$|T_{ij}|$, with reflection of its second continuation for negative
+$T_{ij}$. Finally the signed overlap law has the independent
+replica-flip invariance used in \cite[Lemma~6.4]{ALoverlap},
+by zero field at every finite volume and weak convergence.
+Thus the proposition applies to the limiting law without
+any finite-network hypothesis. Dividing (6.6) by the positive scale
+$\beta^2$ gives the asserted conditional law for the absolute new
+overlap, and the proposition gives ultrametricity.
+The same result gives positive sign product on every nonzero triangle.
+For reconstruction apply \cite[Proposition~7.1 and (7.3)]{ALoverlap} to the
+\emph{squared} overlaps. They form a Gram array by tensor squaring
+and inherit ultrametricity and the identities, with marginal the
+image of $\mu$ under squaring. The cascade reconstruction on this
+scale and entrywise positive square root give the law of the
+absolute array without assuming it was a Gram array. For any finite set of labels, the
+positive-magnitude edges form disjoint complete components. Choose
+the sign at one vertex in each component and propagate along its
+edges. The triangle condition ensures that the edge signs are
+products of vertex signs. Independent replica flip symmetry makes
+the conditional law given the magnitudes uniform on this orbit,
+exactly the law obtained by independent fair vertex signs.
+Compactness and uniqueness
+give convergence of the entire sequence. By \cite[Theorem~1.1]{Lop}
+the absolute overlap law at $\beta>1$ has support $[0,Q]$ for some
+$0<Q<1$, with a positive atom at $Q$ and a density below $Q$.
+
+For finitely many sites reached by bounded walks from $o$, the mean
+square comparison after~\eqref{eq:tr-sync} places all arrays on the
+same diagonal copy of the limit. On the torus translation invariance
+removes the random root. Coordinate permutations and reflections give
+the same expected squared difference for every directed nearest-neighbor
+edge. Any deterministic path of bounded length therefore gives the
+same conclusion by Cauchy--Schwarz. This uses only simple $2d$-regularity
+and the stated symmetries, valid for every side length at least three.
+All estimates apply along arbitrary sequences of these side lengths.
+In particular $n\ge1/b$ and $b=1/(2d)$ on the torus, so each
+vanishing error applies uniformly in $L\ge3$ by the sequence criterion.
+
+For convergence of the random conditional laws, test their mixed
+moments by continuous cylinder functions assigned to disjoint blocks
+of replica labels. Given the disorder and the sampled sites these
+blocks are independent. Their annealed joint convergence thus gives
+the mixed moments of the random cascade law, on the same diagonal
+copy for several sites. These moments determine the distribution by
+Stone--Weierstrass on the compact space of probability laws.
+Finally, for a bounded Borel function $f$ continuous $\mu$-almost
+everywhere, the first and second moments of the conditional average
+of $f(|R_o^{12}|)$ converge by using respectively one pair and two
+disjoint pairs. The limiting second moment is
+$\frac13\int f^2\,d\mu+\frac23(\int f\,d\mu)^2$ by the identities
+with three and four labels \cite[Section~8.2]{ALoverlap}. Subtraction
+gives the asserted variance, positive for $f(s)=s$.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ALoverlap} P.~M. Aronow and P. Lopatto,
+\emph{Overlap structure of mixed even $p$-spin models},
+arXiv:2609.17442v1 (2026).
+\bibitem{ALgraph} P.~M. Aronow and P. Lopatto,
+\emph{The Parisi formula for the Edwards--Anderson model in the high-dimensional limit},
+Hexagon 2610.00155v1 (2026).
+\bibitem{BM} J. Boursier and J.-C. Mourrat,
+\emph{Free energy of non-convex multi-species Ising spin glasses with external fields},
+arXiv:2610.18350v1 (2026).
+\bibitem{Sph} H.-B. Chen,
+\emph{Free energy of spherical vector spin glasses},
+arXiv:2611.00710v1 (2026).
+\bibitem{CHI} H.-B. Chen, F.-H. Ho and V. Issa,
+\emph{A formula for the free energy of non-convex vector spin glasses},
+arXiv:2610.18744v1 (2026).
+\bibitem{CX} H.-B. Chen and J. Xia,
+\emph{Hamilton--Jacobi equations from mean-field spin glasses},
+arXiv:2201.12732v5 (2025).
+\bibitem{CXcones} H.-B. Chen and J. Xia,
+\emph{Hamilton--Jacobi equations with monotone nonlinearities on convex cones},
+arXiv:2206.12537v4 (2024).
+\bibitem{DM} T. Dominguez and J.-C. Mourrat,
+\emph{Statistical mechanics of mean-field disordered systems:
+a Hamilton--Jacobi approach}, arXiv:2311.08976v2 (2023).
+\bibitem{Erichsen} A.~S. Erichsen,
+\emph{A counterexample to the single Hamilton--Jacobi formula for vector spin glasses},
+Zenodo 25398255 (2026).
+\bibitem{Goel} D. Goel,
+\emph{Parisi's replica symmetry breaking proved for fixed-range spin glasses in high dimensions},
+\href{https://hexagonmath.org/2612.03654}{Hexagon 2612.03654} (2026),
+\href{https://doi.org/10.5281/zenodo.25325454}{doi:10.5281/zenodo.25325454}
+\bibitem{GoelKac} D. Goel,
+\emph{Parisi's replica symmetry breaking proved for Kac spin glasses in every dimension},
+\href{https://hexagonmath.org/2612.03666}{Hexagon 2612.03666} (2026),
+\href{https://doi.org/10.5281/zenodo.25322415}{doi:10.5281/zenodo.25322415}
+\bibitem{Lop} P. Lopatto,
+\emph{Full replica symmetry breaking in the Sherrington--Kirkpatrick model},
+arXiv:2607.11756v4 (2026).
+\bibitem{PanDS} D. Panchenko,
+\emph{On the Dovbysh--Sudakov representation result},
+arXiv:0905.1524v1 (2009).
+\bibitem{PanUltra} D. Panchenko,
+\emph{The Parisi ultrametricity conjecture},
+arXiv:1112.1003v2 (2015).
+\bibitem{PanMS} D. Panchenko,
+\emph{The free energy in a multi-species Sherrington--Kirkpatrick model},
+arXiv:1310.6679v2 (2015).
+\bibitem{PanPotts} D. Panchenko,
+\emph{Free energy in the Potts spin glass},
+arXiv:1512.00370v3 (2016).
+\bibitem{PanVector} D. Panchenko,
+\emph{Free energy in the mixed $p$-spin models with vector spins},
+arXiv:1512.04441v2 (2015).
+\end{thebibliography}
+\end{document}

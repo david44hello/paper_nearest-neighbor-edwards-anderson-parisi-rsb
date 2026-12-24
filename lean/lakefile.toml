@@ -1,9 +1,10 @@
-# Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0. See LICENSE.
-name = "SpinGlass"
-version = "0.1.0"
-defaultTargets = ["SpinGlass"]
+# Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+name = "spin_glass"
+version = "0.3.0"
+defaultTargets = ["SpinGlass", "RegistrySolution"]
 
 [leanOptions]
+pp.unicode.fun = true
 autoImplicit = false
 relaxedAutoImplicit = false
 
@@ -14,10 +15,18 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "SpinGlass"
-globs = ["SpinGlass", "SpinGlass.+"]
 
 [[lean_lib]]
-name = "Challenge"
+name = "RegistryChallenge"
 
 [[lean_lib]]
-name = "Solution"
+name = "RegistrySolution"
+
+# The two other libraries hold files of public libraries (Apache 2.0). See NOTICE and THIRD_PARTY.md.
+[[lean_lib]]
+name = "OAI"
+globs = ["OAI.+"]
+
+[[lean_lib]]
+name = "CslibFrontier"
+globs = ["CslibFrontier.+"]

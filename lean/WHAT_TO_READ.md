@@ -1,78 +1,83 @@
-# Reading the spin glass proofs
+# What to read
 
-**Scope.** Lean proves several steps directly for finite networks, finite spin laws and matrix paths. The main limiting theorems are implications. In particular, the library does not construct the enriched comparison covers or establish the passage from the finite networks to the required cavity field laws. The vector proof needs analytic data for the one-site recursion and the Hamilton–Jacobi evolution. The existence of all these inputs for the spin glass models remains open in Lean.
+## The short way
 
-Start with [the claim map](CLAIM_MAP.tsv) and [the 28 statements](SpinGlass/Paper/Statements.lean). The letters distinguish parts of eight numbered results. For the strongest combined deductions, read [Application](SpinGlass/Proofs/Application.lean) for Theorem 1.1 and [VectorApplication](SpinGlass/Proofs/VectorApplication.lean) for Theorem 3.1 and Proposition 3.2. [The supporting index](SUPPORT.tsv) locates the other proofs. All declaration names below are relative to `SpinGlass`.
+1. The four files in `SpinGlass/Paper/` hold the compared theorems. `RegistryChallenge.lean` has the same 17 statements together with all their definitions in one file.
+2. `SpinGlass/Definitions.lean` holds all definitions and the results of other papers that are assumed. The files in `SpinGlass/Defs/` have first facts about them.
+3. `CLAIM_MAP.tsv` gives for each result of the paper the Lean name, the class (`PROVED`, `OTHER FORM` or `NOT FORMALIZED`) and a note on its form.
 
-## A finite calculation to start with
+The other files of `SpinGlass/Proofs/` hold the proofs. All numbers are those of version 1 of the paper.
 
-[Lemma 5.3(c,d)](SpinGlass/Proofs/TwoSpin.lean) gives a path contraction for either sign, including overlaps of magnitude one. The two diagonal entries are equal and the two off-diagonal entries are equal. Clipping at the scalar quantile separates their changes into two parts. For the squared distance, the upper bound involves twice a clipped square at twice the mass coordinate minus the same square at the original coordinate. On integration, the contribution below mass one cancels. The extended quantile is one on the remaining interval. The same computation with an exact identity gives the squared norm.
+The comments above the compared theorems name all hypotheses. The comments in `SpinGlass/Proofs/` and in the files from other libraries (`OAI/`, `CslibFrontier/`) are short descriptions and do not always repeat each hypothesis. What is proved is the Lean statement below the comment.
 
-This proof uses the stated bounds and monotonicity of the quantile and its extension. It needs no differentiability. [The covariance argument](SpinGlass/Proofs/Covariance.lean) for Theorem 2.1(e) identifies the range and positivity on the span of spin differences by a weighted sum of squares. These three results need no additional analytic hypotheses.
+## What is proved
 
-## From pressure to local arrays
+All compared theorems are in the namespace `SpinGlass`. The statements for Theorem 1.1, Proposition 5.1 and the abstract are for `β > 1`, only the uniqueness of the Parisi measure is for every `β > 0`. The comment above each theorem names all its conditions.
 
-### The estimates on classes
+| Paper | Lean |
+| --- | --- |
+| Theorem 1.1, first sentence: the local overlap array and the conditional law at a uniform root | `uniform_root` |
+| Theorem 1.1: sites reached by bounded numbers of steps of the walk, with copies of the same limit | `bounded_walks` |
+| Theorem 1.1, tori: deterministic sites at bounded distances, uniformly in the side length | `torus_sites` |
+| Theorem 1.1, tori: the volume to infinity first, along subsequences | `volume_first` |
+| Theorem 1.1: the law of the absolute overlap is `μ`, with support `[0,Q]`, `0 < Q < 1` | `absolute_overlap` |
+| Theorem 1.1: ultrametricity | `ultrametric` |
+| Theorem 1.1: the conditional law of a new absolute overlap | `conditional_overlap` |
+| Theorem 1.1: the variance over the root and the disorder | `variance_root` |
+| Theorem 1.1, last sentence: on tori the variance over the disorder alone | `variance_torus` |
+| Theorem 1.1: the Parisi measure is unique, and the limits that define the cascade exist | `cascade_exists` |
+| Theorem 2.1 | `path_convexity`, and `covariance_span` for the range of the covariance |
+| Theorem 3.1 | `hopf_formula` |
+| Proposition 3.2 | `single_maximum` |
+| Proposition 5.1 | `pair_estimate` |
+| Abstract: regular graphs of diverging degree | `regular_graphs` |
+| Abstract: the disorder does not average out, for the variance over the root and the disorder | `not_self_averaging` |
 
-[Network](SpinGlass/Defs/Network.lean) defines the zero-field Gaussian Hamiltonian on unordered pairs, the finite Gibbs probabilities and the weighted neighborhood overlaps. The kernels are symmetric and stochastic with nonnegative entries. Diagonal entries are allowed. The diagonal bond energy is omitted because it is constant across configurations.
+## What is assumed
 
-[Pressure](SpinGlass/Defs/Pressure.lean) defines both the corrected negative pressure of vector configurations and the ordinary pair pressure. Proposition 4.1 uses a fixed continuous profile for each subset and slope. In [the comparison argument](SpinGlass/Proofs/Pressure.lean), a backward variation excludes positive times at a minimum after the drift penalty is increased slightly. Decreasing the penalty gives the bound, with the same covers, auxiliary matching, refinements and uniform errors.
+No step of this paper is assumed. The theorems take results of other papers as named hypotheses. Each one is stated in full in Lean, with the place in its source.
 
-**Open in this argument.** The symbols for the constrained grid recursion and enriched profiles must be realized by the stochastic model. The hypotheses supply the deterministic cover construction, empirical matching, boundedness of the site infima, endpoint estimates and local drift comparison. The synchronization of the full row overlaps, the perturbations and the continuum passage are among the missing analytic steps of Section 4. Aronow and Lopatto's high-dimensional pressure comparison, Section 4, provides background for this construction.
+- **Theorem 2.1** has no such hypothesis.
+- **Theorem 3.1** has six: Theorem 1.1, Lemma 2.2, Definition 5.2 (existence and uniqueness of the solutions that it names) and Proposition 6.1 of H.-B. Chen, F.-H. Ho and V. Issa, *A formula for the free energy of non-convex vector spin glasses* (arXiv:2610.18744v1), and Theorem 2.2 and Proposition B.1 of H.-B. Chen and J. Xia, *Hamilton–Jacobi equations from mean-field spin glasses* (arXiv:2201.12732v5). **Proposition 3.2** has three of them: Lemma 2.2, Definition 5.2 and Proposition 6.1 of the first paper.
+- **Theorem 1.1, Proposition 5.1 and the two sentences of the abstract** have the hypothesis `C : Cited`, which collects 13 results:
 
-For Proposition 5.1, [Trial](SpinGlass/Proofs/Trial.lean) takes a representation of the slopes and truncated tails in a real inner product space. It assumes the readout on the upper half, the two-spin distances and pairings, a one-site infimum, a local quadratic bound and a uniform endpoint gain. [Tail](SpinGlass/Proofs/Tail.lean) uses the inverse excess to prove tail monotonicity. [Slope](SpinGlass/Proofs/Slope.lean) uses the contraction to compare the two spatial energies. [Gain](SpinGlass/Proofs/Gain.lean) changes the slope only on the interior sites. It bounds the omitted contribution using their complement and proves the pressure loss with coefficient `min (c * ε) (η / 8)`. This coefficient is positive and independent of network size.
+| Field of `Cited` | Source |
+| --- | --- |
+| `profilePressure` | D. Goel, *Parisi's replica symmetry breaking proved for fixed-range spin glasses in high dimensions* (Hexagon 2612.03654), Theorem 2.1. **This is a result of the author's own earlier paper and is assumed here.** |
+| `parisiFormula`, `activeDerivative`, `scalarIdentities`, `radialIdentity`, `replicaCoefficient`, `sourceSuppression`, `cascadeReconstruction` | P. M. Aronow and P. Lopatto, *Overlap structure of mixed even p-spin models* (arXiv:2609.17442v1), Section 2.1, Lemma B.1, (2.7) to (2.13), Lemma 5.3, Lemma 3.2, Lemma 3.4 and Proposition 7.1 |
+| `cascadeRecursion` | P. M. Aronow and P. Lopatto, *The Parisi formula for the Edwards–Anderson model in the high-dimensional limit* (Hexagon 2610.00155v1), Theorem 4.7 |
+| `fullSupport`, `solutionStability`, `forwardDensity` | P. Lopatto, *Full replica symmetry breaking in the Sherrington–Kirkpatrick model* (arXiv:2607.11756v4), Theorem 1.1, Proposition 2.1 and Proposition 4.1(a) |
+| `dovbyshSudakov` | D. Panchenko, *On the Dovbysh–Sudakov representation result* (arXiv:0905.1524v1), Proposition 1 |
 
-The continuum affine comparison on the pair classes and the realization of the trial data remain inputs. In particular, the library supplies no general derivation of the continuum pair cover from the finite-grid result. For Lemma 5.2, [Scalar](SpinGlass/Proofs/Scalar.lean) assumes the scalar contact identity, the differentiated moment formula and the tilted heat estimates. It derives strict increase, convergence to one, the derivative bound and monotonicity of the inverse excess. For Lemma 5.3(a,b), the split recursion and its moments still require justification. The companion `intercept_from_recursion` computes the extra pairing using the identity of the inverse on the support.
+The comment above each of these propositions quotes the source and says where the Lean statement is a special case of it. Three more results of the cited papers are not needed as hypotheses: Theorem 1 of D. Panchenko, *The Parisi ultrametricity conjecture* (arXiv:1112.1003v2), Lemma 2.3 of Lopatto's paper and (4.8) of the second paper of Aronow and Lopatto. The proofs in Lean do without them.
 
-### The network limit
+Three parts of the compared conclusions are themselves such results: in `cascade_exists` the uniqueness of the Parisi measure (`parisiFormula`) and the limit of the laws of the arrays (`cascadeReconstruction`), and in `absolute_overlap` the support `[0,Q]` (`fullSupport`).
 
-1. [Concentration](SpinGlass/Proofs/Concentration.lean) derives the single-event bound from a Gaussian exponential-moment inequality for Euclidean Lipschitz functions and convergence of the scalar pressure. It proves the Lipschitz estimates for the actual finite Hamiltonian and log partition functions. [Sync](SpinGlass/Proofs/Sync.lean) controls empty and overlapping classes and derives vanishing mean-square edge error. This is the spatial synchronization assertion. The separate identification of the limiting energy moment by temperature differentiation is outside this deduction.
-2. [Projection](SpinGlass/Proofs/Projection.lean) proves the bin comparison with a cut error uniform in the interpolation parameter. [Tilt](SpinGlass/Proofs/Tilt.lean), [TiltUnion](SpinGlass/Proofs/TiltUnion.lean) and [TiltLimit](SpinGlass/Proofs/TiltLimit.lean) bound the tilted pressure first on one class and then on the union. The asymptotic upper bound requires a pair cover for the chosen sequence of interpolated kernels with matching for the original kernel and exact projection on the starting bins. The existence of some cover in `ModelInputs.profiles` alone does not imply this requirement.
-3. [Limits](SpinGlass/Defs/Limits.lean) specifies the remaining cavity assumptions. Every subsequence must have a further limit with the Gram, symmetry, radius, balance and conditional-field consequences recorded in `Cavity`. In particular, the implication from sphere concentration to the conditional identities, ultrametricity, marginal and triangle sign condition is supplied. The interpolation for arbitrary tuples, local spin moments, cavity convergence, conditional field identification and validity of that implication for the model remain open. [Limit](SpinGlass/Proofs/Limit.lean) uses the strict scalar deficit and its zero expectation to force the radius, then deduces convergence by subsequences.
-4. [SquaredOverlap](SpinGlass/Proofs/SquaredOverlap.lean) verifies the squared Gram and test identities for both candidate arrays. It uses off-diagonal uniqueness at the squared marginal, with symmetry and diagonal one on both sides. [SignRecovery](SpinGlass/Proofs/SignRecovery.lean) finds consistent signs on every component of nonzero entries and integrates over sign sequences. The hypotheses identify the target by its nonnegative marginal, Gram completion, exchangeability and overlap identities. The interpretation of this target and scalar functional as the Sherrington–Kirkpatrick cascade and Parisi functional is external.
-5. [WalkTests](SpinGlass/Proofs/WalkTests.lean) proves the bounded-walk estimate from the single-edge fluctuation. The endpoint laws allow dependent choices subject to the stated finite-time domination, with sites sampled independently of the disorder and replicas. [Torus](SpinGlass/Proofs/Torus.lean) uses actual coordinate symmetries, including the reversal of ordered bond labels in [Relabel](SpinGlass/Proofs/Relabel.lean). The side length is arbitrary in every dimension. The volume-first proof chooses one sufficiently accurate periodic box separately for each test and dimension.
-6. [Moments](SpinGlass/Proofs/Moments.lean) and [Variance](SpinGlass/Proofs/Variance.lean) prove the one-third variance formula using two disjoint pairs and two applications of the conditional identities. The [approximation argument](SpinGlass/Proofs/Approximation.lean) allows bounded Borel tests continuous almost everywhere under the Parisi measure.
+## How the statements express the paper
 
-Weak convergence is expressed by finite continuous tests. For random sampling laws the tests are mixed moments on disjoint blocks of replica labels, evaluated on the same diagonal copy of the array. The general equivalence of this characterization with weak convergence of measures on the compact space of laws is used for interpretation. The proofs do not build that second space of probability measures.
+- **Values that Lean fills in.** Lean gives a fixed value to a limit that does not exist, to the integral of a function that is not integrable and to the supremum of an unbounded set of real numbers. That the limit in `cascadeLaw` exists is part of the cited result `CascadeReconstruction`. From it `cascade_exists` deduces the limit in `samplingMean`, for continuous `Φ`. The supremum that defines `Phi` is finite at `(0, 0)`, the value in the Parisi functional, by a proof in the library (`GapPhi.lean`). At other points the compared statements use `Phi` only inside the cited results. The free energy `F_N(t, q)` and `φ_ν(q)` for a general path `q` are limits over step paths. That the limit exists for `F_N` is Lemma 2.1 of Chen, Ho and Issa. Lean neither proves nor assumes this lemma, Theorem 1.1 of the same paper is assumed for the value so defined. For `φ_ν` it is the same: the cited Lemma 2.2 is assumed for the value so defined. `pathEnergy`, `secondMoment` and `compressSq` are integrals. The compared theorems use them only for bounded paths, for laws on the closed unit ball and for differences of square-integrable paths, where these integrals exist.
 
-## The vector variational formula
+- **The system.** A `Network` is a finite nonempty set of sites `0, …, n - 1` with a symmetric matrix `S` with nonnegative entries and row sums one. `energy β N g σ` is `β ∑_{x<y} √S_xy g_xy σ_x σ_y`. The noise `g` has one standard Gaussian for each ordered pair of sites, and the energy uses only the pairs `x < y`. `gibbsLaw` is the Gibbs measure for given noise and `replicas` the law of infinitely many independent samples from it. `diffuse` says that the largest entry of `S` tends to zero along the sequence.
+- **The arrays.** `Arr` is the compact product of the intervals `[-1,1]` over the pairs `a < b`. `localArray N x` is the array `R_x`, and `samplingLaw` is its conditional law `𝒬_x` for given noise. The labels of the samples begin with `0`, so sample `a` of the paper has the label `a - 1`.
+- **Convergence.** Convergence in law is tested by all real continuous functions. They are bounded, because `Arr` and the space of probability laws on it are compact. `arrayMean` and `lawMean` are the expectations of such functions at given sites, in the same samples and the same noise.
+- **The Parisi measure.** `Phi β ν t x` is the solution of the Parisi equation, defined as the limit over dyadic grids of the exact solutions for step functions. `parisi` is the Parisi functional. `IsParisiMeasure β μ` says that `μ` minimizes it over all probabilities on `[0,1]`. `cascade_exists` says that there is exactly one minimizer for every `β > 0`.
+- **The cascade.** For a measure with finitely many levels the Ruelle cascade is built on a tree, with Poisson points on the edges (`FiniteLevels`). `cascadeLaw μ` is the limit of the laws of the arrays as the measures tend weakly to `μ`, and `samplingMean μ Φ` is, for continuous `Φ`, the limit of the means of `Φ` at the random sampling law. `signedLaw μ` is the law of `R_*`, with independent uniform signs. `cascade_exists` says that these limits exist and that `cascadeLaw` gives the cascade itself for finitely many levels.
+- **Walks.** `Walks N D w` is a condition on the law `w` of a list of `s` sites: given a uniform root, the law of each site is at most the sum of the laws of the `S`-walk from the root at the times `0, …, D`. All sites that such walks reach by at most `D` steps satisfy it, however the walks depend on each other. The choice does not look at the noise or the samples.
+- **Tori.** `torus d L` is `(ℤ/Lℤ)^d` with `L ≥ 3` and `S_xy = 1/(2d)` on each edge. `Near N D x` says that the mutual graph distances of the sites are at most `D`. In `torus_sites` the bound `d₀` depends on the test function, the error `ε`, `β`, the number of sites and `D`, and not on `L` or the sites.
+- **The variance.** `VarianceTest μ f` says that `f` is a bounded Borel function on the real line whose restriction to `[0,1]` is continuous at `μ`-almost every point.
+- **Theorem 2.1.** The spin law `ν` has finite support (`FiniteLaw`). A step path is a list of increasing times and values (`Grid` with `Grid.Valid`), and `stepValue` is `ψ_ν` on it, with an infimum over all fields that the theorem proves to be attained. The theorem gives one functional `ψ` and one slope `p` with all the stated properties, and says that `ψ` is the only `L¹`-continuous extension. The lower bound (2.3) is stated for two paths with trace at most `b`, with the constant `modulus R b` and the positive root `W` of the covariance.
+- **Theorem 3.1 and Proposition 3.2.** `CovarianceAssumptions` are the assumptions on `ξ` and on the Gaussian Hamiltonians. The supremum and the infimum in (3.1) are taken in the extended reals, and the theorem says that the value is finite. The free energy and `φ_ν` are extended from step paths by continuity. `single_maximum` gives the gradient of (3.2), which is unique almost everywhere among the square-integrable fields of symmetric matrices, the maximum (3.3) and a maximizer that satisfies (3.4) and the bound on `y - q`.
+- **Proposition 5.1.** For a nonempty set `A` of pairs of configurations `pressureOn β N A` is the restricted pressure of two replicas in the same noise. The errors are written with one tolerance `ε` and a bound `b` on the entries of the matrices, which depends only on `β`, `ε` and the number of parts. That the profile `r` consists of bin averages of `z` is not stated. That its mean over each part agrees with the mean of `z` is stated.
 
-[Vector](SpinGlass/Defs/Vector.lean) defines the path classes, positive semidefinite order, integrated matrix pairing and entropy objective. The radius in Theorem 2.1 is the largest spin norm. The symbol in Proposition 4.1 denotes its square.
+## Not in this form
 
-* [Grid](SpinGlass/Proofs/Grid.lean) proves the two remainder estimates and the slope bound from the derivatives and variation tests of a common bilinear Hessian on approximating segments. The step identity uses the successive heat and Hessian relations. The continuous extension uses agreement with the finite recursion, a mean-value representation, a dual estimate and step density.
-* [KernelTests](SpinGlass/Proofs/KernelTests.lean) gives a way to construct the variation data. The finite prefix equations, including the terminal increment, give nonnegative weights. Two squares and swap symmetry give the correction and polarization estimates. [TraceKernel](SpinGlass/Proofs/TraceKernel.lean) constructs the directional tests using covariance domination, the two Jensen bounds and the grid integral. The inputs still include the tilted-law realization, the logarithmic ratio and Gaussian moment estimates, copy and conditional moment identities, trace and divergence identities, precision bounds, differentiation and convergence of the approximations.
-* [Flow](SpinGlass/Proofs/Flow.lean) proves initial convexity by interpolation and finite-law approximation, and properness from the supplied variance identities. The fixed-law value is the least upper bound of the real numbers that one bounded path makes lower bounds for every bounded inner trial. An inner infimum of minus infinity contributes no real bound. The entropy minimum uses finite relative entropy. There is no exchange of the minimum over laws with the evolution at fixed law.
-* [Selection](SpinGlass/Proofs/Selection.lean) proves that a maximizing path can be chosen stationary. The argument uses a second maximization of a weighted trace among the optimizers. [PathCone](SpinGlass/Proofs/PathCone.lean) supplies the cone operations, rank-one separation and uniqueness tests for symmetric square-integrable fields. [StrictTie](SpinGlass/Proofs/StrictTie.lean) proves strictness and upgrades equality of canonical representatives from almost everywhere to pointwise. The statement allows more than one stationary solution.
+- **Proposition 4.1** is proved as `affine_bound`, from the 13 results in `Cited`, in the form that Section 5 uses: for two Ising spins at each site, the counting measure, the ordinary pressure and one additional matrix. Not stated is that each law $\nu_x$ is the empirical spin law of one of boundedly many bins. Lean states that over each part of the given partition the mean of $\nu_x$ is the empirical spin law of this part. The general finite set of spins, positive weights, more than one additional matrix, and the remark after the proposition on the pressure of a union of classes are not formalized.
+- **Section 2:** the remarks on spins of zero prescribed mass and on positive weights in place of the counting measure are not formalized.
+- **Lemmas 5.2 and 5.3** are proved in the form that the proof needs, of Lemma 5.2 the statements on $t(v)$ for a limit of step approximations, not those on $\Gamma$ for the Parisi measure itself. `CLAIM_MAP.tsv` says what differs.
+- **Section 1.2** (what is new) and the remarks on other papers are not formalized.
 
-The functions for the enriched free energy, constrained initial value, Hamiltonian gradient and evolution are input data. Their realization, the variance identities, the convergence of the finite laws and gradients, compactness and density statements, and the first variation, gradient bounds and integrated mean-value relation in `SelectionInputs` remain to be supplied. The proofs of the path geometry and strictness are incorporated in `vector_formulas` and `vector_maximum`.
+`CLAIM_MAP.tsv` lists the lemmas of Section 5 and the steps of Section 6.
 
-## Outside results and scope
+## Files of public libraries
 
-These references identify the mathematical inputs. The proofs use explicit hypotheses. The model-specific verifications listed above remain necessary.
-
-* Goel, *Parisi's replica symmetry breaking proved for fixed-range spin glasses in high dimensions*, Theorem 2.1, supplies the scalar pressure convergence for diffuse profiles. Its more restrictive array theorem is not used.
-* Lopatto, *Full replica symmetry breaking in the Sherrington–Kirkpatrick model*, Theorem 1.1 and Sections 2 and 4, supplies the support result and scalar background. The continuation above time one uses additional estimates.
-* Aronow and Lopatto, *Overlap structure of mixed even p-spin models*, Sections 2–7, in particular Lemma 5.3 and Propositions 6.1 and 7.1, provide the scalar deficit, the sphere theorem and the basis of the uniqueness input respectively. The application of the sphere theorem needs the field-law hypotheses in covariance coordinates.
-* Chen, Ho and Issa, *A formula for the free energy of non-convex vector spin glasses*, Theorem 1.1, Definition 5.2, Lemma 2.2 and Proposition 6.1, provide the Hamilton–Jacobi minimum and regularity background. Chen and Xia, *Hamilton–Jacobi equations from mean-field spin glasses*, Theorem 4.7(3), equation (4.17), gives the fixed-law representation with the appropriate initial-data and Hamiltonian hypotheses. Identifying the evolution and checking those hypotheses in the Gaussian setting remain part of the application.
-
-## Verification
-
-Run the [build and audit](README.md#how-to-verify) first. Lean and Mathlib are pinned to 4.35.0. The solution has no open proof bodies. The comparison file deliberately has 28 open bodies, one for each statement. Some assumptions remain in the signatures even when the solution proves the corresponding fact directly. Lean may warn about these unused arguments.
-
-On a system supporting the Lean comparison sandbox, run the following from the same directory. The configuration asks Lake to locate `nanoda_bin` by name. Put the pinned toolchain’s binary directory first on the search path so the matching executable is available.
-
-```bash
-prefix=$(lean --print-prefix) &&
-export PATH="$prefix/bin:$PATH" &&
-command -v nanoda_bin &&
-lake comparator &&
-lake comparator --paranoid
-```
-
-[Challenge](Challenge.lean) imports the definitions. [Solution](Solution.lean) imports the completed library. [The configuration](comparator.json) lists the 28 comparison targets. Comparison checks the formal types and their proofs. The other 290 named results are listed separately in [Supporting](Supporting.lean). The ten names in [PrintAxioms](PrintAxioms.lean) repeat comparison targets. The [audit](AUDIT.md) distinguishes the two lists.
-
-The standard comparison asks the Lean kernel and NanoDa to check the solution. Paranoid mode uses the bundled Lean paranoid checker, lean4lean, NanoDa, con-leche and con-ron in addition to the Lean default kernel. Repeated runs of the same implementation count as separate runs only.
-
-The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. Kernel replay and export checks concern the safe declarations. Both exclude unsafe or partial compiler-generated support code. Proofs can depend on the hypotheses in their types even when the axiom report lists only these three axioms.
-
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0. See LICENSE.
+The folders `OAI/` (23 files) and `CslibFrontier/` (5 files) come from public libraries. See `THIRD_PARTY.md`.
