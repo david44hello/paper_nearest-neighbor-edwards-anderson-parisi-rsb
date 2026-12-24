@@ -1,0 +1,32 @@
+# Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+name = "spin_glass"
+version = "0.3.0"
+defaultTargets = ["SpinGlass", "RegistrySolution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "SpinGlass"
+
+[[lean_lib]]
+name = "RegistryChallenge"
+
+[[lean_lib]]
+name = "RegistrySolution"
+
+# The two other libraries hold files of public libraries (Apache 2.0). See NOTICE and THIRD_PARTY.md.
+[[lean_lib]]
+name = "OAI"
+globs = ["OAI.+"]
+
+[[lean_lib]]
+name = "CslibFrontier"
+globs = ["CslibFrontier.+"]
