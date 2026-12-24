@@ -1,0 +1,38 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "SpinGlass.uniform_root",
+    "SpinGlass.bounded_walks",
+    "SpinGlass.torus_sites",
+    "SpinGlass.volume_first",
+    "SpinGlass.absolute_overlap",
+    "SpinGlass.ultrametric",
+    "SpinGlass.conditional_overlap",
+    "SpinGlass.variance_root",
+    "SpinGlass.variance_torus",
+    "SpinGlass.cascade_exists",
+    "SpinGlass.path_convexity",
+    "SpinGlass.covariance_span",
+    "SpinGlass.step_limits",
+    "SpinGlass.hopf_formula",
+    "SpinGlass.single_maximum",
+    "SpinGlass.regular_graphs",
+    "SpinGlass.not_self_averaging",
+    "SpinGlass.pair_estimate",
+    "SpinGlass.FiniteLaw.nonempty",
+    "SpinGlass.gibbs_sum",
+    "SpinGlass.siteOverlap_mem",
+    "SpinGlass.TorusAdj.comm",
+    "SpinGlass.torus_degree",
+    "SpinGlass.FiniteLevels.measurable_quenched",
+    "SpinGlass.sign_mul_mem"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
