@@ -1,0 +1,273 @@
+version: v0.4
+project:
+  name: >-
+    The local overlap law of nearest-neighbor Edwards-Anderson spin glasses in high dimension
+  description: >-
+    Seventeen compared theorems on Ising spin glasses with independent Gaussian couplings of variance S_xy, for
+    symmetric matrices S with nonnegative entries and row sums one, at zero field. Theorem 1.1 of the paper is ten of
+    them, for fixed beta > 1. Let the largest entry of S tend to zero. (uniform_root) The array of the local overlaps
+    R_x^{ab} = sum_y S_xy sigma_y^a sigma_y^b of independent samples at a uniform root converges in law to the signed
+    Ruelle probability cascade array R_* of the Sherrington-Kirkpatrick model with Parisi measure mu, and its
+    conditional law given the disorder and the root converges in distribution. (bounded_walks) At finitely many sites
+    reached from one uniform root by bounded numbers of steps of the S-walk the limits are copies of the same array
+    and of the same random law. (torus_sites) On the torus (Z/LZ)^d with S_xy = 1/(2d) this holds at deterministic
+    sites at bounded distances, as d tends to infinity, uniformly in L >= 3. (volume_first) It also holds when the
+    volume tends to infinity first, along side lengths on which the means converge. (absolute_overlap) The law of
+    |R_*^{12}| is mu, with support [0,Q] and 0 < Q < 1. (ultrametric) The absolute overlaps are ultrametric.
+    (conditional_overlap) The conditional law of |R_*^{1,l+1}| given the signed array on the first l >= 2 samples is
+    (1/l) mu + (1/l) sum_{a=2}^l delta_{|R_*^{1a}|}. (variance_root, variance_torus) For a bounded Borel function f
+    that is continuous at mu-almost every point, the variance of the mean of f(|R^{12}|) over two samples tends to
+    Var_mu(f)/3, over the root and the disorder, and on tori over the disorder alone as d tends to infinity, uniformly
+    in L >= 3 and in the root. (cascade_exists) By the cited results there is exactly one Parisi measure for every
+    beta > 0, and the limits that define the cascade exist for every probability on [0,1]. (path_convexity,
+    covariance_span) Theorem 2.1: the one-site functional psi_nu at a fixed finitely supported spin distribution nu
+    extends to integrable increasing paths of positive semidefinite matrices and has, on square-integrable paths, a
+    Lipschitz slope with an explicit upper bound for the quadratic remainder and, for paths with bounded trace, an
+    explicit lower bound. (hopf_formula) Theorem 3.1: under the covariance assumptions of the paper on xi, which need
+    not be convex, and for a reference law on the closed unit ball, the enriched free energy converges to a minimum
+    over spin distributions of the relative entropy plus a Hopf formula. (single_maximum) Proposition 3.2: this
+    formula is an attained maximum over a single path, with a maximizer that solves a fixed-point equation. The next
+    three are for beta > 1, too. (regular_graphs) The first statement of Theorem 1.1 holds along all regular graphs of
+    diverging degree. (not_self_averaging) The limit of the variance of the mean absolute overlap, over the root and
+    the disorder, is positive, if the largest entry of S tends to zero. (pair_estimate) Proposition 5.1: if the
+    entries of S are small enough, pairs of configurations are covered by few classes on which the restricted pressure
+    is, up to any given error, at most twice the limiting pressure minus a constant times the squared norm of (I-S)r,
+    for a profile r of the products of spins. No step of the paper is assumed. The theorems take results of other
+    papers as named hypotheses: 13 for Theorem 1.1, regular_graphs, not_self_averaging and pair_estimate, one of them
+    Theorem 2.1 of an earlier paper of the same author, six for Theorem 3.1, three of these for Proposition 3.2, and
+    none for Theorem 2.1.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.PR, math-ph, cond-mat.dis-nn]
+  msc2020: [82B44, 60K35, 82D30, 49L25]
+sources:
+- title: "Parisi's Replica Symmetry Breaking Holds for Nearest-Neighbor Edwards-Anderson (1975) Spin Glasses in High Dimension"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25433543
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25433543
+  relationship: formalizes
+  note: >-
+    Preprint. 10.5281/zenodo.25433543 is the concept DOI for all versions. The numbers of the compared statements are those
+    of version 1 (10.5281/zenodo.25433544).
+- title: "Parisi's replica symmetry breaking proved for fixed-range spin glasses in high dimensions"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25325454
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25325454
+  relationship: background
+  note: >-
+    Preprint, Hexagon 2612.03654. An earlier paper of the same author. Its Theorem 2.1, the limit of the pressure for
+    general profiles S, is assumed here as the hypothesis ProfilePressure.
+- title: "Overlap structure of mixed even p-spin models"
+  authors: [P. M. Aronow, P. Lopatto]
+  id: "arXiv:2609.17442"
+  type: paper
+  location: https://arxiv.org/abs/2609.17442v1
+  relationship: background
+  note: >-
+    Preprint, version 1. Seven hypotheses: Section 2.1, Lemma B.1, (2.7) to (2.13), Lemma 5.3, Lemma 3.2, Lemma 3.4 and
+    Proposition 7.1, for the zero-field case with covariance beta^2 s^2 / 2.
+- title: "The Parisi formula for the Edwards-Anderson model in the high-dimensional limit"
+  authors: [P. M. Aronow, P. Lopatto]
+  id: "https://hexagonmath.org/2610.00155"
+  type: paper
+  location: https://hexagonmath.org/2610.00155v1
+  relationship: background
+  note: >-
+    Preprint, version 1. One hypothesis: Theorem 4.7.
+- title: "Full replica symmetry breaking in the Sherrington-Kirkpatrick model"
+  authors: [P. Lopatto]
+  id: "arXiv:2607.11756"
+  type: paper
+  location: https://arxiv.org/abs/2607.11756v4
+  relationship: background
+  note: >-
+    Preprint, version 4. Three hypotheses: Theorem 1.1, Proposition 2.1 and Proposition 4.1(a).
+- title: "The Parisi ultrametricity conjecture"
+  authors: [D. Panchenko]
+  id: "arXiv:1112.1003"
+  type: paper
+  location: https://arxiv.org/abs/1112.1003v2
+  relationship: background
+  note: >-
+    Cited by the paper. Not a hypothesis: the proofs in Lean do without it.
+- title: "On the Dovbysh-Sudakov representation result"
+  authors: [D. Panchenko]
+  id: "arXiv:0905.1524"
+  type: paper
+  location: https://arxiv.org/abs/0905.1524v1
+  relationship: background
+  note: >-
+    One hypothesis: Proposition 1.
+- title: "A formula for the free energy of non-convex vector spin glasses"
+  authors: [H.-B. Chen, F.-H. Ho, V. Issa]
+  id: "arXiv:2610.18744"
+  type: paper
+  location: https://arxiv.org/abs/2610.18744v1
+  relationship: background
+  note: >-
+    Preprint, version 1. Four hypotheses of Theorem 3.1: Theorem 1.1, Lemma 2.2, Definition 5.2 with the existence and
+    uniqueness that it needs, and Proposition 6.1. The last three are the hypotheses of Proposition 3.2.
+- title: "Hamilton-Jacobi equations from mean-field spin glasses"
+  authors: [H.-B. Chen, J. Xia]
+  id: "arXiv:2201.12732"
+  type: paper
+  location: https://arxiv.org/abs/2201.12732v5
+  relationship: background
+  note: >-
+    Version 5. Two hypotheses of Theorem 3.1: Theorem 2.2 and Proposition B.1.
+related_formalizations:
+- id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
+  relationship: builds-on
+  note: >-
+    Lean library, Apache License 2.0. The folder OAI has 23 of its files: the Poincare inequality for log-concave measures,
+    and facts on exchangeable overlap arrays with the Ghirlanda-Guerra identities.
+- id: https://github.com/cslib-community/cslib-frontier/tree/07d139383dedbc22eaa72205db04942234fd0adc
+  relationship: builds-on
+  note: >-
+    Lean library, Apache License 2.0. The folder CslibFrontier has five of its files. They prove that polynomials are dense
+    in the square-integrable functions of a standard Gaussian vector.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    The local overlap law of nearest-neighbor Edwards-Anderson spin glasses in high dimension
+  abstract: >-
+    Machine-checked proofs of the main theorems of the source paper. In the zero-field Edwards-Anderson model at a
+    fixed beta > 1, the overlaps of independent samples, averaged over the neighbors of a site, converge jointly to
+    the signed Ruelle probability cascade of the Sherrington-Kirkpatrick model as the dimension tends to infinity,
+    uniformly in the side length of the torus. The same holds at a uniform root for every symmetric stochastic matrix
+    of variances whose largest entry tends to zero, and so for all regular graphs of diverging degree. The limiting
+    absolute overlap has a law with support [0,Q], 0 < Q < 1, the absolute overlaps are ultrametric, and the disorder
+    does not average out. Two more theorems are the quantitative convexity of the one-site Parisi functional at a
+    fixed spin distribution with finite support and a variational formula for mean-field vector spin glasses with
+    spins in the unit ball and interactions that need not be convex. No step of the paper is assumed. The results of
+    other papers that the proofs cite are named hypotheses, 13 for the local law, one of them from an earlier paper of
+    the same author, six for the variational formula, and none for the convexity theorem.
+status:
+  scope: >-
+    The compared theorems state Theorem 1.1, Theorem 2.1, Theorem 3.1, Proposition 3.2 and Proposition 5.1 of the
+    paper, and two more sentences of its abstract. No step of the paper is assumed. Theorem 1.1, Proposition 5.1 and
+    the two sentences of the abstract have 13 results of other papers as hypotheses, one of them from an earlier paper
+    of the same author, Theorem 3.1 has six, Proposition 3.2 has three of these, and Theorem 2.1 has none. Three
+    conclusions are themselves cited results: the uniqueness of the Parisi measure and the limit of the laws of the
+    cascade arrays in cascade_exists, and the support [0,Q] in absolute_overlap. The library also proves Proposition
+    4.1 for two Ising spins, the counting measure and the ordinary pressure, which is the case that the paper uses in
+    Section 5. Not formalized are Proposition 4.1 beyond that case, the remark after it on the union of classes, the
+    remarks of Section 2 on zero prescribed mass and positive weights, that the profile in Proposition 5.1 consists of
+    bin averages, and the remarks on other papers. Lemmas 5.2 and 5.3 are proved in the form that the proof needs.
+    CLAIM_MAP.tsv lists all of this.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Convergence in law is tested by all continuous functions, on compact spaces. The labels of the samples begin with
+    0. The Parisi functional is defined by the recursion for step functions and a limit over dyadic grids, and the
+    Ruelle cascade of a general measure as a limit of cascades with finitely many levels. The limit of the laws of the
+    cascade arrays is a cited result, cascade_exists deduces the limit for the random sampling law from it, and the
+    library proves that the limit in the Parisi functional is finite. The order of the limits in volume_first is
+    stated for each continuous test function. In Theorem 3.1 the supremum and the infimum of the Hopf formula are
+    taken in the extended reals and the value is proved to be finite. The o(1) terms of Proposition 5.1 are written
+    with one tolerance and a bound on the entries of the matrices. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: SpinGlass
+  statements:
+  - source: "Theorem 1.1, first sentence: R_o and Q_o converge at a uniform root. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, beta > 1, and the largest entry of S tends to zero. Convergence is tested by all continuous functions on compact spaces."
+    lean: SpinGlass.uniform_root
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, second sentence: finitely many sites reached by bounded numbers of steps of the S-walk, copies of the same array and of the same random law. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, beta > 1, and the largest entry of S tends to zero. The walks start at the same uniform root. Nothing is assumed about how they depend on each other."
+    lean: SpinGlass.bounded_walks
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, tori: deterministic sites at bounded mutual distances, uniformly over L >= 3. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, beta > 1. The bound on the dimension depends on beta, the test function, the number of sites, the distance and the error, and not on L or the sites."
+    lean: SpinGlass.torus_sites
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, tori: the volume to infinity first, along any subsequential limits of periodic boxes. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, beta > 1. For sites at mutual distances at most D and side lengths at least 3. Stated for each continuous test function along side lengths on which its means converge."
+    lean: SpinGlass.volume_first
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1: the limiting absolute overlap law has support [0,Q] with 0 < Q < 1. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, beta > 1. It also says that this law is the Parisi measure mu. The support of mu is itself one of the cited results."
+    lean: SpinGlass.absolute_overlap
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1: the absolute overlaps are ultrametric. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, beta > 1. Almost surely, for all triples of distinct samples at once."
+    lean: SpinGlass.ultrametric
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1: the conditional law of the absolute overlap of sample 1 with sample l+1 given the signed array on the first l >= 2 samples. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, beta > 1. Stated for the regular conditional distribution, almost surely."
+    lean: SpinGlass.conditional_overlap
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1: the limit of the variance over the root and the disorder. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, beta > 1, the largest entry of S tends to zero, and f is a bounded Borel function that is continuous on [0,1] at mu-almost every point."
+    lean: SpinGlass.variance_root
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, last sentence: on tori the root is fixed and the variance is over the disorder alone. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, beta > 1 and the same functions f. The limit is for d to infinity, uniformly in L >= 3 and in the root."
+    lean: SpinGlass.variance_torus
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1.1: the Parisi measure, the cascade array and its random sampling law. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, and beta > 0 for the Parisi measure. There is exactly one Parisi measure, and the limits over cascades with finitely many levels that define the cascade of a general measure exist. The uniqueness and the limit of the laws of the arrays are themselves cited results, the limit for the random sampling law is deduced from them."
+    lean: SpinGlass.cascade_exists
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.1: extension, Lipschitz bound, slope, both sides of the quadratic remainder (2.2), the lower bound (2.3), and the slope on a step path. No hypothesis from another paper. For a probability with finite support and positive weights on it, and the counting measure on the support. The paths are increasing paths of positive semidefinite matrices. The slope and (2.2) are for square-integrable paths, (2.3) for such paths with trace at most b."
+    lean: SpinGlass.path_convexity
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.1: the span of the spin differences is the range of V, and V is positive definite there. No hypothesis from another paper."
+    lean: SpinGlass.covariance_span
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1. Hypotheses: the covariance assumptions of the paper on xi and the Gaussian Hamiltonians, k >= 1, lambda is a probability on the closed unit ball, and six cited results on vector spin glasses and Hamilton-Jacobi equations. For every t >= 0 and every square-integrable increasing path q of positive semidefinite matrices. The supremum and the infimum in (3.1) are taken in the extended reals, and the value is finite."
+    lean: SpinGlass.hopf_formula
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.2: the gradient (3.2), the attained maximum (3.3), a maximizer with (3.4) and the bound on y - q. Hypotheses: the covariance assumptions of the paper on xi and the Gaussian Hamiltonians, k >= 1, lambda is a probability on the closed unit ball, and three cited results of Chen, Ho and Issa. For a law nu on the support of lambda. The gradient is unique almost everywhere among the square-integrable fields of symmetric matrices."
+    lean: SpinGlass.single_maximum
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 5.1. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, beta > 1. The errors are one tolerance epsilon, below a bound on the entries that depends on beta, epsilon and the number of parts of the prescribed partition. It is not stated that r consists of bin averages of z, only that its mean over each prescribed part is that of z."
+    lean: SpinGlass.pair_estimate
+    module: RegistryChallenge
+    status: proved
+  - source: "Abstract: all regular graphs of diverging degree. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, beta > 1. For simple graphs in which every site has D >= 1 neighbors, and D tends to infinity. Apart from being positive, nothing is assumed about the number of sites."
+    lean: SpinGlass.regular_graphs
+    module: RegistryChallenge
+    status: proved
+  - source: "Abstract: non-self-averaging. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, beta > 1, and the largest entry of S tends to zero. The limit of the variance of the mean absolute overlap, over a uniform root and the disorder, is positive."
+    lean: SpinGlass.not_self_averaging
+    module: RegistryChallenge
+    status: proved
