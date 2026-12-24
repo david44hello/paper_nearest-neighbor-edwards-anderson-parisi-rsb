@@ -1116,12 +1116,12 @@ def marksAt (ω : ∀ z : Fin c.r × List ℕ, E z.1) (α : c.Leaf) : ∀ k, E k
 end Marks
 
 /-- [ALgraph, Theorem 4.7] (from [DM, Theorems 5.25 and 5.28 and Section 6.4]): "Let `(ω_γ)` be
-independent random elements, independent of `(u_{γi})`, such that `ω_γ` has law `ℙ_k` if
-`γ ∈ ℕ^k`. Let `X : Ω_1 × ⋯ × Ω_K → ℝ` be measurable with `𝔼 exp(c|X|) < ∞` for every `c > 0`,
-set `X_K = X` and `X_{k-1} = ζ_{k-1}⁻¹ log 𝔼_{ω_k} exp(ζ_{k-1} X_k)`. Then
-`𝔼 log ∑_α v_α exp X(ω_{α|1},…,ω_{α|K}) = X_0`. Moreover, if `⟨·⟩` denotes the random
-probability measure on `ℕ^K` with weights proportional to `v_α exp X(ω_{α|1},…,ω_{α|K})`, and
-`α¹, α²` are independent samples from it, then `𝔼⟨1{α¹∧α²=j}⟩ = w_j` (`0 ≤ j ≤ K`)." -/
+independent random elements, independent of `(u_{γi})`, such that `ω_γ` has law `ℙ_k` if `γ ∈ ℕ^k`.
+Let `X : Ω_1 × ⋯ × Ω_K → ℝ` be measurable with `𝔼 exp(c|X|) < ∞` for every `c > 0`, set `X_K = X`
+and `X_{k-1} = ζ_{k-1}⁻¹ log 𝔼_{ω_k} exp(ζ_{k-1} X_k)`. Then `𝔼 log ∑_α v_α exp X(ω_{α|1},…,ω_{α|K})
+= X_0`. Moreover, if `⟨·⟩` denotes the random probability measure on `ℕ^K` with weights proportional
+to `v_α exp X(ω_{α|1},…,ω_{α|K})`, and `α¹, α²` are independent samples from it, then `𝔼⟨1{α¹∧α²=j}⟩
+= w_j` (`0 ≤ j ≤ K`)." Here `v_α` are the normalized weights, as in `leafLaw`. -/
 def CascadeRecursion : Prop :=
   ∀ (c : FiniteLevels), 1 ≤ c.r → ∀ (E : Fin c.r → Type) [∀ k, MeasurableSpace (E k)]
     (p : ∀ k, Measure (E k)) [∀ k, IsProbabilityMeasure (p k)] (f : (∀ k, E k) → ℝ),
@@ -1192,7 +1192,7 @@ structure IsKernel {n : ℕ} (T : Fin n → Fin n → ℝ) : Prop where
 /-- `(T v)_x`. -/
 def act {n : ℕ} (T : Fin n → Fin n → ℝ) (v : Fin n → ℝ) (x : Fin n) : ℝ := ∑ y, T x y * v y
 
-/-- `‖v‖²_{2,n}`. -/
+/-- `‖v‖²_{2,n}`, the mean of `v_x²` over the sites. -/
 def sqNorm (N : Network) (v : Site N → ℝ) : ℝ := avg N fun x => v x ^ 2
 
 /-- `z_x = σ_x¹ σ_x²`. -/
@@ -1292,15 +1292,16 @@ def Grid.siteRecursion {N : ℕ} (f : (Fin N → Vec k) → ℝ) :
   | _, [] => f
   | p, (a, q) :: l => siteStep a ((2 : ℝ) • (q - p)) (Grid.siteRecursion f q l)
 
-/-- The terminal log integral at a fixed Hamiltonian `V`, with external fields
-`x` and the terminal self-energy `∑ σ_iᵀ q(1-) σ_i` subtracted. -/
+/-- The terminal log integral at a fixed Hamiltonian `V`, with external fields `x`. The self-overlap
+term `t N ξ(R(σ,σ))` and the terminal self-energy `∑ σ_iᵀ q(1-) σ_i` are subtracted. -/
 def siteTerminal {N : ℕ} (ξ : Mat k → ℝ) (V : (Fin N → Vec k) → ℝ) (lam : Measure (Vec k))
     (t : ℝ) (qL : Mat k) (x : Fin N → Vec k) : ℝ :=
   Real.log (∫ σ, Real.exp (Real.sqrt (2 * t) * V σ - t * N * ξ (overlap σ σ)
     + ∑ i, inner ℝ (σ i) (x i) - ∑ i, dotM qL (outer (σ i) (σ i)))
       ∂Measure.pi fun _ : Fin N => lam)
 
-/-- `F_N(t, q)` on a step path: the recursion conditional on `X_N`, then the mean. -/
+/-- `F_N(t, q)` on a step path: `-1/N` times the mean over the disorder of the recursion conditional
+on `X_N`. -/
 def stepFreeEnergy {Ω : Type} [MeasurableSpace Ω] (ξ : Mat k → ℝ)
     (X : ∀ N : ℕ, (Fin N → Vec k) → Ω → ℝ) (P : Measure Ω) (lam : Measure (Vec k))
     (N : ℕ) (t : ℝ) (l : Grid k) : ℝ :=
@@ -1308,7 +1309,7 @@ def stepFreeEnergy {Ω : Type} [MeasurableSpace Ω] (ξ : Mat k → ℝ)
     (siteTerminal ξ (fun σ => X N σ ω) lam t (Grid.last 0 l)) 0 l 0 ∂P
 
 /-- The enriched free energy `F_N(t, q)`, extended from step paths by `L¹` continuity. Under the
-hypotheses of Theorem 3.1 it is `1`-Lipschitz in `L¹` by [CHI, Lemma 2.1], so the limit exists. -/
+hypotheses of Theorem 3.1 the limit exists for `t ≥ 0` and integrable `q`, see `step_limits`. -/
 def freeEnergy {Ω : Type} [MeasurableSpace Ω] (ξ : Mat k → ℝ)
     (X : ∀ N : ℕ, (Fin N → Vec k) → Ω → ℝ) (P : Measure Ω) (lam : Measure (Vec k))
     (N : ℕ) (t : ℝ) (q : Path k) : ℝ :=
@@ -1329,7 +1330,8 @@ is a true supremum: at `h` the objective is at most `|q|_{L¹}`, see `CHI_Lemma_
 def stepPhi (ν : Measure (Vec k)) (l : Grid k) : ℝ :=
   ⨆ h : {h : Vec k → ℝ // BoundedBorel h}, lawObjective ν l h.1
 
-/-- `φ_ν`, extended from step paths by `L¹` continuity. -/
+/-- `φ_ν`, extended from step paths by `L¹` continuity. For `ν` on the support of a
+probability on the closed unit ball the limit exists for integrable `q`, see `step_limits`. -/
 def phi (ν : Measure (Vec k)) (q : Path k) : ℝ := stepLimit (stepPhi ν) q
 
 /-- The right side of (3.1). The supremum and the infimum are taken in the
@@ -1495,7 +1497,7 @@ end SpinGlass
 
 end
 
-/-! The results of others that the proof of Theorem 3.1 and Proposition 3.2 cites.
+/-! The results of others that the proofs of Theorem 3.1, Proposition 3.2 and `step_limits` cite.
 Each one is a closed proposition: it speaks about all data of its source, not
 about the data of our theorem. Page numbers are those of the arXiv PDF.
 
@@ -1542,10 +1544,26 @@ def CHI_Theorem_1_1 : Prop :=
       IsLeast {v : EReal | ∃ ν ∈ LawsOn lam, v = entropy ν lam + (f ν t q : ℝ)} (m : EReal) ∧
       Tendsto (fun N => freeEnergy ξ X P lam N t q) atTop (𝓝 m)
 
+/-- [CHI], Lemma 2.1, p. 5, (2.4):
+"For every nonzero finite measure λ_N supported on B_N and all (t,q), (t',q') ∈ R_+ × Q_1,
+we have |F_{N,λ_N}(t,q) − F_{N,λ_N}(t',q')| ≤ M_0 |t − t'| + |q − q'|_{L^1}."
+Only product measures, equal times and step paths are stated, so the input is weaker than
+the print, and no limit over step paths appears in it.
+Example: `λ = δ_0`, `ξ = 0`, `X_N = 0`, where `F_N = 0`. -/
+def CHI_Lemma_2_1 : Prop :=
+  ∀ (k : ℕ), 0 < k → ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (ξ : Mat k → ℝ) (X : ∀ N : ℕ, (Fin N → Vec k) → Ω → ℝ)
+    (lam : Measure (Vec k)) [IsProbabilityMeasure lam],
+    CovarianceAssumptions ξ X P → InUnitBall lam →
+    ∀ N, ∀ t, 0 ≤ t → ∀ l l' : Grid k, l.Valid → l'.Valid →
+      |stepFreeEnergy ξ X P lam N t l - stepFreeEnergy ξ X P lam N t l'| ≤ normOne (l.path - l'.path)
+
 /-- [CHI], Lemma 2.2, p. 5:
 "For every ν ∈ P(supp μ), we have φ^ν(0) = 0 and
 0 ≤ φ^ν(q) ≤ |q|_{L^1}, |φ^ν(q) − φ^ν(q')| ≤ |q − q'|_{L^1}, q,q' ∈ Q_1.
 Its restriction to Q_2 is Q_2^*-increasing."
+The last two parts are for step paths, where `φ_ν` is the supremum (1.3): it is
+`1`-Lipschitz, and by the printed proof each function under the supremum is at most `|q|_{L^1}`.
 Example: `λ = δ_0`, so `ν = δ_0` and `φ_ν = 0`. -/
 def CHI_Lemma_2_2 : Prop :=
   ∀ (k : ℕ), 0 < k → ∀ (lam : Measure (Vec k)) [IsProbabilityMeasure lam], InUnitBall lam →
@@ -1553,7 +1571,9 @@ def CHI_Lemma_2_2 : Prop :=
       phi ν 0 = 0 ∧
       (∀ q, Q1 q → 0 ≤ phi ν q ∧ phi ν q ≤ normOne q) ∧
       (∀ q q', Q1 q → Q1 q' → |phi ν q - phi ν q'| ≤ normOne (q - q')) ∧
-      ∀ q q', Q2 q → Q2 q' → PathDual (q - q') → phi ν q' ≤ phi ν q
+      (∀ q q', Q2 q → Q2 q' → PathDual (q - q') → phi ν q' ≤ phi ν q) ∧
+      (∀ l l' : Grid k, l.Valid → l'.Valid → |stepPhi ν l - stepPhi ν l'| ≤ normOne (l.path - l'.path)) ∧
+      ∀ h, BoundedBorel h → ∀ l : Grid k, l.Valid → lawObjective ν l h ≤ normOne l.path
 
 /-- [CHI], Definition 5.2 with the text around (5.3), pp. 18-19:
 

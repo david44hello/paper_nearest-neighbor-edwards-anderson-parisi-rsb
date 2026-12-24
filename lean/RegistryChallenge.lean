@@ -3,10 +3,10 @@ module
 public import Mathlib
 
 /-! # Parisi's replica symmetry breaking for nearest-neighbor Edwards--Anderson spin glasses in high dimension
-The definitions and the compared theorems. This file imports Mathlib only and has open proofs, the library in `SpinGlass/` proves the theorems.
+The definitions, 18 compared theorems and seven short lemmas that the definitions need. This file imports Mathlib only and has open proofs, the library in `SpinGlass/` proves the theorems.
 * **Theorem 1.1** is `cascade_exists`, `uniform_root`, `bounded_walks`, `torus_sites`, `volume_first`, `absolute_overlap`, `ultrametric`, `conditional_overlap`, `variance_root` and `variance_torus`. Its hypothesis `Cited` collects 13 public results of cited papers and no step of this paper. One of them, `ProfilePressure`, is [Goel, Theorem 2.1], from an earlier public paper of the same author.
 * **Theorem 2.1** is `path_convexity` with `covariance_span`. It has no hypothesis from another paper.
-* **Theorem 3.1** is `hopf_formula` and **Proposition 3.2** is `single_maximum`. Their hypotheses are public results of H.-B. Chen, F.-H. Ho and V. Issa (`CHI_...`) and of H.-B. Chen and J. Xia (`CX_...`), stated below.
+* **Theorem 3.1** is `hopf_formula` and **Proposition 3.2** is `single_maximum`. Their hypotheses are public results of H.-B. Chen, F.-H. Ho and V. Issa (`CHI_...`) and of H.-B. Chen and J. Xia (`CX_...`), stated below. The limits that define their free energy and `φ_ν` exist by `step_limits`.
 * Three sentences of the abstract are `regular_graphs`, `not_self_averaging` and `pair_estimate` (Proposition 5.1). -/
 @[expose] public section
 
@@ -514,7 +514,7 @@ def markRecursion (p : ∀ k, Measure (E k)) (f : (∀ k, E k) → ℝ) : (∀ k
 /-- The marks on the way to the leaf `α`. A vertex is a depth and a finite list of children. -/
 def marksAt (ω : ∀ z : Fin c.r × List ℕ, E z.1) (α : c.Leaf) : ∀ k, E k := fun k => ω (k, c.ancestor α (k + 1))
 end Marks
-/-- [ALgraph, Theorem 4.7] (from [DM, Theorems 5.25 and 5.28 and Section 6.4]): "Let `(ω_γ)` be independent random elements, independent of `(u_{γi})`, such that `ω_γ` has law `ℙ_k` if `γ ∈ ℕ^k`. Let `X : Ω_1 × ⋯ × Ω_K → ℝ` be measurable with `𝔼 exp(c|X|) < ∞` for every `c > 0`, set `X_K = X` and `X_{k-1} = ζ_{k-1}⁻¹ log 𝔼_{ω_k} exp(ζ_{k-1} X_k)`. Then `𝔼 log ∑_α v_α exp X(ω_{α|1},…,ω_{α|K}) = X_0`. Moreover, if `⟨·⟩` denotes the random probability measure on `ℕ^K` with weights proportional to `v_α exp X(ω_{α|1},…,ω_{α|K})`, and `α¹, α²` are independent samples from it, then `𝔼⟨1{α¹∧α²=j}⟩ = w_j` (`0 ≤ j ≤ K`)." -/
+/-- [ALgraph, Theorem 4.7] (from [DM, Theorems 5.25 and 5.28 and Section 6.4]): "Let `(ω_γ)` be independent random elements, independent of `(u_{γi})`, such that `ω_γ` has law `ℙ_k` if `γ ∈ ℕ^k`. Let `X : Ω_1 × ⋯ × Ω_K → ℝ` be measurable with `𝔼 exp(c|X|) < ∞` for every `c > 0`, set `X_K = X` and `X_{k-1} = ζ_{k-1}⁻¹ log 𝔼_{ω_k} exp(ζ_{k-1} X_k)`. Then `𝔼 log ∑_α v_α exp X(ω_{α|1},…,ω_{α|K}) = X_0`. Moreover, if `⟨·⟩` denotes the random probability measure on `ℕ^K` with weights proportional to `v_α exp X(ω_{α|1},…,ω_{α|K})`, and `α¹, α²` are independent samples from it, then `𝔼⟨1{α¹∧α²=j}⟩ = w_j` (`0 ≤ j ≤ K`)." Here `v_α` are the normalized weights, as in `leafLaw`. -/
 def CascadeRecursion : Prop := ∀ (c : FiniteLevels), 1 ≤ c.r → ∀ (E : Fin c.r → Type) [∀ k, MeasurableSpace (E k)]
     (p : ∀ k, Measure (E k)) [∀ k, IsProbabilityMeasure (p k)] (f : (∀ k, E k) → ℝ), Measurable f → (∀ b : ℝ, 0 < b → Integrable (fun w => Real.exp (b * |f w|)) (Measure.pi p)) →
   ∀ M : Measure (FiniteLevels.Env × ∀ z : Fin c.r × List ℕ, E z.1), M = FiniteLevels.envLaw.prod (Measure.infinitePi fun z : Fin c.r × List ℕ => p z.1) →
@@ -567,7 +567,7 @@ structure IsKernel {n : ℕ} (T : Fin n → Fin n → ℝ) : Prop where
   row : ∀ x, ∑ y, T x y = 1
 /-- `(T v)_x`. -/
 def act {n : ℕ} (T : Fin n → Fin n → ℝ) (v : Fin n → ℝ) (x : Fin n) : ℝ := ∑ y, T x y * v y
-/-- `‖v‖²_{2,n}`. -/
+/-- `‖v‖²_{2,n}`, the mean of `v_x²` over the sites. -/
 def sqNorm (N : Network) (v : Site N → ℝ) : ℝ := avg N fun x => v x ^ 2
 /-- `z_x = σ_x¹ σ_x²`. -/
 def prodSpin (N : Network) (σ : Fin 2 → Spin N) (x : Site N) : ℝ := signVal (σ 0 x) * signVal (σ 1 x)
@@ -626,17 +626,17 @@ def siteStep {N : ℕ} (a : ℝ) (Q : Mat k) (f : (Fin N → Vec k) → ℝ) (x 
 def Grid.siteRecursion {N : ℕ} (f : (Fin N → Vec k) → ℝ) : Mat k → Grid k → (Fin N → Vec k) → ℝ
   | _, [] => f
   | p, (a, q) :: l => siteStep a ((2 : ℝ) • (q - p)) (Grid.siteRecursion f q l)
-/-- The terminal log integral at a fixed Hamiltonian `V`, with external fields `x` and the terminal self-energy `∑ σ_iᵀ q(1-) σ_i` subtracted. -/
+/-- The terminal log integral at a fixed Hamiltonian `V`, with external fields `x`. The self-overlap term `t N ξ(R(σ,σ))` and the terminal self-energy `∑ σ_iᵀ q(1-) σ_i` are subtracted. -/
 def siteTerminal {N : ℕ} (ξ : Mat k → ℝ) (V : (Fin N → Vec k) → ℝ) (lam : Measure (Vec k))
     (t : ℝ) (qL : Mat k) (x : Fin N → Vec k) : ℝ := Real.log (∫ σ, Real.exp (Real.sqrt (2 * t) * V σ - t * N * ξ (overlap σ σ)
     + ∑ i, inner ℝ (σ i) (x i) - ∑ i, dotM qL (outer (σ i) (σ i)))
       ∂Measure.pi fun _ : Fin N => lam)
-/-- `F_N(t, q)` on a step path: the recursion conditional on `X_N`, then the mean. -/
+/-- `F_N(t, q)` on a step path: `-1/N` times the mean over the disorder of the recursion conditional on `X_N`. -/
 def stepFreeEnergy {Ω : Type} [MeasurableSpace Ω] (ξ : Mat k → ℝ)
     (X : ∀ N : ℕ, (Fin N → Vec k) → Ω → ℝ) (P : Measure Ω) (lam : Measure (Vec k))
     (N : ℕ) (t : ℝ) (l : Grid k) : ℝ := -(N : ℝ)⁻¹ * ∫ ω, Grid.siteRecursion
     (siteTerminal ξ (fun σ => X N σ ω) lam t (Grid.last 0 l)) 0 l 0 ∂P
-/-- The enriched free energy `F_N(t, q)`, extended from step paths by `L¹` continuity. Under the hypotheses of Theorem 3.1 it is `1`-Lipschitz in `L¹` by [CHI, Lemma 2.1], so the limit exists. -/
+/-- The enriched free energy `F_N(t, q)`, extended from step paths by `L¹` continuity. Under the hypotheses of Theorem 3.1 the limit exists for `t ≥ 0` and integrable `q`, see `step_limits`. -/
 def freeEnergy {Ω : Type} [MeasurableSpace Ω] (ξ : Mat k → ℝ)
     (X : ∀ N : ℕ, (Fin N → Vec k) → Ω → ℝ) (P : Measure Ω) (lam : Measure (Vec k))
     (N : ℕ) (t : ℝ) (q : Path k) : ℝ := stepLimit (stepFreeEnergy ξ X P lam N t) q
@@ -647,7 +647,7 @@ def lawTerminal (ν : Measure (Vec k)) (h : Vec k → ℝ) (qL : Mat k) (x : Vec
 def lawObjective (ν : Measure (Vec k)) (l : Grid k) (h : Vec k → ℝ) : ℝ := ∫ s, h s ∂ν - Grid.recursion (lawTerminal ν h (Grid.last 0 l)) 0 l 0
 /-- `φ_ν` on a step path, the supremum over bounded Borel `h`. For a law on the closed unit ball it is a true supremum: at `h` the objective is at most `|q|_{L¹}`, see `CHI_Lemma_2_2`. -/
 def stepPhi (ν : Measure (Vec k)) (l : Grid k) : ℝ := ⨆ h : {h : Vec k → ℝ // BoundedBorel h}, lawObjective ν l h.1
-/-- `φ_ν`, extended from step paths by `L¹` continuity. -/
+/-- `φ_ν`, extended from step paths by `L¹` continuity. For `ν` on the support of a probability on the closed unit ball the limit exists for integrable `q`, see `step_limits`. -/
 def phi (ν : Measure (Vec k)) (q : Path k) : ℝ := stepLimit (stepPhi ν) q
 /-- The right side of (3.1). The supremum and the infimum are taken in the extended reals, so no boundedness is hidden. -/
 def hopfValue (ξ : Mat k → ℝ) (ν : Measure (Vec k)) (t : ℝ) (q : Path k) : EReal := ⨆ p : {p : Path k // Qinf p}, ⨅ y : {y : Path k // Qinf y}, ((phi ν y.1 + pair (q - y.1) p.1 + t * pathEnergy ξ p.1 : ℝ) : EReal)
@@ -730,7 +730,7 @@ def trialValue (ξ : Mat k → ℝ) (ν : Measure (Vec k)) (t : ℝ) (q y p : Pa
 end SpinGlass
 end
 
-/-! The results of others that the proof of Theorem 3.1 and Proposition 3.2 cites. Each one is a closed proposition: it speaks about all data of its source, not about the data of our theorem. Page numbers are those of the arXiv PDF.
+/-! The results of others that the proofs of Theorem 3.1, Proposition 3.2 and `step_limits` cite. Each one is a closed proposition: it speaks about all data of its source, not about the data of our theorem. Page numbers are those of the arXiv PDF.
 The dimension `k` is positive in all these sources.
 Not here, because the paper proves it: convexity of `φ_ν`, the approximation of `ν` by finite laws, the two monotonicities of `ξ`, the inequality `C(P_j p) ≤ C(p)`, the value of `φ_ν` on step paths for finite `ν`, the passage from grids to paths. For the last reason [CX, Theorem 4.7 (3), (4.17)] is not an input, although the paper names it. It reads (p. 33):
 "if ψ is convex, then f is given by the Hopf formula f(t,μ) = sup_{ρ ∈ C∩L^∞} inf_{ν ∈ C∩L^∞} { ψ(ν) + ⟨μ − ν, ρ⟩_H + t∫_0^1 ξ(ρ(s)) ds }, ∀(t,μ) ∈ R_+ × C."
@@ -747,9 +747,16 @@ def CHI_Theorem_1_1 : Prop := ∀ (k : ℕ), 0 < k → ∀ (Ω : Type) [Measurab
     (ξ : Mat k → ℝ) (X : ∀ N : ℕ, (Fin N → Vec k) → Ω → ℝ)
     (lam : Measure (Vec k)) [IsProbabilityMeasure lam], CovarianceAssumptions ξ X P → InUnitBall lam → ∀ f : Measure (Vec k) → ℝ → Path k → ℝ, (∀ ν ∈ LawsOn lam, IsHJSolution ξ ν (f ν)) →
     ∀ t, 0 ≤ t → ∀ q, Q2 q → ∃ m : ℝ, IsLeast {v : EReal | ∃ ν ∈ LawsOn lam, v = entropy ν lam + (f ν t q : ℝ)} (m : EReal) ∧ Tendsto (fun N => freeEnergy ξ X P lam N t q) atTop (𝓝 m)
-/-- [CHI], Lemma 2.2, p. 5: "For every ν ∈ P(supp μ), we have φ^ν(0) = 0 and 0 ≤ φ^ν(q) ≤ |q|_{L^1}, |φ^ν(q) − φ^ν(q')| ≤ |q − q'|_{L^1}, q,q' ∈ Q_1. Its restriction to Q_2 is Q_2^*-increasing." Example: `λ = δ_0`, so `ν = δ_0` and `φ_ν = 0`. -/
+/-- [CHI], Lemma 2.1, p. 5, (2.4): "For every nonzero finite measure λ_N supported on B_N and all (t,q), (t',q') ∈ R_+ × Q_1, we have |F_{N,λ_N}(t,q) − F_{N,λ_N}(t',q')| ≤ M_0 |t − t'| + |q − q'|_{L^1}."
+Only product measures, equal times and step paths are stated, so the input is weaker than the print, and no limit over step paths appears in it. Example: `λ = δ_0`, `ξ = 0`, `X_N = 0`, where `F_N = 0`. -/
+def CHI_Lemma_2_1 : Prop := ∀ (k : ℕ), 0 < k → ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (ξ : Mat k → ℝ) (X : ∀ N : ℕ, (Fin N → Vec k) → Ω → ℝ)
+    (lam : Measure (Vec k)) [IsProbabilityMeasure lam], CovarianceAssumptions ξ X P → InUnitBall lam → ∀ N, ∀ t, 0 ≤ t → ∀ l l' : Grid k, l.Valid → l'.Valid →
+      |stepFreeEnergy ξ X P lam N t l - stepFreeEnergy ξ X P lam N t l'| ≤ normOne (l.path - l'.path)
+/-- [CHI], Lemma 2.2, p. 5: "For every ν ∈ P(supp μ), we have φ^ν(0) = 0 and 0 ≤ φ^ν(q) ≤ |q|_{L^1}, |φ^ν(q) − φ^ν(q')| ≤ |q − q'|_{L^1}, q,q' ∈ Q_1. Its restriction to Q_2 is Q_2^*-increasing." The last two parts are for step paths, where `φ_ν` is the supremum (1.3): it is `1`-Lipschitz, and by the printed proof each function under the supremum is at most `|q|_{L^1}`. Example: `λ = δ_0`, so `ν = δ_0` and `φ_ν = 0`. -/
 def CHI_Lemma_2_2 : Prop := ∀ (k : ℕ), 0 < k → ∀ (lam : Measure (Vec k)) [IsProbabilityMeasure lam], InUnitBall lam → ∀ ν ∈ LawsOn lam, phi ν 0 = 0 ∧ (∀ q, Q1 q → 0 ≤ phi ν q ∧ phi ν q ≤ normOne q) ∧
-      (∀ q q', Q1 q → Q1 q' → |phi ν q - phi ν q'| ≤ normOne (q - q')) ∧ ∀ q q', Q2 q → Q2 q' → PathDual (q - q') → phi ν q' ≤ phi ν q
+      (∀ q q', Q1 q → Q1 q' → |phi ν q - phi ν q'| ≤ normOne (q - q')) ∧ (∀ q q', Q2 q → Q2 q' → PathDual (q - q') → phi ν q' ≤ phi ν q) ∧
+      (∀ l l' : Grid k, l.Valid → l'.Valid → |stepPhi ν l - stepPhi ν l'| ≤ normOne (l.path - l'.path)) ∧ ∀ h, BoundedBorel h → ∀ l : Grid k, l.Valid → lawObjective ν l h ≤ normOne l.path
 /-- [CHI], Definition 5.2 with the text around (5.3), pp. 18-19:
 "let f^{ν,K} : R_+ × Q^K → R be the unique Lipschitz, (Q^K)^*-increasing viscosity solution, in the sense of Definition 5.1 on (0,∞) × int Q^K, of ∂_t f^{ν,K} − ξ_K(∇_K f^{ν,K}) = 0 on (0,∞) × int Q^K, f^{ν,K}(0,·) = φ^ν(L_K ·) on Q^K."
 "For ν ∈ P(supp μ), define f^ν : R_+ × Q_2 → R by f^ν(t,q) := lim_{K→∞} f^{ν,K}(t, P_K q), (t,q) ∈ R_+ × Q_2. The limit in (5.4) exists locally uniformly."
@@ -816,7 +823,18 @@ noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology Set
 namespace SpinGlass
 
-/-- Theorem 3.1. For every `t ≥ 0` and `q ∈ 𝒬₂` the free energy converges to `min_ν {Ent(ν | λ) + f^ν(t, q)}` over the laws on the support of `λ`, where `f^ν(t, q)` is the Hopf value (3.1). The value `f^ν(t, q)` is a real number and the minimum is attained. Hypotheses: `k ≥ 1`, the covariance assumptions on `ξ` and `X_N`, `λ` is a probability on the closed unit ball, and six public results of others (`CHI_...`, `CX_...`). -/
+/-- The limits over step paths in `freeEnergy` and `phi` exist, for `k ≥ 1`, the covariance assumptions and a probability `λ` on the closed unit ball. Let `q` be an integrable path of the cone. (1) The filter of the step paths that tend to `q` in `L¹` is not trivial. (2) Along it `stepFreeEnergy` converges to `freeEnergy`, for every `N` and `t ≥ 0`. (3) Along it `stepPhi` converges to `phi`, for every law `ν` on the support of `λ`. (4) For such `ν` the supremum in `stepPhi` is, on every step path, over a set that is bounded above. Hypotheses of the whole statement: `CHI_Lemma_2_1`, used for (2), and `CHI_Lemma_2_2`, used for (3). Its last part gives (4) directly. -/
+theorem step_limits
+    (chi21 : CHI_Lemma_2_1) (chi22 : CHI_Lemma_2_2)
+    {k : ℕ} (hk : 0 < k) {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {ξ : Mat k → ℝ} {X : ∀ N : ℕ, (Fin N → Vec k) → Ω → ℝ} (hξ : CovarianceAssumptions ξ X P)
+    {lam : Measure (Vec k)} [IsProbabilityMeasure lam] (hlam : InUnitBall lam) : (∀ q : Path k, Q1 q → (comap (fun l : {l : Grid k // l.Valid} => normOne (l.1.path - q)) (𝓝 0)).NeBot) ∧
+    (∀ N, ∀ t, 0 ≤ t → ∀ q, Q1 q → Tendsto (fun l : {l : Grid k // l.Valid} => stepFreeEnergy ξ X P lam N t l.1) (comap (fun l : {l : Grid k // l.Valid} => normOne (l.1.path - q)) (𝓝 0)) (𝓝 (freeEnergy ξ X P lam N t q))) ∧
+    (∀ ν ∈ LawsOn lam, ∀ q, Q1 q → Tendsto (fun l : {l : Grid k // l.Valid} => stepPhi ν l.1) (comap (fun l : {l : Grid k // l.Valid} => normOne (l.1.path - q)) (𝓝 0)) (𝓝 (phi ν q))) ∧
+    (∀ ν ∈ LawsOn lam, ∀ l : Grid k, l.Valid → BddAbove (Set.range fun h : {h : Vec k → ℝ // BoundedBorel h} => lawObjective ν l h.1)) := by
+  sorry
+
+/-- Theorem 3.1. For every `t ≥ 0` and `q ∈ 𝒬₂` the self-overlap-corrected enriched free energy converges to `min_ν {Ent(ν | λ) + f^ν(t, q)}` over the laws on the support of `λ`, where `f^ν(t, q)` is the Hopf value (3.1). The value `f^ν(t, q)` is a real number and the minimum is attained. Hypotheses: `k ≥ 1`, the covariance assumptions on `ξ` and `X_N`, `λ` is a probability on the closed unit ball, and six public results of others (`CHI_...`, `CX_...`). -/
 theorem hopf_formula
     (chi11 : CHI_Theorem_1_1) (chi22 : CHI_Lemma_2_2)
     (chi52 : CHI_Definition_5_2) (chi61 : CHI_Proposition_6_1) (cx22 : CX_Theorem_2_2) (cxB1 : CX_Proposition_B_1)
@@ -945,7 +963,7 @@ theorem not_self_averaging (C : Cited) (hβ : 1 < β) (hμ : IsParisiMeasure β 
         ((rootLaw (N m)).prod (noiseLaw (N m)))) atTop (𝓝 (thirdVariance μ fun s => s)) := by
   sorry
 
-/-- Proposition 5.1, the pair estimate: the pressure cost of a spatial variation of the overlap. The constant `a` depends on `β` alone. For every number `m` of parts and every tolerance `ε` there is a bound `b` such that, for all symmetric stochastic `S` and `T` with entries at most `b` and every partition into `m` parts, the pairs are covered by at most `exp (ε n)` classes with profiles `r`. On a class `z - r` vanishes in the mean on each part and is small under `S` and `T`, and the pressure on every nonempty subset is at most `2 P - a ‖(I - S) r‖² + ε`. No sign is assumed for the matrix `S`: it may have negative eigenvalues. That `r` consists of bin averages of `z`, as in the paper, is not stated here. Hypotheses: `1 < β`, `μ` is the Parisi measure, and `Cited` (13 public results, one of them from an earlier paper of the same author). -/
+/-- Proposition 5.1, the pair estimate: the pressure cost of a spatial variation of the overlap. The constant `a` depends on `β` alone. For every number `m` of parts and every tolerance `ε` there is a bound `b` such that, for all symmetric stochastic `S` and `T` with entries at most `b` and every partition into `m` parts, the pairs are covered by at most `exp (ε n)` classes with profiles `r`. On a class `z - r` vanishes in the mean on each part and is small under `S` and `T`, and the pressure on every nonempty subset is at most `2 P - a ‖(I - S) r‖²_{2,n} + ε`, with the mean over the sites in this norm. No sign is assumed for the matrix `S`: it may have negative eigenvalues. That `r` consists of bin averages of `z`, as in the paper, is not stated here. Hypotheses: `1 < β`, `μ` is the Parisi measure, and `Cited` (13 public results, one of them from an earlier paper of the same author). -/
 theorem pair_estimate (C : Cited) (hβ : 1 < β) (hμ : IsParisiMeasure β μ) : ∃ a : ℝ, 0 < a ∧ ∀ (m : ℕ) (ε : ℝ), 0 < ε → ∃ b : ℝ, 0 < b ∧ ∀ N : Network, (∀ x y, N.S x y ≤ b) →
       ∀ T : Site N → Site N → ℝ, IsKernel T → (∀ x y, T x y ≤ b) → ∀ part : Site N → Fin m, ∃ (ι : Type) (_ : Fintype ι) (cls : ι → Finset (Fin 2 → Spin N)) (r : ι → Site N → ℝ),
         (Fintype.card ι : ℝ) ≤ Real.exp (ε * N.n) ∧ (∀ σ, ∃ i, σ ∈ cls i) ∧ ∀ i, (∀ x, |r i x| ≤ 1) ∧ (∀ σ ∈ cls i, (∀ j, ∑ x ∈ Finset.univ.filter (fun x => part x = j), (prodSpin N σ x - r i x) = 0) ∧

@@ -15,6 +15,7 @@
     "SpinGlass.cascade_exists",
     "SpinGlass.path_convexity",
     "SpinGlass.covariance_span",
+    "SpinGlass.step_limits",
     "SpinGlass.hopf_formula",
     "SpinGlass.single_maximum",
     "SpinGlass.regular_graphs",

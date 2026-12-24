@@ -144,16 +144,16 @@ theorem not_self_averaging (C : Cited) (hβ : 1 < β) (hμ : IsParisiMeasure β 
       rw [hf _ ⟨abs_nonneg _, abs_le.2 (siteOverlap_mem (N m) x σ τ)⟩]
     simpa only [h1, h3] using h
 
-/-- Proposition 5.1, the pair estimate: the pressure cost of a spatial variation of the
-overlap. The constant `a` depends on `β` alone. For every number `m` of parts and every tolerance
-`ε` there is a bound `b` such that, for all symmetric stochastic `S` and `T` with entries at most `b` and every partition
-into `m` parts, the pairs are covered by at most `exp (ε n)` classes with profiles
-`r`. On a class `z - r` vanishes in the mean on each part and is small under `S` and `T`, and
-the pressure on every nonempty subset is at most `2 P - a ‖(I - S) r‖² + ε`. No sign is assumed
-for the matrix `S`: it may have negative eigenvalues. That `r` consists of bin averages of `z`, as
-in the paper, is not stated here.
-Hypotheses: `1 < β`, `μ` is the Parisi measure, and `Cited` (13 public results, one of them from an
-earlier paper of the same author). -/
+/-- Proposition 5.1, the pair estimate: the pressure cost of a spatial variation of the overlap. The
+constant `a` depends on `β` alone. For every number `m` of parts and every tolerance `ε` there is a
+bound `b` such that, for all symmetric stochastic `S` and `T` with entries at most `b` and every
+partition into `m` parts, the pairs are covered by at most `exp (ε n)` classes with profiles `r`. On
+a class `z - r` vanishes in the mean on each part and is small under `S` and `T`, and the pressure
+on every nonempty subset is at most `2 P - a ‖(I - S) r‖²_{2,n} + ε`, with the mean over the sites
+in this norm. No sign is assumed for the matrix `S`: it may have negative eigenvalues. That `r`
+consists of bin averages of `z`, as in the paper, is not stated here. Hypotheses: `1 < β`, `μ` is
+the Parisi measure, and `Cited` (13 public results, one of them from an earlier paper of the same
+author). -/
 theorem pair_estimate (C : Cited) (hβ : 1 < β) (hμ : IsParisiMeasure β μ) :
     ∃ a : ℝ, 0 < a ∧ ∀ (m : ℕ) (ε : ℝ), 0 < ε → ∃ b : ℝ, 0 < b ∧
       ∀ N : Network, (∀ x y, N.S x y ≤ b) →

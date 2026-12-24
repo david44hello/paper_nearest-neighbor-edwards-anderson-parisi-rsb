@@ -3,39 +3,44 @@ project:
   name: >-
     The local overlap law of nearest-neighbor Edwards-Anderson spin glasses in high dimension
   description: >-
-    Seventeen compared theorems on Ising spin glasses with independent Gaussian couplings of variance S_xy, for
-    symmetric matrices S with nonnegative entries and row sums one, at zero field. Theorem 1.1 of the paper is ten of
-    them, for fixed beta > 1. Let the largest entry of S tend to zero. (uniform_root) The array of the local overlaps
-    R_x^{ab} = sum_y S_xy sigma_y^a sigma_y^b of independent samples at a uniform root converges in law to the signed
-    Ruelle probability cascade array R_* of the Sherrington-Kirkpatrick model with Parisi measure mu, and its
-    conditional law given the disorder and the root converges in distribution. (bounded_walks) At finitely many sites
-    reached from one uniform root by bounded numbers of steps of the S-walk the limits are copies of the same array
-    and of the same random law. (torus_sites) On the torus (Z/LZ)^d with S_xy = 1/(2d) this holds at deterministic
-    sites at bounded distances, as d tends to infinity, uniformly in L >= 3. (volume_first) It also holds when the
-    volume tends to infinity first, along side lengths on which the means converge. (absolute_overlap) The law of
-    |R_*^{12}| is mu, with support [0,Q] and 0 < Q < 1. (ultrametric) The absolute overlaps are ultrametric.
-    (conditional_overlap) The conditional law of |R_*^{1,l+1}| given the signed array on the first l >= 2 samples is
-    (1/l) mu + (1/l) sum_{a=2}^l delta_{|R_*^{1a}|}. (variance_root, variance_torus) For a bounded Borel function f
-    that is continuous at mu-almost every point, the variance of the mean of f(|R^{12}|) over two samples tends to
-    Var_mu(f)/3, over the root and the disorder, and on tori over the disorder alone as d tends to infinity, uniformly
-    in L >= 3 and in the root. (cascade_exists) By the cited results there is exactly one Parisi measure for every
-    beta > 0, and the limits that define the cascade exist for every probability on [0,1]. (path_convexity,
-    covariance_span) Theorem 2.1: the one-site functional psi_nu at a fixed finitely supported spin distribution nu
-    extends to integrable increasing paths of positive semidefinite matrices and has, on square-integrable paths, a
-    Lipschitz slope with an explicit upper bound for the quadratic remainder and, for paths with bounded trace, an
-    explicit lower bound. (hopf_formula) Theorem 3.1: under the covariance assumptions of the paper on xi, which need
-    not be convex, and for a reference law on the closed unit ball, the enriched free energy converges to a minimum
-    over spin distributions of the relative entropy plus a Hopf formula. (single_maximum) Proposition 3.2: this
-    formula is an attained maximum over a single path, with a maximizer that solves a fixed-point equation. The next
-    three are for beta > 1, too. (regular_graphs) The first statement of Theorem 1.1 holds along all regular graphs of
-    diverging degree. (not_self_averaging) The limit of the variance of the mean absolute overlap, over the root and
-    the disorder, is positive, if the largest entry of S tends to zero. (pair_estimate) Proposition 5.1: if the
-    entries of S are small enough, pairs of configurations are covered by few classes on which the restricted pressure
-    is, up to any given error, at most twice the limiting pressure minus a constant times the squared norm of (I-S)r,
-    for a profile r of the products of spins. No step of the paper is assumed. The theorems take results of other
-    papers as named hypotheses: 13 for Theorem 1.1, regular_graphs, not_self_averaging and pair_estimate, one of them
-    Theorem 2.1 of an earlier paper of the same author, six for Theorem 3.1, three of these for Proposition 3.2, and
-    none for Theorem 2.1.
+    Eighteen compared theorems and seven short lemmas that the definitions need, on Ising spin glasses with
+    independent centered Gaussian couplings of variance S_xy, for symmetric matrices S with nonnegative entries and
+    row sums one, at zero field. Theorem 1.1 of the paper is ten of the theorems, for fixed beta > 1. Let the largest
+    entry of S tend to zero. (uniform_root) The array of the local overlaps R_x^{ab} = sum_y S_xy sigma_y^a sigma_y^b
+    of independent samples at a uniform root converges in law to the signed Ruelle probability cascade array R_* of
+    the Sherrington-Kirkpatrick model with Parisi measure mu, and its conditional law given the disorder and the root
+    converges in distribution. (bounded_walks) At finitely many sites reached from one uniform root by bounded numbers
+    of steps of the S-walk the limits are copies of the same array and of the same random law. (torus_sites) On the
+    torus (Z/LZ)^d with S_xy = 1/(2d) this holds at deterministic sites at bounded distances, as d tends to infinity,
+    uniformly in L >= 3. (volume_first) It also holds when the volume tends to infinity first, along side lengths on
+    which the means converge. (absolute_overlap) The law of |R_*^{12}| is mu, with support [0,Q] and 0 < Q < 1.
+    (ultrametric) The absolute overlaps are ultrametric. (conditional_overlap) The conditional law of |R_*^{1,l+1}|
+    given the signed array on the first l >= 2 samples is (1/l) mu + (1/l) sum_{a=2}^l delta_{|R_*^{1a}|}.
+    (variance_root, variance_torus) For a bounded Borel function f that is continuous at mu-almost every point, the
+    variance of the mean of f(|R^{12}|) over two samples tends to Var_mu(f)/3, over the root and the disorder, and on
+    tori over the disorder alone as d tends to infinity, uniformly in L >= 3 and in the root. (cascade_exists) By the
+    cited results there is exactly one Parisi measure for every beta > 0, and the limits that define the cascade exist
+    for every probability on [0,1]. (path_convexity, covariance_span) Theorem 2.1: the one-site functional psi_nu at a
+    fixed finitely supported spin distribution nu extends to integrable increasing paths of positive semidefinite
+    matrices and has, on square-integrable paths, a Lipschitz slope with an explicit upper bound for the quadratic
+    remainder and, for paths with bounded trace, an explicit lower bound. (hopf_formula) Theorem 3.1: under the
+    covariance assumptions of the paper on xi, which need not be convex, for a reference law on the closed unit ball,
+    every t >= 0 and every square-integrable increasing path q of positive semidefinite matrices, the
+    self-overlap-corrected enriched free energy F_N(t,q), minus the mean log partition function per site, converges to
+    a minimum over spin distributions of the relative entropy plus a Hopf formula. (single_maximum) Proposition 3.2:
+    for the same t and q this formula is an attained maximum over a single path, with a maximizer that solves a
+    fixed-point equation. (step_limits) The free energy and the one-site functional phi_nu of these two statements are
+    defined as limits over step paths. For t >= 0 and integrable paths these limits exist, given two cited results,
+    Lemmas 2.1 and 2.2 of Chen, Ho and Issa. The next three are for beta > 1, too. (regular_graphs) The first
+    statement of Theorem 1.1 holds along all regular graphs of diverging degree. (not_self_averaging) The limit of the
+    variance of the mean absolute overlap, over the root and the disorder, is positive, if the largest entry of S
+    tends to zero. (pair_estimate) Proposition 5.1: if the entries of S are small enough, pairs of configurations are
+    covered by few classes on which the restricted pressure is, up to any given error, at most twice the limiting
+    pressure minus a constant times the mean over the sites of the square of (I-S)r, for a profile r of the products
+    of spins. No step of the paper is assumed. The theorems take results of other papers as named hypotheses: 13 for
+    Theorem 1.1, regular_graphs, not_self_averaging and pair_estimate, one of them Theorem 2.1 of an earlier paper of
+    the same author, six for Theorem 3.1, three of these for Proposition 3.2, two for step_limits, one of them among
+    the six, and none for Theorem 2.1.
   authors: [Dave Goel]
   license: Apache-2.0
   responsible_maintainers: [Dave Goel]
@@ -110,7 +115,8 @@ sources:
   relationship: background
   note: >-
     Preprint, version 1. Four hypotheses of Theorem 3.1: Theorem 1.1, Lemma 2.2, Definition 5.2 with the existence and
-    uniqueness that it needs, and Proposition 6.1. The last three are the hypotheses of Proposition 3.2.
+    uniqueness that it needs, and Proposition 6.1. The last three are the hypotheses of Proposition 3.2. Lemma 2.1,
+    for product measures, equal times and step paths, and Lemma 2.2 are the hypotheses of step_limits.
 - title: "Hamilton-Jacobi equations from mean-field spin glasses"
   authors: [H.-B. Chen, J. Xia]
   id: "arXiv:2201.12732"
@@ -154,32 +160,37 @@ summary:
   title: >-
     The local overlap law of nearest-neighbor Edwards-Anderson spin glasses in high dimension
   abstract: >-
-    Machine-checked proofs of the main theorems of the source paper. In the zero-field Edwards-Anderson model at a
-    fixed beta > 1, the overlaps of independent samples, averaged over the neighbors of a site, converge jointly to
-    the signed Ruelle probability cascade of the Sherrington-Kirkpatrick model as the dimension tends to infinity,
-    uniformly in the side length of the torus. The same holds at a uniform root for every symmetric stochastic matrix
-    of variances whose largest entry tends to zero, and so for all regular graphs of diverging degree. The limiting
-    absolute overlap has a law with support [0,Q], 0 < Q < 1, the absolute overlaps are ultrametric, and the disorder
-    does not average out. Two more theorems are the quantitative convexity of the one-site Parisi functional at a
-    fixed spin distribution with finite support and a variational formula for mean-field vector spin glasses with
-    spins in the unit ball and interactions that need not be convex. No step of the paper is assumed. The results of
-    other papers that the proofs cite are named hypotheses, 13 for the local law, one of them from an earlier paper of
-    the same author, six for the variational formula, and none for the convexity theorem.
+    Machine-checked proofs of the main theorems of the source paper: 18 compared theorems and seven short lemmas that
+    the definitions need. In the zero-field Edwards-Anderson model at a fixed beta > 1, the overlaps of independent
+    samples, averaged over the neighbors of a site, converge jointly to the signed Ruelle probability cascade of the
+    Sherrington-Kirkpatrick model as the dimension tends to infinity, uniformly in the side length of the torus. The
+    same holds at a uniform root for every symmetric stochastic matrix of variances whose largest entry tends to zero,
+    and so for all regular graphs of diverging degree. The limiting absolute overlap has a law with support [0,Q], 0 <
+    Q < 1, the absolute overlaps are ultrametric, and the disorder does not average out. Two more theorems are the
+    quantitative convexity of the one-site Parisi functional at a fixed spin distribution with finite support and a
+    variational formula for mean-field vector spin glasses with spins in the unit ball and interactions that need not
+    be convex. No step of the paper is assumed. The results of other papers that the proofs cite are named hypotheses,
+    13 for the local law, one of them from an earlier paper of the same author, six for the variational formula, one
+    more for the existence of the limits that define its free energy, and none for the convexity theorem.
 status:
   scope: >-
     The compared theorems state Theorem 1.1, Theorem 2.1, Theorem 3.1, Proposition 3.2 and Proposition 5.1 of the
-    paper, and two more sentences of its abstract. No step of the paper is assumed. Theorem 1.1, Proposition 5.1 and
-    the two sentences of the abstract have 13 results of other papers as hypotheses, one of them from an earlier paper
-    of the same author, Theorem 3.1 has six, Proposition 3.2 has three of these, and Theorem 2.1 has none. Three
-    conclusions are themselves cited results: the uniqueness of the Parisi measure and the limit of the laws of the
-    cascade arrays in cascade_exists, and the support [0,Q] in absolute_overlap. The library also proves Proposition
-    4.1 from the 13 results in the form that Section 5 needs: for two Ising spins, the counting measure, the ordinary
-    pressure and one additional matrix. Not formalized are Proposition 4.1 as printed (beyond this form, and that each
-    law nu_x is the empirical spin law of one of boundedly many bins; Lean states the mean of nu_x over each part of
-    the given partition), the remark after it on the union of classes, the remarks of Section 2 on zero prescribed
-    mass and positive weights, that the profile in Proposition 5.1 consists of bin averages, and the remarks on other
-    papers. Lemmas 5.2 and 5.3 are proved in the form that the proof needs, of Lemma 5.2 the statements on t(v) for a
-    limit of step approximations, not those on Gamma for the Parisi measure itself. CLAIM_MAP.tsv lists all of this.
+    paper, and two more sentences of its abstract. One more, step_limits, says that the limits over step paths exist
+    that define the free energy and phi_nu in Theorem 3.1 and Proposition 3.2, and that the supremum in phi_nu is
+    bounded on step paths. Seven short lemmas that the definitions need are compared, too. No step of the paper is
+    assumed. Theorem 1.1, Proposition 5.1 and the two sentences of the abstract have 13 results of other papers as
+    hypotheses, one of them from an earlier paper of the same author, Theorem 3.1 has six, Proposition 3.2 has three
+    of these, step_limits has Lemmas 2.1 and 2.2 of Chen, Ho and Issa, and Theorem 2.1 has none. Four conclusions are
+    themselves cited results: the uniqueness of the Parisi measure and the limit of the laws of the cascade arrays in
+    cascade_exists, the support [0,Q] in absolute_overlap, and the bounded supremum in step_limits. The library also
+    proves Proposition 4.1 from the 13 results in the form that Section 5 needs: for two Ising spins, the counting
+    measure, the ordinary pressure and one additional matrix. Not formalized are Proposition 4.1 as printed (beyond
+    this form, and that each law nu_x is the empirical spin law of one of boundedly many bins; Lean states the mean of
+    nu_x over each part of the given partition), the remark after it on the union of classes, the remarks of Section 2
+    on zero prescribed mass and positive weights, that the profile in Proposition 5.1 consists of bin averages, and
+    the remarks on other papers. Lemmas 5.2 and 5.3 are proved, from the 13 results, in the form that the proof needs,
+    of Lemma 5.2 the statements on t(v) for a limit of step approximations, not those on Gamma for the Parisi measure
+    itself. CLAIM_MAP.tsv lists all of this.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -196,8 +207,10 @@ fidelity:
     cascade arrays is a cited result, cascade_exists deduces the limit for the random sampling law from it, and the
     library proves that the limit in the Parisi functional is finite. The order of the limits in volume_first is
     stated for each continuous test function. In Theorem 3.1 the supremum and the infimum of the Hopf formula are
-    taken in the extended reals and the value is proved to be finite. The o(1) terms of Proposition 5.1 are written
-    with one tolerance and a bound on the entries of the matrices. WHAT_TO_READ.md has the details.
+    taken in the extended reals and the value is proved to be finite. The free energy and phi_nu there are defined as
+    limits over step paths, and step_limits says that these limits exist, given two cited results. The o(1) terms of
+    Proposition 5.1 are written with one tolerance and a bound on the entries of the matrices. WHAT_TO_READ.md has the
+    details.
 review:
   status: agent-reviewed
   reviewers: [Claude]
@@ -257,8 +270,12 @@ alignment:
     lean: SpinGlass.hopf_formula
     module: RegistryChallenge
     status: proved
-  - source: "Proposition 3.2: the gradient (3.2), the attained maximum (3.3), a maximizer with (3.4) and the bound on y - q. Hypotheses: the covariance assumptions of the paper on xi and the Gaussian Hamiltonians, k >= 1, lambda is a probability on the closed unit ball, and three cited results of Chen, Ho and Issa. For a law nu on the support of lambda. The gradient is unique almost everywhere among the square-integrable fields of symmetric matrices."
+  - source: "Proposition 3.2: the gradient (3.2), the attained maximum (3.3), a maximizer with (3.4) and the bound on y - q. Hypotheses: the covariance assumptions of the paper on xi and the Gaussian Hamiltonians, k >= 1, lambda is a probability on the closed unit ball, and three cited results of Chen, Ho and Issa. For a law nu on the support of lambda. For every t >= 0 and every square-integrable increasing path q of positive semidefinite matrices. At every such path the gradient is unique almost everywhere among the square-integrable fields of symmetric matrices."
     lean: SpinGlass.single_maximum
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 3: the free energy F_N(t,q) and the functional phi_nu for a general path q, extended by continuity from step paths. Hypotheses: the covariance assumptions of the paper on xi and the Gaussian Hamiltonians, k >= 1, lambda is a probability on the closed unit ball, and two cited results, Lemmas 2.1 and 2.2 of Chen, Ho and Issa, the first one only for product measures, equal times and step paths. For every integrable increasing path q of positive semidefinite matrices there are step paths that tend to q in L^1. Along them F_N(t,q) converges for every N and t >= 0, and phi_nu for every law nu on the support of lambda. These two limits are proved from the two lemmas. That the supremum in phi_nu is bounded on every step path is taken from Lemma 2.2."
+    lean: SpinGlass.step_limits
     module: RegistryChallenge
     status: proved
   - source: "Proposition 5.1. Hypotheses: the 13 cited results in `Cited`, among them [Goel, Theorem 2.1] of an earlier paper of the same author, beta > 1. The errors are one tolerance epsilon, below a bound on the entries that depends on beta, epsilon and the number of parts of the prescribed partition. It is not stated that r consists of bin averages of z, only that its mean over each prescribed part is that of z."

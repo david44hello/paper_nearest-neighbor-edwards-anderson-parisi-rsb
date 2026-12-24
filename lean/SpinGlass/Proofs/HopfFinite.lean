@@ -109,7 +109,7 @@ theorem finite_good (hk : 0 < k) (chi22 : CHI_Lemma_2_2) {lam : Measure (Vec k)}
     (hlam : InUnitBall lam) (ν : FiniteLaw k) (h : ∀ s ∈ ν.supp, s ∈ lam.support) :
     PhiGood ν.toMeasure := by
   have hmem : ν.toMeasure ∈ LawsOn lam := ν.lawsOn h
-  obtain ⟨hzero, _, hlip, hmono⟩ := chi22 k hk lam hlam ν.toMeasure hmem
+  obtain ⟨hzero, _, hlip, hmono, _⟩ := chi22 k hk lam hlam ν.toMeasure hmem
   refine ⟨hzero, hlip, hmono, ?_⟩
   obtain ⟨ψ, p, hstep, hψlip, huniq, hslop, _, hrem, _, _⟩ := path_convexity ν
   set C : ℝ := ∑ s ∈ ν.supp, ν.weight s * Real.log (ν.weight s)

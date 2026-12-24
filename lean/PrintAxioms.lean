@@ -27,6 +27,8 @@ import SpinGlass
 #print axioms SpinGlass.path_convexity
 #check @SpinGlass.covariance_span
 #print axioms SpinGlass.covariance_span
+#check @SpinGlass.step_limits
+#print axioms SpinGlass.step_limits
 #check @SpinGlass.hopf_formula
 #print axioms SpinGlass.hopf_formula
 #check @SpinGlass.single_maximum

@@ -19,7 +19,7 @@ theorem phiGood (hk : 0 < k) (chi22 : CHI_Lemma_2_2) (chi52 : CHI_Definition_5_2
     (hlam : InUnitBall lam) {ν : Measure (Vec k)} (hν : ν ∈ LawsOn lam) : PhiGood ν := by
   obtain ⟨η, hη, hW, hD⟩ := finite_approx hlam hν
   have hL : ∀ i, (η i).toMeasure ∈ LawsOn lam := fun i => (η i).lawsOn (hη i)
-  obtain ⟨h0, -, hlip, hmono⟩ := chi22 k hk lam hlam ν hν
+  obtain ⟨h0, -, hlip, hmono, -⟩ := chi22 k hk lam hlam ν hν
   exact ⟨h0, hlip, hmono, fun y hy => slope_limit (fun i => finite_good hk chi22 hlam (η i) (hη i))
     (fun q hq => phi_tendsto hk chi22 chi52 chi61 hξ hlam hν hL hW hq) hD hy⟩
 

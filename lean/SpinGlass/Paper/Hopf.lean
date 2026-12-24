@@ -8,18 +8,50 @@ public import SpinGlass.Proofs.HopfGood
 public import SpinGlass.Proofs.HopfLimit
 public import SpinGlass.Proofs.HopfMaxExists
 public import SpinGlass.Proofs.HopfMaxPoint
+public import SpinGlass.Proofs.StepLimits
 
 @[expose] public section
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology Set
 namespace SpinGlass
 
-/-- Theorem 3.1. For every `t ≥ 0` and `q ∈ 𝒬₂` the free energy converges to
-`min_ν {Ent(ν | λ) + f^ν(t, q)}` over the laws on the support of `λ`, where `f^ν(t, q)`
-is the Hopf value (3.1). The value `f^ν(t, q)` is a real number and the minimum is
-attained.
-Hypotheses: `k ≥ 1`, the covariance assumptions on `ξ` and `X_N`, `λ` is a probability on the closed unit ball,
-and six public results of others (`CHI_...`, `CX_...`). -/
+/-- The limits over step paths in `freeEnergy` and `phi` exist, for `k ≥ 1`, the covariance
+assumptions and a probability `λ` on the closed unit ball. Let `q` be an integrable path of the
+cone. (1) The filter of the step paths that tend to `q` in `L¹` is not trivial. (2) Along it
+`stepFreeEnergy` converges to `freeEnergy`, for every `N` and `t ≥ 0`. (3) Along it `stepPhi`
+converges to `phi`, for every law `ν` on the support of `λ`. (4) For such `ν` the supremum in
+`stepPhi` is, on every step path, over a set that is bounded above. Hypotheses of the whole
+statement: `CHI_Lemma_2_1`, used for (2), and `CHI_Lemma_2_2`, used for (3). Its last part gives (4)
+directly. -/
+theorem step_limits
+    (chi21 : CHI_Lemma_2_1) (chi22 : CHI_Lemma_2_2)
+    {k : ℕ} (hk : 0 < k) {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {ξ : Mat k → ℝ} {X : ∀ N : ℕ, (Fin N → Vec k) → Ω → ℝ} (hξ : CovarianceAssumptions ξ X P)
+    {lam : Measure (Vec k)} [IsProbabilityMeasure lam] (hlam : InUnitBall lam) :
+    (∀ q : Path k, Q1 q →
+      (comap (fun l : {l : Grid k // l.Valid} => normOne (l.1.path - q)) (𝓝 0)).NeBot) ∧
+    (∀ N, ∀ t, 0 ≤ t → ∀ q, Q1 q →
+      Tendsto (fun l : {l : Grid k // l.Valid} => stepFreeEnergy ξ X P lam N t l.1)
+        (comap (fun l : {l : Grid k // l.Valid} => normOne (l.1.path - q)) (𝓝 0))
+        (𝓝 (freeEnergy ξ X P lam N t q))) ∧
+    (∀ ν ∈ LawsOn lam, ∀ q, Q1 q →
+      Tendsto (fun l : {l : Grid k // l.Valid} => stepPhi ν l.1)
+        (comap (fun l : {l : Grid k // l.Valid} => normOne (l.1.path - q)) (𝓝 0))
+        (𝓝 (phi ν q))) ∧
+    (∀ ν ∈ LawsOn lam, ∀ l : Grid k, l.Valid →
+      BddAbove (Set.range fun h : {h : Vec k → ℝ // BoundedBorel h} => lawObjective ν l h.1)) := by
+  refine ⟨fun q hq => steps_neBot hq, fun N t ht q hq => ?_, fun ν hν q hq => ?_, fun ν hν l hl => ?_⟩
+  · exact stepLimit_tendsto (stepFreeEnergy ξ X P lam N t) (chi21 k hk Ω P ξ X lam hξ hlam N t ht) hq
+  · exact stepLimit_tendsto (stepPhi ν) (chi22 k hk lam hlam ν hν).2.2.2.2.1 hq
+  · refine ⟨normOne l.path, ?_⟩
+    rintro _ ⟨h, rfl⟩
+    exact (chi22 k hk lam hlam ν hν).2.2.2.2.2 h.1 h.2 l hl
+
+/-- Theorem 3.1. For every `t ≥ 0` and `q ∈ 𝒬₂` the self-overlap-corrected enriched free energy
+converges to `min_ν {Ent(ν | λ) + f^ν(t, q)}` over the laws on the support of `λ`, where `f^ν(t, q)`
+is the Hopf value (3.1). The value `f^ν(t, q)` is a real number and the minimum is attained.
+Hypotheses: `k ≥ 1`, the covariance assumptions on `ξ` and `X_N`, `λ` is a probability on the closed
+unit ball, and six public results of others (`CHI_...`, `CX_...`). -/
 theorem hopf_formula
     (chi11 : CHI_Theorem_1_1) (chi22 : CHI_Lemma_2_2)
     (chi52 : CHI_Definition_5_2) (chi61 : CHI_Proposition_6_1) (cx22 : CX_Theorem_2_2) (cxB1 : CX_Proposition_B_1)

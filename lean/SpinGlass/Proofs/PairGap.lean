@@ -104,7 +104,7 @@ is a bound `b` on the entries below which, uniformly in the system, in one more 
 and in a given partition into `m` parts, the pairs are covered by at most `exp (ε n)`
 classes with profiles `r`. On a class `z - r` vanishes in the mean on each part and is
 small under `S` and `T`, and the pressure on every nonempty subset is at most
-`2 P - a ‖(I - S) r‖² + ε`. -/
+`2 P - a ‖(I - S) r‖²_{2,n} + ε`, with the mean over the sites in this norm. -/
 theorem pair_gap (C : Cited) {β : ℝ} (hβ : 1 < β) {μ : ProbabilityMeasure Level}
     (hμ : IsParisiMeasure β μ) :
     ∃ a : ℝ, 0 < a ∧ ∀ (m : ℕ) (ε : ℝ), 0 < ε → ∃ b : ℝ, 0 < b ∧
