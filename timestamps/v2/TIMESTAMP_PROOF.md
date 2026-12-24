@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-24 05:54:16 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `864bb23f08ef90a51acc0345ff9e726c57867abcecf1d671390dee5982b55a67`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-24 05:54:10 UTC** (signed by DigiCert, serial `0x9F1BE1765F301E9BB5CA0E7324D20334`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-24 05:54 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981402 at 2026-12-24 06:27:04 UTC** (block hash `00000000000000000001edd72438ee37c59ad50ca2d163c2fc45f0c5a1660dcb`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `864bb23f08ef90a51acc0345ff9e726c57867abcecf1d671390dee5982b55a67`) at **`2026-12-24 05:54:10 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `nearest_neighbor_edwards_anderson_parisi_rsb_v2.pdf.tsr` certifies `nearest_neighbor_edwards_anderson_parisi_rsb_v2.pdf` (SHA-256 `da7a418a3a346a89d76360e590f3feab7851fdbac5f4b245d55c5ed0890474ce`) at **`2026-12-24 05:54:10 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `864bb23f08ef90a51acc0345ff9e726c57867abcecf1d671390dee5982b55a67`) — **Pending Bitcoin confirmation — submitted 2026-12-24 05:54 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `nearest_neighbor_edwards_anderson_parisi_rsb_v2.pdf.ots` certifies `nearest_neighbor_edwards_anderson_parisi_rsb_v2.pdf` (SHA-256 `da7a418a3a346a89d76360e590f3feab7851fdbac5f4b245d55c5ed0890474ce`) — **Pending Bitcoin confirmation — submitted 2026-12-24 05:54 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `864bb23f08ef90a51acc0345ff9e726c57867abcecf1d671390dee5982b55a67`) — **Confirmed in Bitcoin block #981402 at `2026-12-24 06:27:04 UTC`** (block `00000000000000000001edd72438ee37c59ad50ca2d163c2fc45f0c5a1660dcb`).
+- **OpenTimestamps (`.ots`):** `nearest_neighbor_edwards_anderson_parisi_rsb_v2.pdf.ots` certifies `nearest_neighbor_edwards_anderson_parisi_rsb_v2.pdf` (SHA-256 `da7a418a3a346a89d76360e590f3feab7851fdbac5f4b245d55c5ed0890474ce`) — **Confirmed in Bitcoin block #981402 at `2026-12-24 06:27:04 UTC`** (block `00000000000000000001edd72438ee37c59ad50ca2d163c2fc45f0c5a1660dcb`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://zenodo.org/records/25587361
